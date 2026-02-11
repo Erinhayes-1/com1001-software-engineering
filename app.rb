@@ -7,3 +7,5 @@ require_relative "db/db"
 require_all "models"
 
 enable :sessions
+
+# This is a test comment - Guy 
