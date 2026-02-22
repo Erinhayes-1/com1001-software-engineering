@@ -12,24 +12,6 @@ require_all "models"
 
 enable :sessions
 
-get "/" do
-    erb :all_user_landing_page
-end
 
-get "/barista-dashboard" do
-    erb :barista_dashboard
-end
-
-get "/admin-dashboard" do
-    erb :admin_dashboard
-end
-
-get "/manager-dashboard" do
-    erb :manager_dashboard
-end
-
-get "/customer-dashboard" do
-    erb :customer_dashboard
-end
 
 
