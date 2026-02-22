@@ -86,3 +86,63 @@ body {
     box-shadow: 0 12px 28px rgba(0,0,0,0.35);
 }
 
+
+/* customer landing page styling */
+.split {
+    margin-top: 18px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+}
+
+.panel {
+    text-decoration: none;
+    color: inherit;
+    border-radius: 18px;
+    border: 1px solid rgba(255, 248, 240, 0.10);
+    background: rgba(255, 248, 240, 0.05);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 380px;
+}
+
+.panel:hover {
+    transform: translateY(-1px);
+    background: rgba(255, 248, 240, 0.07);
+    box-shadow: 0 18px 45px rgba(0,0,0,0.35);
+}
+
+.panel-content {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    align-items: center;
+}
+
+.panel-title {
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+}
+
+.panel-sub {
+    font-size: 14px;
+    color: rgba(244, 238, 232, 0.65);
+    max-width: 26ch;
+    line-height: 1.4;
+}
+
+.panel.drinks {
+    background-image: linear-gradient(rgba(15, 12, 10, 0.62), rgba(15, 12, 10, 0.62)),
+    url("images/drinks.jpg");
+    background-size: cover;
+    background-position: center;
+}
+
+.panel.beans {
+    background-image: linear-gradient(rgba(15, 12, 10, 0.62), rgba(15, 12, 10, 0.62)),
+    url("images/beans.jpg");
+    background-size: cover;
+    background-position: center;
+}
