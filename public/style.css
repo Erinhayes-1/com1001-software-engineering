@@ -1,0 +1,148 @@
+/* page layout*/
+
+body {
+    margin: 0;
+    font-family: system-ui, -apple-system;
+    color: #f4eee8;
+    background: linear-gradient(
+        135deg,
+        #0f0c0a 0%,
+        #1b1410 40%,
+        #241a15 100%
+    );
+}
+
+.page {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 28px 16px;
+}
+
+.shell {
+    width: 100%;
+    max-width: 720px;
+    margin: 0 auto;
+}
+
+.card {
+    background-color: rgba(255, 248, 240, 0.05);
+    border: 1px solid rgba(255, 248, 240, 0.10);
+    border-radius: 20px;
+    padding: 40px 32px;
+    box-shadow: 0 25px 70px rgba(0,0,0,0.6);
+    backdrop-filter: blur(12px);
+    text-align: center;
+}
+
+/*text*/
+.brand {
+    display: inline-block;
+    letter-spacing: 0.6px;
+    border-radius: 600px;
+    font-weight: 700;
+    font-size: 36px;
+    padding: 8px 12px;
+    border: 1px solid rgba(255,255,255,0.10);
+    text-align: center;
+    color: #f4eee8;
+}
+
+.subtitle {
+    margin: 0 0 18px 0;
+    text-align: center;
+    color: rgba(244, 238, 232, 0.70);
+    line-height: 1.5;
+}
+
+
+/* tiles */
+.grid {
+    list-style: none;
+    display: grid;
+    padding: 0;
+    margin: 0;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.tile {
+    display: grid;
+    text-decoration: none;
+    place-content: center;
+    height: 50px;
+    border-radius: 10px;
+    color: #c98a4a;
+    font-weight: 700;
+    background: rgba(255, 248, 240, 0.06);
+    border: 1px solid rgba(255, 248, 240, 0.10);
+
+}
+
+.tile:hover {
+    transform: translateY(-1px);
+    background: rgba(255, 248, 240, 0.08);
+    box-shadow: 0 12px 28px rgba(0,0,0,0.35);
+}
+
+
+/* customer landing page styling */
+.split {
+    margin-top: 18px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+}
+
+.panel {
+    text-decoration: none;
+    color: inherit;
+    border-radius: 18px;
+    border: 1px solid rgba(255, 248, 240, 0.10);
+    background: rgba(255, 248, 240, 0.05);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 380px;
+}
+
+.panel:hover {
+    transform: translateY(-1px);
+    background: rgba(255, 248, 240, 0.07);
+    box-shadow: 0 18px 45px rgba(0,0,0,0.35);
+}
+
+.panel-content {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    align-items: center;
+}
+
+.panel-title {
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+}
+
+.panel-sub {
+    font-size: 14px;
+    color: rgba(244, 238, 232, 0.65);
+    max-width: 26ch;
+    line-height: 1.4;
+}
+
+.panel.drinks {
+    background-image: linear-gradient(rgba(15, 12, 10, 0.62), rgba(15, 12, 10, 0.62)),
+    url("images/drinks.jpg");
+    background-size: cover;
+    background-position: center;
+}
+
+.panel.beans {
+    background-image: linear-gradient(rgba(15, 12, 10, 0.62), rgba(15, 12, 10, 0.62)),
+    url("images/beans.jpg");
+    background-size: cover;
+    background-position: center;
+}
