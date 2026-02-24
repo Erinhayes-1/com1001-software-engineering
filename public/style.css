@@ -146,3 +146,10 @@ body {
     background-size: cover;
     background-position: center;
 }
+
+/*Menu Styling*/
+
+.menu-top {
+    display: grid;
+    grid-template-columns: 15% 70% 15%;
+}
