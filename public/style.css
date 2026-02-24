@@ -199,8 +199,12 @@ body {
     width: 100%;
 }
 
-.tab button {
+.tab-button {
     flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    user-select: none;
     /*backgound*/
     background-color: inherit;
     border: none;
@@ -214,7 +218,7 @@ body {
     font-size: 25px;
 }
 
-.tab button:hover {
+.tab-button:hover {
     transform: translateY(-1px);
     background: rgba(255, 248, 240, 0.08);
     box-shadow: 0 12px 28px rgba(0,0,0,0.35);
@@ -222,7 +226,7 @@ body {
     transition: 0.5s;
 }
 
-.tab button:active {
+.tab-button:active {
     border-bottom: 8px solid;
     border-radius: 0;
     transition: 0.2s;
