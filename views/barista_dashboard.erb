@@ -2,20 +2,41 @@
 <html>
     <head>
         <title> Barista Dashboard </title>
+
+        <link rel="stylesheet" href="style.css">
     </head>
 
-    <body class="page">
+   <body>
 
-      <div class="shell">
+   <header class="top-bar with main links">
 
-        <div class="card"> <h1 class="brand">Barista Dashboard</h1>
+    <div class="bar area for brand name">
+      Badly Brewed Coffee
+    </div>
 
-          <p class="subtitle">
-            Logged in: <%= Time.now.strftime("%B %d %Y") %></p>
+    <a href= "/outgoing" class="bar area btn">
+       Outgoing Orders
+    </a>
 
-          <div class="grid"> <a href="/outgoing" class="title">Outgoing Orders</a>
-          </div>
-        </div>
-      </div>
-    </body>
+    <a href="/refunds" class="bar area btn">
+       Refund Requests
+    </a>
+
+    <a href="/search" class="bar area btn">
+        Customer search
+    </a>
+
+    <div class="bar area date">
+      Logged in: <%=Time.now.strftime("%B %d %Y") %>
+    </div>
+  
+  </header>
+
+  <main class="Main Barista Dashboard">
+    <h2> Welcome, Barista </h2>
+  </main>
+
+</body>
 </html>
+
+
