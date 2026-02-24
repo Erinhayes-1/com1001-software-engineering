@@ -193,3 +193,37 @@ body {
     box-shadow: 0 12px 28px rgba(0,0,0,0.35);
 }
 
+/*tabs*/
+.tab {
+    display: flex;
+    width: 100%;
+}
+
+.tab button {
+    flex: 1;
+    /*backgound*/
+    background-color: inherit;
+    border: none;
+    outline: none;
+    height: 50px;
+    border-radius: 30px;
+    /*text*/
+    font-family: inherit;
+    color: inherit;
+    font-weight: 700;
+    font-size: 25px;
+}
+
+.tab button:hover {
+    transform: translateY(-1px);
+    background: rgba(255, 248, 240, 0.08);
+    box-shadow: 0 12px 28px rgba(0,0,0,0.35);
+    cursor: pointer;
+    transition: 0.5s;
+}
+
+.tab button:active {
+    border-bottom: 8px solid;
+    border-radius: 0;
+    transition: 0.2s;
+}
