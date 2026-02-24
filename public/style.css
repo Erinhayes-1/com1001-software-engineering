@@ -161,5 +161,35 @@ body {
 
 }
 
+/* items menu */
 
+.menu-top {
+    display: grid;
+    grid-template-columns: 15% 70% 15%;
+}
+
+.menu-tiles-grid{
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 20px;
+}
+
+.menu-tile {
+    display: grid;
+    text-decoration: none;
+    place-content: center;
+    height: 200px;
+    border-radius: 10px;
+    color: #c98a4a;
+    font-weight: 700;
+    background: rgba(255, 248, 240, 0.06);
+    border: 1px solid rgba(255, 248, 240, 0.10);
+
+}
+
+.menu-tile:hover {
+    transform: translateY(-1px);
+    background: rgba(255, 248, 240, 0.08);
+    box-shadow: 0 12px 28px rgba(0,0,0,0.35);
+}
 
