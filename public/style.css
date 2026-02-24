@@ -179,3 +179,13 @@ body {
     box-shadow: 0 12px 28px rgba(0,0,0,0.35);
 }
 
+.panel.manager{
+    background-position: center;
+    min-height: 120px;
+    color: #c98a4a;
+
+}
+
+
+
+
