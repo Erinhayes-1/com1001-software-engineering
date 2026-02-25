@@ -193,7 +193,7 @@ body {
     box-shadow: 0 12px 28px rgba(0,0,0,0.35);
 }
 
-/*tabs*/
+/* tabs */
 .tab {
     display: flex;
     width: 100%;
@@ -210,12 +210,19 @@ body {
     border: none;
     outline: none;
     height: 50px;
-    border-radius: 30px;
     /*text*/
     font-family: inherit;
     color: inherit;
     font-weight: 700;
     font-size: 25px;
+    text-decoration: none;
+}
+
+.tab-button#selected-button {
+    border-radius: 0;
+    border-bottom: 8px solid;
+    background: rgba(255, 248, 240, 0.08);
+    box-shadow: 0 12px 28px rgba(0,0,0,0.35);
 }
 
 .tab-button:hover {
@@ -223,11 +230,17 @@ body {
     background: rgba(255, 248, 240, 0.08);
     box-shadow: 0 12px 28px rgba(0,0,0,0.35);
     cursor: pointer;
-    transition: 0.5s;
+    transition: 0.2s;
+}
+
+.tab-button#selected-button:hover {
+    transform: translateY(0px);
+    background: rgba(255, 248, 240, 0.08);
+    box-shadow: 0 12px 28px rgba(0,0,0,0.35);
 }
 
 .tab-button:active {
     border-bottom: 8px solid;
     border-radius: 0;
-    transition: 0.2s;
+    transition: 0s;
 }
