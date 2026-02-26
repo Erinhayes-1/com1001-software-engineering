@@ -2,7 +2,7 @@
 
 body {
     margin: 0;
-    font-family: system-ui, -apple-system;
+    font-family: system-ui;
     color: #f4eee8;
     background: linear-gradient(
         135deg,
@@ -145,4 +145,102 @@ body {
     url("images/beans.jpg");
     background-size: cover;
     background-position: center;
+}
+
+.panel.manager{
+    background-position: center;
+    min-height: 120px;
+    color: #c98a4a;
+
+}
+
+.panel.manager{
+    background-position: center;
+    min-height: 120px;
+    color: #c98a4a;
+
+}
+
+/* items menu */
+
+.menu-top {
+    display: grid;
+    grid-template-columns: 15% 70% 15%;
+}
+
+.menu-tiles-grid{
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 20px;
+}
+
+.menu-tile {
+    display: grid;
+    text-decoration: none;
+    place-content: center;
+    height: 200px;
+    border-radius: 10px;
+    color: #c98a4a;
+    font-weight: 700;
+    background: rgba(255, 248, 240, 0.06);
+    border: 1px solid rgba(255, 248, 240, 0.10);
+
+}
+
+.menu-tile:hover {
+    transform: translateY(-1px);
+    background: rgba(255, 248, 240, 0.08);
+    box-shadow: 0 12px 28px rgba(0,0,0,0.35);
+}
+
+/* tabs */
+.tab {
+    display: flex;
+    width: 100%;
+}
+
+.tab-button {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    user-select: none;
+    /*backgound*/
+    background-color: inherit;
+    border: none;
+    outline: none;
+    height: 50px;
+    /*text*/
+    font-family: inherit;
+    color: inherit;
+    font-weight: 700;
+    font-size: 25px;
+    text-decoration: none;
+}
+
+.tab-button#selected-button {
+    border-radius: 0;
+    border-bottom: 8px solid;
+    background: rgba(255, 248, 240, 0.08);
+    box-shadow: 0 12px 28px rgba(0,0,0,0.35);
+}
+
+.tab-button:hover {
+    transform: translateY(-1px);
+    background: rgba(255, 248, 240, 0.08);
+    box-shadow: 0 12px 28px rgba(0,0,0,0.35);
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.tab-button#selected-button:hover {
+    transform: translateY(0px);
+    background: rgba(255, 248, 240, 0.08);
+    box-shadow: 0 12px 28px rgba(0,0,0,0.35);
+}
+
+.tab-button:active {
+    border-bottom: 8px solid;
+    border-radius: 0;
+    transition: 0s;
 }
