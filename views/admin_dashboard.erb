@@ -12,6 +12,23 @@
             <a class="tab-button" href="/admin-deleted-accounts">Deleted accounts</a>
         </div>
         <div class="logs-div">
+
+          <form method="post">
+            <label for="Test">Test</label>
+            <input type="checkbox" id="filter" name="filter" value="Test">
+
+            <label for="Test1">Test 1</label>
+            <input type="checkbox" id="filter" name="filter" value="Test1">
+
+            <label for="Test2">Test 2</label>
+            <input type="checkbox" id="filter" name="filter" value="Test2">
+
+            <label for="Test3">Test 3</label>
+            <input type="checkbox" id="filter" name="filter" value="Test3">
+
+            <input type="submit" value="Submit">
+          </form>
+
           <div class="card">
             <%(1..20).each do |x| %>
               <div class="tile-div">
