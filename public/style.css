@@ -210,6 +210,7 @@ body {
     border: none;
     outline: none;
     height: 50px;
+    border-radius: 5px;
     /*text*/
     font-family: inherit;
     color: inherit;
@@ -219,7 +220,6 @@ body {
 }
 
 .tab-button#selected-button {
-    border-radius: 0;
     border-bottom: 8px solid;
     background: rgba(255, 248, 240, 0.08);
     box-shadow: 0 12px 28px rgba(0,0,0,0.35);
@@ -241,6 +241,5 @@ body {
 
 .tab-button:active {
     border-bottom: 8px solid;
-    border-radius: 0;
     transition: 0s;
 }
