@@ -1,41 +1,38 @@
 <!DOCTYPE html>
 <html>
     <head>
+        <meta charset="UTF-8">
         <title> Barista Dashboard </title>
-
         <link rel="stylesheet" href="style.css">
+        <link rel="stylesheet" href="barista.css">
     </head>
 
    <body>
+   
+      <nav id="nav-bar">
+        <div class="nav">
+          <header class ="brand"> Badly
+           Brewed Coffee
+          </header>
+      
+          <div class="nav-right">
+            <ul class="nav-list">
+              <li><a href="/outgoing-orders" class="tile">Outgoing Orders</a></li>
+              <li><a href="/refund-requests" class="tile">Refund Requests</a></li>
+              <li><a href="/barista-customer-search" class ="tile">Customer Search</a></li>
+            </ul>
+    
+          <div class="bar-area-date">
+            Logged in: <%=Time.now.strftime("%B %d %Y") %>
+          </div>
+        </div>
+      </nav>
 
-   <header class="top-bar-with-main-links">
-
-    <div class="bar-area-for-brand-name">
-      Badly Brewed Coffee
-    </div>
-
-    <a href= "/outgoing" class="bar-area-btn">
-       Outgoing Orders
-    </a>
-
-    <a href="/refunds" class="bar-area-btn">
-       Refund Requests
-    </a>
-
-    <a href="/search" class="bar-area-btn">
-        Customer search
-    </a>
-
-    <div class="bar-area-date">
-      Logged in: <%=Time.now.strftime("%B %d %Y") %>
-    </div>
-  
-  </header>
-
-  <main class="main-barista-dashboard">
-    <h2> Welcome, Barista </h2>
-  </main>
-
+    <main class="main-barista-dashboard">
+    <h3> Welcome, Barista </h3>
+    <p> Select an option from the menu to begin </p>
+    </main>
+ 
 </body>
 </html>
 
