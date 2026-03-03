@@ -1,5 +1,60 @@
 <html>
   <body>
-    <p>Log in</p>
+    <div class="page">
+        <div class="login-card">
+            <div class="login-header">
+                <div class="material-logo">
+                    <div class="logo-layers">
+                        <div class="layer layer-1"></div>
+                        <div class="layer layer-2"></div>
+                        <div class="layer layer-3"></div>
+                    </div>
+                </div>
+                <h2>Log in</h2>
+            </div>
+            
+            <form class="login-form" id="loginForm" novalidate>
+                <div class="form-group">
+                    <div class="input-wrapper">
+                        <input type="email" id="email" name="email" required autocomplete="email">
+                        <label for="email">Email</label>
+                        <div class="input-line"></div>
+                        <div class="ripple-container"></div>
+                    </div>
+                    <span class="error-message" id="emailError"></span>
+                </div>
+
+                <div class="form-group">
+                    <div class="input-wrapper password-wrapper">
+                        <input type="password" id="password" name="password" required autocomplete="current-password">
+                        <label for="password">Password</label>
+                        <div class="input-line"></div>
+                        <div class="ripple-container"></div>
+                    </div>
+                    <span class="error-message" id="passwordError"></span>
+                </div>
+
+                <button type="submit" class="login-btn material-btn">
+                    <div class="btn-ripple"></div>
+                    <span class="btn-text">Log in</span>
+                    <div class="btn-loader">
+                    </div>
+                </button>
+            </form>
+
+            <div class="divider">
+                <span>or</span>
+            </div>
+
+            </div>
+
+            <div class="signup-link">
+                <p>Haven't created an account yet? <a href="/sign-up">Sign up</a></p>
+            </div>
+        </div>
+    </div>
+
+    <script src="../../shared/js/form-utils.js"></script>
+    <script src="script.js"></script>
   </body>
 </html>
