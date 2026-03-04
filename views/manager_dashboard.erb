@@ -1,81 +1,38 @@
 <!DOCTYPE html>
-
 <html>
-
     <head>
-
-        <link rel="stylesheet" href="style.css">
-
+        <meta charset="UTF-8">
         <title> Manager Dashboard </title>
-
+        <link rel="stylesheet" href="style.css">
+        <link rel="stylesheet" href="manager.css">
     </head>
 
-    <body>
-
-        <div class="page">
-
-            <div class="shell">
-
-                <div class="card">
-
-                <div class="brand">Welcome Manager</div>
-
-                <div class="split">
-
-                    <a class="panel manager" href="manager-dashboard/manager-menu">
-                        <div class="panel-content">
-
-                            <div class="panel-title">Menu</div>
-
-                            <div class="panel-sub">Manage what is currently available in store.</div>
-
-                        </div>
-
-                    </a>
-
-                    <a class="panel manager" href="manager-dashboard/manager-stock-page">
-                        <div class="panel-content">
-
-                            <div class="panel-title">Stock Page</div>
-
-                            <div class="panel-sub">Check and manage stock levels of products</div>
-
-                        </div>
-
-                    </a>
-
-                    <a class="panel manager" href="manager-dashboard/manager-customer-search">
-                        <div class="panel-content">
-
-                            <div class="panel-title">Customer Search</div>
-
-                            <div class="panel-sub">Search for specific customers</div>
-
-                        </div>
-
-                    </a>
-
-                    <a class="panel manager" href="manager-dashboard/manager-account-details">
-                        <div class="panel-content">
-
-                            <div class="panel-title">Manager Details</div>
-
-                            <div class="panel-sub">Access account details</div>
-
-                        </div>
-
-                    </a>
-
-                </div>
-
-               
-
-                </div>
-
-            </div>
-
+   <body>
+   
+      <nav id="nav-bar">
+        <header class ="brand"> 
+        Badly Brewed Coffee
+        </header>
+      
+        <div class="nav-right">
+          <ul class="nav-list">
+            <li><a href="manager-dashboard/manager-menu" class="tile">Menu</a></li>
+            <li><a href="manager-dashboard/manager-stock-page" class="tile">Stock</a></li>
+            <li><a href="manager-dashboard/manager-customer-search" class ="tile">Customer Search</a></li>
+            <li><a href="manager-dashboard/manager-account-details" class ="tile">Account</a></li>
+          </ul>
+        
+    
+          
         </div>
+      </nav>
 
-    </body>
-
+    <main class="main-barista-dashboard">
+    <h3> Welcome, Manager </h3>
+    <p>Date: <%=Time.now.strftime("%B %d %Y") %></p>
+    </main>
+ 
+</body>
 </html>
+
+

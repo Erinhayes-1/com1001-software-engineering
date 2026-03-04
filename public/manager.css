@@ -1,0 +1,84 @@
+
+
+#nav-bar {
+    background-color: rgba(255,248,240,0.05);
+    border-bottom: 1px solid rgba(255,248,240,0.10);
+    backdrop-filter: blur(12px);
+
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    box-sizing: border-box;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+
+    padding: 10px 40px;
+
+}
+
+.brand {
+    font-size: 25px;
+    letter-spacing: 1px;
+    white-space: nowrap;
+    font-weight: bold;
+    color: #c98a4a;
+    margin-right: 40px;
+}
+
+.nav-right {
+    display: flex;
+    align-items: center;
+    flex-grow: 1;
+    gap: 30px;
+}
+
+.nav-list  {
+    display: flex;
+    list-style-type: none;
+    margin: 0;
+    padding: 0;
+    flex-grow: 1;
+    gap: 20px;
+}
+
+.nav-list li{
+    flex-grow: 1;
+    text-align: center;
+}
+
+
+.nav-list .tile {
+    text-decoration: none;
+    color: #c98a4a;
+    font-size: 15px;
+    font-weight: 600;
+    border-radius: 8px;
+    padding: 12px 20px;
+    display: block;
+
+}
+
+.nav-list .title:hover{
+    background: rgba(255,140,0,)
+}
+
+.bar-area-date {
+    font-size: 13px;
+    color: #c98a4a;
+    opacity: 0.8;
+    white-space: nowrap;
+    margin-left: 20px;
+}
+
+.main-barista-dashboard {
+    padding-top: 100px;
+    text-align: center;
+}
+
+
+
+
