@@ -1,17 +1,51 @@
 <!DOCTYPE html>
 <html>
     <head>
-        <link rel="stylesheet" href="style.css">
+        <meta charset="UTF-8">
+        <link rel="stylesheet" href="../style.css">
+        <link rel="stylesheet" href="../manager.css">
         <title> Manager Customer Search  </title>
     </head>
 
     <body> 
-        <h1> Search page for customers. </h1> 
-        <p> test text </p>
-        <a class="Customer Loyalty" href="manager-customer-search/manager-customer-loyalties">
-            <div class="panel-content">
-                <div class="panel-title">Test customer loyalty</div>
+
+        <nav id="nav-bar">
+          <header class ="brand"> 
+            Badly Brewed Coffee
+            </header>
+      
+            <div class="nav-right">
+              <ul class="nav-list">
+                <li><a href="manager-dashboard/manager-menu" class="tile">Menu</a></li>
+                <li><a href="manager-dashboard/manager-stock-page" class="tile">Stock</a></li>
+                <li><a href="manager-dashboard/manager-customer-search" class ="tile">Customer Search</a></li>
+                <li><a href="manager-dashboard/manager-account-details" class ="tile">Account</a></li>
+              </ul>
+        
+    
+          
             </div>
-        </a>
+        </nav>
+        
+        <main class="main-barista-dashboard">
+            <h3> Welcome, Manager </h3>
+            <p>Date: <%=Time.now.strftime("%B %d %Y") %></p>
+            <h4> Search for customers. </h4> 
+            <a class="Customer Loyalty" href="manager-customer-search/manager-customer-loyalties">
+                <div class="panel-content">
+                    <div class="panel-title">Test customer loyalty</div>
+             </div>
+            </a>
+            <form method ="get" action="/process-customer-search">
+             <p>
+              Seach for a customer:
+             <input type = "text" name = "customer_text_field" />
+           </p>
+           <p><input type = "submit" value="Submit"></p>
+           </form>
+        </main>
+     
+
+        
     </body>
 </html>
