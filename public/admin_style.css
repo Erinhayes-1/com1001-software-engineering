@@ -15,3 +15,18 @@
   padding-top: 20px;
   padding-bottom: 20px;
 }
+
+input[type="checkbox"] {
+  width: 20px;
+  height: 20px
+}
+
+.filters {
+  font-size: 30px;
+  list-style-type: none;
+}
+
+#apply-filter-button {
+  margin-left: 100px;
+  margin-bottom: 30px;
+}

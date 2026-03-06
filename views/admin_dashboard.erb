@@ -13,20 +13,30 @@
         </div>
         <div class="logs-div">
 
-          <form method="post" action="/filter-accounts">
-            <label for="Test">Test</label>
-            <input type="checkbox" id="filter" name="test" value="<%= h @test %>">
+          <form method="get" action="/filter-accounts">
+            <ul class="filters">
 
-            <label for="Test1">Test 1</label>
-            <input type="checkbox" id="filter" name="test1" value="Test1">
+              <li>
+                <label for="Customer">Customer</label>
+                <input type="checkbox" name="Staff" value="Customer">
+              </li>
 
-            <label for="Test2">Test 2</label>
-            <input type="checkbox" id="filter" name="test2" value="Test2">
+              <li>
+                <label for="Manager">Manager</label>
+                <input type="checkbox" name="Manager" value="<%= h @test %>">
+              </li>
 
-            <label for="Test3">Test 3</label>
-            <input type="checkbox" id="filter" name="test3" value="Test3">
+              <li>
+                <label for="Admin">Admin</label>
+                <input type="checkbox" name="Admin" value="Admin">
+              </li>
 
-            <input type="submit" value="Apply">
+              <li>
+                <label for="Staff">Staff</label>
+                <input type="checkbox" name="Staff" value="Test1">
+              </li>
+            </ul>
+            <input class="tab-button" id="apply-filter-button" type="submit" value="Filter">
           </form>
 
           <div class="card">

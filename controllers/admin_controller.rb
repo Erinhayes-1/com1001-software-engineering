@@ -19,7 +19,7 @@ get "/user-detail-page" do
   erb :admin_user_details
 end
 
-# post "/filter-accounts" do
+# get "/filter-accounts" do
 #     @test = params.fetch("test","")
 #     puts @test
 #     redirect "/admin-dashboard"
