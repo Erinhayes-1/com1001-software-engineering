@@ -6,13 +6,14 @@
         <title> Admin Dashboard </title>
     </head>
     <body>
+
         <div class="tab">
             <a class="tab-button" href="/admin-open-accounts">Open accounts</a>
             <a class="tab-button" href="/admin-suspended-accounts">Suspended accounts</a>
             <a class="tab-button" href="/admin-deleted-accounts">Deleted accounts</a>
         </div>
-        <div class="logs-div">
 
+        <div class="container">
           <form method="get" action="/filter-accounts">
             <ul class="filters">
 
@@ -39,13 +40,16 @@
             <input class="tab-button" id="apply-filter-button" type="submit" value="Filter">
           </form>
 
-          <div class="card">
-            <%(1..20).each do |x| %>
-              <div class="tile-div">
-                <a class="tile" id="logs" href="/user-detail-page">User detail page</a>
-              </div>
-            <%end%>
+          <div class="logs-div">
+            <div class="card">
+              <%(1..20).each do |x| %>
+                <div class="tile-div">
+                  <a class="tile" id="logs" href="/user-detail-page">User detail page</a>
+                </div>
+              <%end%>
+            </div>
           </div>
+
         </div>
     </body>
 </html>
