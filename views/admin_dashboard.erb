@@ -15,7 +15,7 @@
 
         <div class="container">
           <form method="get" action="/filter-accounts">
-            <ul class="filters">
+            <ul class="filter-options">
 
               <li>
                 <label for="Customer">Customer</label>
@@ -41,15 +41,15 @@
             <input class="tile" type="reset" id="filter-buttons" value="Clear Filters">
           </form>
 
-          <div class="logs-div">
-            <div class="card">
-              <%(1..20).each do |x| %>
-                <div class="tile-div">
-                  <a class="tile" id="logs" href="/user-detail-page">User detail page</a>
-                </div>
-              <%end%>
-            </div>
+        <div class="accounts-div">
+          <div class="card">
+            <%(1..20).each do |x| %>
+              <div class="tile-div">
+                <a class="tile" id="accounts" href="/user-detail-page">User detail page</a>
+              </div>
+            <%end%>
           </div>
+        </div>
 
         </div>
     </body>
