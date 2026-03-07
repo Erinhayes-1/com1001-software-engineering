@@ -1,7 +1,3 @@
-get "/barista-dashboard" do
-    erb :barista_dashboard
-end
-
 get "/barista-dashboard/outgoing-orders" do
     erb :outgoing_orders
 end
@@ -12,4 +8,16 @@ end
 
 get "/barista-dashboard/customer-search" do
     erb :barista_customer_search
+end
+
+get "/refund-requests/outgoing-orders" do
+     erb :outgoing_orders
+end
+
+get "/refund-requests/customer-search" do
+    erb:barista_customer_search
+end
+
+get "/refund-requests/barista-dashboard" do
+    erb: barista_dashboard
 end
