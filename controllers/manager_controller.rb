@@ -11,10 +11,27 @@ get "/manager-dashboard/manager-stock-page" do
 end
 
 get "/manager-dashboard/manager-customer-search" do
+    search_term = params[:customer_text_field]
+    all_customers = [
+        {id: 1, name:"Karin Haddon"},
+        {id: 2, name: "Matthew Dobson"}
+    ]
+
+    if search_term.nil? || search_term.empty?
+        @customers = all_customers
+    else
+        @customers = all_customers.select do |customer|
+         customer[:name].downcase.include?(search_term.downcase)
+        end
+    end
+
+
+    @search_term = search_term
     erb :manager_customer_search
 end
 
 get "/manager-dashboard/manager-account-details" do
+
     erb :manager_account_details
 end
 
