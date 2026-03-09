@@ -29,3 +29,11 @@ end
 get "/customer-search/outgoing-orders" do
     erb :outgoing_orders
 end
+
+get "/outgoing-orders/refund-requests" do
+    erb :refund_requests
+end
+
+get "/outgoing-orders/customer-search" do
+    erb :barista_customer_search
+end
