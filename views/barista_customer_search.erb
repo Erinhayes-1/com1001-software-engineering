@@ -8,7 +8,6 @@
     </head>
 
    <body>
-   
       <nav id="nav-bar">
         <div class="nav">
           <header class ="brand"> Badly
@@ -17,30 +16,29 @@
       
           <div class="nav-right">
             <ul class="nav-list">
-              <li><a href="barista-dashboard/outgoing-orders" class="tile">Outgoing Orders</a></li>
-              <li><a href="barista-dashboard/refund-requests" class="tile">Refund Requests</a></li>
-              <li><a href="barista-dashboard/customer-search" class ="tile">Customer Search</a></li>
+              <li><a href="../customer-search/outgoing-orders" class="tile">Outgoing Orders</a></li>
+              <li><a href="../customer-search/refund-requests" class="tile">Refund Requests</a></li>
+              <li><a href="../barista-dashboard" class ="tile">Main Dashboard</a></li>
             </ul>
     
           <div class="bar-area-date">
             Logged in: <%=Time.now.strftime("%B %d %Y") %>
           </div>
-        </div> </div> </nav>
+        </div> 
+        </div> 
+        </nav>
 
     <main class="main-barista-dashboard">
-        <div class="content-container">
-            <h4> Welcome, Barista </h4>
-            <h3> Search for customers. </h3> 
-            <form method ="get" action="/process-customer-search">
-            <p>
-              <label>Search for a customer:</label>
-              <input type = "text" name = "customer_text_field" />
-           </p>
-           <p>
-            <input type = "submit" value="Submit">
-          </p>
-        </form>
-      </div>
+      <h2> Welcome, Barista </h2>
+       <div class="search-page-wrapper">
+        <div class="search-container">
+              <form method ="get" action="/process-customer-search">
+                <label for="cust-search">Search for a customer:</label>
+                <input type="text" name = "customer_text_field" />
+                <input type="submit" value="Submit"/>
+             </form>
+         </div>  
+     </div>
     </main> 
-</body>
+ </body>
 </html>
