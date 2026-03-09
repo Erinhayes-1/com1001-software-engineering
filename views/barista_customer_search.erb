@@ -3,8 +3,8 @@
     <head>
         <meta charset="UTF-8">
         <title> Barista Customer Search </title>
-        <link rel="stylesheet" href="style.css">
-        <link rel="stylesheet" href="barista.css">
+        <link rel="stylesheet" href="../style.css">
+        <link rel="stylesheet" href="../barista.css">
     </head>
 
    <body>
@@ -29,10 +29,18 @@
 
     <main class="main-barista-dashboard">
         <div class="content-container">
-            <h3> Welcome, Barista </h3>
-            <p> Select an option from the menu to begin </p>
-        </div>
-    </main>
- 
+            <h4> Welcome, Barista </h4>
+            <h3> Search for customers. </h3> 
+            <form method ="get" action="/process-customer-search">
+            <p>
+              <label>Search for a customer:</label>
+              <input type = "text" name = "customer_text_field" />
+           </p>
+           <p>
+            <input type = "submit" value="Submit">
+          </p>
+        </form>
+      </div>
+    </main> 
 </body>
 </html>
