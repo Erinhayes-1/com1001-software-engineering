@@ -6,21 +6,34 @@
         <title> User Details </title>
     </head>
 
-    <div class="tab">
-        <a class="tab-button">Activity Logs</a>
-        <a class="tab-button">History</a>
-        <a class="tab-button">Orders</a>
-    </div>
-
     <body>
-    <div class="centre-div">
-        <div class="card">
-            <p class="card">Account creation date:</p>
-            <p class="card">Username:</p>
-            <p class="card">Email:</p>
-        </div>
-    </div>
+        
+        <div class="logs-container">
 
+            <div>
+                <p class="card" id="user-information-cards">Account creation date:</p>
+                <p class="card" id="user-information-cards">Username:</p>
+                <p class="card" id="user-information-cards">Email:</p>
+            </div>
+
+            <div>
+                <div class="tab">
+                        <a class="tab-button">Activity Logs</a>
+                        <a class="tab-button">History</a>
+                        <a class="tab-button">Orders</a>
+                    </div>
+                <div class="accounts-div">
+                    <div class="card">
+                        <%(1..20).each do |x| %>
+                            <div class="tile-div">
+                                <a class="tile" id="accounts" href="/user-detail-page">User detail page</a>
+                            </div>
+                        <%end%>
+                    </div>
+                </div>
+            </div>
+            
+        </div>
 
     </body>
 </html>

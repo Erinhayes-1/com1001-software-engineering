@@ -1,6 +1,11 @@
-.container {
+.dashboard-container {
   display: grid;
   grid-template-columns: 1fr 5fr;
+}
+
+.logs-container {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
 }
 
 .tile#accounts {
@@ -17,13 +22,6 @@
 
   height: 100vh;
   overflow-y: auto;
-}
-
-.centre-div {
-  padding-top: 20px;
-  padding-bottom: 20px;
-  padding-left: 500px;
-  padding-right: 500px;
 }
 
 .tile-div {
@@ -46,4 +44,10 @@ input[type="checkbox"] {
   margin-left: 40px;
   height: 30px;
   font-size: 20px;
+}
+
+#user-information-cards {
+  width: 150px;
+  font-size: 20px;
+  margin-left: 100px;
 }
