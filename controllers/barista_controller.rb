@@ -15,9 +15,9 @@ get "/refund-requests/outgoing-orders" do
 end
 
 get "/refund-requests/customer-search" do
-    erb:barista_customer_search
+    erb :barista_customer_search
 end
 
-get "/refund-requests/barista-dashboard" do
-    erb: barista_dashboard
+get "/barista-dashboard" do
+    erb :barista_dashboard
 end
