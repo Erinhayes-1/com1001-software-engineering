@@ -4,15 +4,18 @@ get "/admin-dashboard" do
 end
 
 get "/admin-open-accounts" do
-    erb :admin_open_accounts
+    session[:selected_tab] = "open_accounts"
+    redirect "/admin-dashboard"
 end
 
 get "/admin-suspended-accounts" do
-    erb :admin_suspended_accounts
+    session[:selected_tab] = "suspended_accounts"
+    redirect "/admin-dashboard"
 end
 
 get "/admin-deleted-accounts" do
-    erb :admin_deleted_accounts
+    session[:selected_tab] = "deleted_accounts"
+    redirect "/admin-dashboard"
 end
 
 get "/user-detail-page" do

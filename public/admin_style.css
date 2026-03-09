@@ -19,6 +19,13 @@
   overflow-y: auto;
 }
 
+.centre-div {
+  padding-top: 20px;
+  padding-bottom: 20px;
+  padding-left: 500px;
+  padding-right: 500px;
+}
+
 .tile-div {
   padding-top: 20px;
   padding-bottom: 20px;

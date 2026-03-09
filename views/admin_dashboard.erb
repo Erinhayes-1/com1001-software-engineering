@@ -8,9 +8,9 @@
     <body>
 
         <div class="tab">
-            <a class="tab-button" href="/admin-open-accounts">Open accounts</a>
-            <a class="tab-button" href="/admin-suspended-accounts">Suspended accounts</a>
-            <a class="tab-button" href="/admin-deleted-accounts">Deleted accounts</a>
+            <a class="tab-button" <%= 'id="selected-button"' if session[:selected_tab] == 'open_accounts'%> href="/admin-open-accounts">Open accounts</a>
+            <a class="tab-button" <%= 'id="selected-button"' if session[:selected_tab] == 'suspended_accounts'%> href="/admin-suspended-accounts">Suspended accounts</a>
+            <a class="tab-button" <%= 'id="selected-button"' if session[:selected_tab] == 'deleted_accounts'%> h href="/admin-deleted-accounts">Deleted accounts</a>
         </div>
 
         <div class="container">
