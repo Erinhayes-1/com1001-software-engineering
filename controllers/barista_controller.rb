@@ -21,3 +21,11 @@ end
 get "/barista-dashboard" do
     erb :barista_dashboard
 end
+
+get "/customer-search/refund-requests" do
+    erb :refund_requests
+end
+
+get "/customer-search/outgoing-orders" do
+    erb :outgoing_orders
+end

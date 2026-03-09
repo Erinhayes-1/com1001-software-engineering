@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <title> Barista Customer Search </title>
+        <link rel="stylesheet" href="../style.css">
+        <link rel="stylesheet" href="../barista.css">
+    </head>
+
+   <body>
+      <nav id="nav-bar">
+        <div class="nav">
+          <header class ="brand"> Badly
+           Brewed Coffee
+          </header>
+      
+          <div class="nav-right">
+            <ul class="nav-list">
+              <li><a href="../customer-search/outgoing-orders" class="tile">Outgoing Orders</a></li>
+              <li><a href="../customer-search/refund-requests" class="tile">Refund Requests</a></li>
+              <li><a href="../barista-dashboard" class ="tile">Main Dashboard</a></li>
+            </ul>
+    
+          <div class="bar-area-date">
+            Logged in: <%=Time.now.strftime("%B %d %Y") %>
+          </div>
+        </div> 
+        </div> 
+        </nav>
+
+    <main class="main-barista-dashboard">
+    <div class="welcome-container">
+      <h2> Welcome, Barista </h2>
+    </div>
+       <div class="search-page-wrapper">
+        <div class="search-container">
+              <form class ="customer-search-form" method="get" action="/process-customer-search">
+              <label for="cust-search">Search for a customer:</label>
+              <input
+                 type="text"
+                 id="cust-search"
+                 class="customer-search-input"
+                 name="customer_text_field"
+                 placeholder="Enter customer name or loyalty number.."
+              />
+
+              <input
+                type="submit"
+                class="customer-search-button"
+                value="Search"
+              >
+            </form>
+         </div>  
+     </div>
+    </main> 
+ </body>
+</html>
