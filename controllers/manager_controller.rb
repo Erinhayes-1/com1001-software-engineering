@@ -14,7 +14,11 @@ get "/manager-dashboard/manager-customer-search" do
     search_term = params[:customer_text_field]
     all_customers = [
         {id: 1, name:"Karin Haddon"},
-        {id: 2, name: "Matthew Dobson"}
+        {id: 2, name: "Matthew Dobson"},
+        {id: 3, name: "Erin Hayes"},
+        {id: 4, name: "Mohan Roda"},
+        {id: 5, name: "Edward Kinge"},
+        {id: 6, name: "Guy Allison"}
     ]
 
     if search_term.nil? || search_term.empty?
