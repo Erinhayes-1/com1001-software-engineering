@@ -29,7 +29,38 @@
       </nav>
     <main class="main-barista-dashboard">
         <div class="content-container">
-            <h3> Welcome, Barista </h3>
+            <h2>Outgoing orders </h2>
+
+            <div class="filter-container">
+              <label for="status">Filter</label>
+              <select name="status" id="status">
+                <option> Filter 1 </option>
+                <option> Filter 2 </option>
+                <option> Filter 3 </option>
+              </select>
+            </div>
+
+            <table class="orders-table">
+              <thead>
+              <tbody>
+                <tr>
+                    <th> Order ID </th>
+                    <th> Customer Name </th>
+                    <th> Item Ordered </th>
+                    <th> Cost </th>
+                    <th> Quantity </th>
+                    <th> Status </th>
+                </tr>
+                <tr>
+                    <td> 1 </td>
+                    <td> Jamie Blogg </td>
+                    <td> Beans </td>
+                    <td> 1.00 </td>
+                    <td> x1 </td>
+                    <td> Pending </td>
+                </tr>
+              </tbody>
+            </table>
         </div>
     </main>
 </body>
