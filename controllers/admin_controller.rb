@@ -26,6 +26,10 @@ get "/CreateEmployeeAccount" do
   erb :admin_create_employee_account
 end
 
+get "/AdminOrders" do
+  erb :admin_view_orders
+end
+
 
 # get "/filter-accounts" do
 #     @test = params.fetch("test","")
