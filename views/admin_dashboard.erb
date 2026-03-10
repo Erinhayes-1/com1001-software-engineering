@@ -41,15 +41,19 @@
             <input class="tile" type="reset" id="filter-buttons" value="Clear Filters">
           </form>
 
-        <div class="accounts-div">
-          <div class="card">
-            <%(1..20).each do |x| %>
-              <div class="tile-div">
-                <a class="tile" id="accounts" href="/user-detail-page">User detail page</a>
-              </div>
-            <%end%>
+          <div class="Other-Buttons" style="position: absolute;top: 65vh;left: 5vh;">
+            <button class="tile"> Create Employee Account </button>
           </div>
-        </div>
+
+          <div class="accounts-div">
+            <div class="card">
+              <%(1..20).each do |x| %>
+                <div class="tile-div">
+                  <a class="tile" id="accounts" href="/user-detail-page">User detail page</a>
+                </div>
+              <%end%>
+            </div>
+          </div>
 
         </div>
     </body>
