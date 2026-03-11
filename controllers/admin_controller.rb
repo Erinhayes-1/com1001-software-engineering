@@ -26,11 +26,11 @@ get "/admin-log-details" do
   erb :admin_log_details
 end
 
-get "/CreateEmployeeAccount" do
+get "/create-employee-account" do
   erb :admin_create_employee_account
 end
 
-get "/AdminOrders" do
+get "/admin-orders" do
   erb :admin_view_orders
 end
 
@@ -39,4 +39,7 @@ end
 #     @test = params.fetch("test","")
 #     puts @test
 #     redirect "/admin-dashboard"
+# end
+
+# get "sort-accounts" do
 # end

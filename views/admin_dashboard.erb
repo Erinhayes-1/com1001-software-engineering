@@ -10,41 +10,43 @@
         <div class="tab">
             <a class="tab-button" <%= 'id="selected-button"' if session[:selected_tab] == 'open_accounts'%> href="/admin-open-accounts">Open accounts</a>
             <a class="tab-button" <%= 'id="selected-button"' if session[:selected_tab] == 'suspended_accounts'%> href="/admin-suspended-accounts">Suspended accounts</a>
-            <a class="tab-button" <%= 'id="selected-button"' if session[:selected_tab] == 'deleted_accounts'%> h href="/admin-deleted-accounts">Deleted accounts</a>
+            <a class="tab-button" <%= 'id="selected-button"' if session[:selected_tab] == 'deleted_accounts'%> href="/admin-deleted-accounts">Deleted accounts</a>
         </div>
 
         <div class="dashboard-container">
-          <form method="get" action="/filter-accounts">
-            <ul class="filter-options">
+          <div>
+            <div class="filters">
+              <form method="get" action="/filter-accounts">
+                <ul class="filter-options">
+                  <h2>Filters:</h2>
+                  <li>
+                    <label for="Customer">Customer</label>
+                    <input type="checkbox" name="Staff">
+                  </li>
 
-              <li>
-                <label for="Customer">Customer</label>
-                <input type="checkbox" name="Staff" value="Customer">
-              </li>
+                  <li>
+                    <label for="Manager">Manager</label>
+                    <input type="checkbox" name="Manager">
+                  </li>
 
-              <li>
-                <label for="Manager">Manager</label>
-                <input type="checkbox" name="Manager" value="<%= h @test %>">
-              </li>
+                  <li>
+                    <label for="Admin">Admin</label>
+                    <input type="checkbox" name="Admin">
+                  </li>
 
-              <li>
-                <label for="Admin">Admin</label>
-                <input type="checkbox" name="Admin" value="Admin">
-              </li>
+                  <li>
+                    <label for="Staff">Staff</label>
+                    <input type="checkbox" name="Staff">
+                  </li>
+                </ul>
+                <input class="tile" id="filter-buttons" type="submit" value="Filter">
+                <input class="tile" type="reset" id="filter-buttons" value="Clear Filters">
+              </form>
+            </div>
 
-              <li>
-                <label for="Staff">Staff</label>
-                <input type="checkbox" name="Staff" value="Test1">
-              </li>
-            </ul>
-            <input class="tile" id="filter-buttons" type="submit" value="Filter">
-            <input class="tile" type="reset" id="filter-buttons" value="Clear Filters">
-          </form>
-
-          <div class="Other-Buttons" style="position: absolute;top: 65vh;left: 5vh;">
-            <a href="/CreateEmployeeAccount" class="tile"> Create Employee Account </a>
+            <a href="/create-employee-account" class="tile"> Create Employee Account </a>
             <br>
-            <a href="/AdminOrders" class="tile"> View Orders </a>
+            <a href="/admin-orders" class="tile"> View Orders </a>
           </div>
 
           <div class="accounts-div">
@@ -57,6 +59,20 @@
             </div>
           </div>
 
+          <div class="sort-div">
+            <h1> Sort </h1>
+            <form method="get" action="/sort-accounts" class="sort-form">
+              <select name="sort" class="sort-dropdown" id="sort">
+                <option>Date created (most recent)</option>
+                <option>Date created (least recent)</option>
+                <option>Alphabetical A-Z</option>
+                <option>Alphabetical Z-A</option>
+                <option>Most Recent Login</option>
+                <option>Least Recent Login</option>
+              </select>
+              <input type="Submit" value="Sort">
+            </form>
         </div>
+  
     </body>
 </html>
