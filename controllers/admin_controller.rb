@@ -18,8 +18,12 @@ get "/admin-deleted-accounts" do
     redirect "/admin-dashboard"
 end
 
-get "/user-detail-page" do
+get "/admin-user-detail-page" do
   erb :admin_user_details
+end
+
+get "/admin-log-details" do
+  erb :admin_log_details
 end
 
 # get "/filter-accounts" do
