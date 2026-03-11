@@ -1,9 +1,9 @@
 get "/admin-dashboard" do
-    erb :admin_dashboard
+    erb :"admin/admin_dashboard"
     #redirect instead of seperate pages?
 end
 
-get "/admin-open-accounts" do
+get "admin/admin-open-accounts" do
     session[:selected_tab] = "open_accounts"
     redirect "/admin-dashboard"
 end
@@ -19,19 +19,19 @@ get "/admin-deleted-accounts" do
 end
 
 get "/admin-user-detail-page" do
-  erb :admin_user_details
+  erb :"admin/admin_user_details"
 end
 
 get "/admin-log-details" do
-  erb :admin_log_details
+  erb :"admin/admin_log_details"
 end
 
 get "/create-employee-account" do
-  erb :admin_create_employee_account
+  erb :"admin/admin_create_employee_account"
 end
 
 get "/admin-orders" do
-  erb :admin_view_orders
+  erb :"admin/admin_view_orders"
 end
 
 
