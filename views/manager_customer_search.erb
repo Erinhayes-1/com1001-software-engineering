@@ -31,18 +31,38 @@
             <h3> Welcome, Manager </h3>
             <p>Date: <%=Time.now.strftime("%B %d %Y") %></p>
             <h4> Search for customers. </h4> 
-            <a class="Customer Loyalty" href="manager-customer-search/manager-customer-loyalties">
-                <div class="panel-content">
-                    <div class="panel-title">Test customer loyalty</div>
-             </div>
-            </a>
-            <form method ="get" action="/process-customer-search">
-             <p>
-              Seach for a customer:
-             <input type = "text" name = "customer_text_field" />
-           </p>
-           <p><input type = "submit" value="Submit"></p>
+            
+            <form method ="get" action="">
+             <label for = "customer_text_field">Customer name:</label>
+             <input type="text"
+             id="customer_text_field"
+             name="customer_text_field"
+             value="<%= @search_term %>">
+             <input type="submit" value="Search">
+
+             <a href="?">Clear</a>
            </form>
+
+           <table>
+             <thead>
+              <tr>
+                <th>ID</th>
+                <th>Name</th>
+              </tr>
+            </thead>
+            <tbody>
+              <% if @customers&& @customers.empty? %>
+                <tr><td colspan="2">No customers found</td></tr>
+              <% elsif @customers %>
+                <% @customers.each do |customer| %>
+                  <tr>
+                    <td><%= customer[:id] %></td>
+                    <td><%= customer[:name] %></td>
+                  </tr>
+                <% end %>
+              <% end %>
+            </tbody>
+          </table>
         </main>
      
 

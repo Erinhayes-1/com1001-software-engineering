@@ -6,8 +6,6 @@
     backdrop-filter: blur(12px);
 
     /* positioning */
-    display: flex;
-    flex-direction: row;
     justify-content: space-between;
     align-items: center;
     width: 100%;
@@ -16,38 +14,42 @@
     top: 0;
     left: 0;
     z-index: 1000;
-
-    padding: 15px 10px;
+    padding: 15px 20px;
 
 }
 
+/* coffee shop logo */
 .brand {
     display: inline-block;
     margin: 0;
     font-size: 25px;
     letter-spacing: 1px;
+    
 }
 
+/* container inside nav bar */
 .nav {
     display: flex;
     justify-content: space-between;
     align-items: center;
     padding: 2px 40px;
-    max-width: 100%;
+    width: 100%;
 }
 
+/* right side */
 .nav-right {
     display: flex;
     align-items: center;
-    gap: 20px;
+    gap: 30px;
+    flex-grow: 0.5;
 }
 
+/* links */
 .nav-list  {
     display: flex;
     list-style-type: none;
-    margin: 10px;
     padding: 5px;
-    gap: 10px;
+    gap: 30px;
 }
 
 .nav-list li {
@@ -55,6 +57,7 @@
     display: flex;
 }
 
+/* nav buttons */
 .nav-list .tile {
     display: inline-block;
     font-size: 15px;
@@ -62,9 +65,62 @@
     border: none;
     background: transparent;
     align-items: center;
-
+    gap: 40px;
+    padding: 18px 14px;
 }
 
+.nav-list .tile:hover {
+    background-color : rgba(255,248,240,0.15)
+}
+
+/* main content */
+main.main-barista-dashboard {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: calc(100vh - 100px);
+    padding: 50px;
+    margin-top: 90px;
+    box-sizing: border-box;
+}
+/* content inside main */
+.main-barista-dashboard .content-container {
+    text-align: center;
+    align-items: center;
+    background-color: rgba(255,248,240,0.1);
+    padding: 60px 80px;
+    border-radius: 20px;
+    box-shadow: 0 8px 25px rbga(0,0,0,0.2);
+    backdrop-filter: blur(10px);
+    max-width: 700px;
+}
+/* text */
+.main-barista-dashboard .content-container h3 {
+    font-size: 60px;
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+.bar-area-date {
+    margin-left: 250px;
+    padding-right: 20px;
+    font-size: 14px;
+}
+
+.search-page-wrapper {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    min-height: 400px;
+    margin-top: 50px;
+}
+
+.search-container label {
+    padding: 15px;
+    font-size: 36px;
+}
+
+
+    
 
 
 
