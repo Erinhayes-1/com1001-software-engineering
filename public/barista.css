@@ -1,5 +1,10 @@
 /* Barista pages formatting */
+/* body text */
+body {
+    font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif, sans-serif;
+}
 
+/* top bar positioning and colouring */
 #nav-bar {
     background-color: rgba(255,248,240,0.05);
     border-bottom: 1px solid rgba(255,248,240,0.10);
@@ -22,7 +27,7 @@
 .brand {
     display: inline-block;
     margin: 0;
-    font-size: 25px;
+    font-size: 30px;
     letter-spacing: 1px;
     
 }
@@ -60,7 +65,7 @@
 /* nav buttons */
 .nav-list .tile {
     display: inline-block;
-    font-size: 15px;
+    font-size: 16px;
     font-weight: 500;
     border: none;
     background: transparent;
@@ -94,18 +99,21 @@ main.main-barista-dashboard {
     backdrop-filter: blur(10px);
     max-width: 700px;
 }
-/* text */
+/* Main page text */
 .main-barista-dashboard .content-container h3 {
     font-size: 60px;
     font-weight: bold;
     margin-bottom: 20px;
 }
+
+/* date formatting in nav bar */
 .bar-area-date {
     margin-left: 250px;
     padding-right: 20px;
-    font-size: 14px;
+    font-size: 16px;
 }
 
+/* customer search container */
 .search-page-wrapper {
     display: flex;
     justify-content: center;
@@ -114,6 +122,7 @@ main.main-barista-dashboard {
     margin-top: 50px;
 }
 
+/* Search for a customer label */
 .search-container label {
     padding: 15px;
     font-size: 36px;
@@ -124,6 +133,7 @@ main.main-barista-dashboard {
     width: 100%;
     border-collapse: collapse;
     background-color: rgba(212, 163, 115, 0.2);
+    border-radius: 2px;
 }
 
 .orders-table th {
@@ -138,14 +148,40 @@ main.main-barista-dashboard {
     border-bottom: 2px solid rgba(255, 166, 0, 0.852);
 }
 
+
+/* filter button for outgoing orders table */
 .filter-container {
     display: flex;
     padding: 15px;
-
+    gap: 15px;
+    align-items: center;
+    margin-bottom: 15px;
 }
 
+.filter-dropdown-list {
+    background-color:  rgba(212, 163, 115, 0.2);
+    color: white;
+    border: 2px solid rgba(255, 166, 0, 0.852);
+    padding: 5px;
+    border-radius: 2px;
+    cursor: pointer;
+}
 
-    
+.apply-filter-btn {
+    background-color:  rgba(212, 163, 115, 0.2);
+    color: white;
+    border: 2px solid rgba(255, 166, 0, 0.852);
+    padding: 5px;
+    border-radius: 2px;
+    cursor: pointer;
+    text-transform: uppercase;
+}
+
+.apply-filter-btn:hover {
+    background-color: burlywood;
+    color:black;
+    box-shadow: 0 4px 15px rgba(212,163,115,0.4);
+}
 
 
 
