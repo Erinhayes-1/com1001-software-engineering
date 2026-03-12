@@ -37,3 +37,7 @@ end
 get "/outgoing-orders/customer-search" do
     erb :barista_customer_search
 end
+
+get "/landing-page" do
+    erb :all_user_landing_page
+end
