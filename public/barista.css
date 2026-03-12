@@ -119,6 +119,31 @@ main.main-barista-dashboard {
     font-size: 36px;
 }
 
+/* Outgoing orders table */
+.orders-table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: rgba(212, 163, 115, 0.2);
+}
+
+.orders-table th {
+    padding: 15px;
+    color: black;
+    text-align: center;
+    border-bottom: 2px solid rgba(255, 166, 0, 0.852);
+}
+
+.orders-table td {
+    padding 12px 15px;
+    border-bottom: 2px solid rgba(255, 166, 0, 0.852);
+}
+
+.filter-container {
+    display: flex;
+    padding: 15px;
+
+}
+
 
     
 
