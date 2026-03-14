@@ -1,4 +1,6 @@
 get "/admin-dashboard" do
+    @customers = Customer.all
+    puts @customers
     erb :"admin/admin_dashboard"
     #redirect instead of seperate pages?
 end
