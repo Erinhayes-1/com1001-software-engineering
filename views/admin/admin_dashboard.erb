@@ -55,13 +55,14 @@
           <div class="accounts-div">
             <div class="card">
               <!-- Loop through user accounts and place them as buttons on screen -->
-              <%(1..20).each do |x| %>
+              <%@customers.each do |customer|%>
                 <div class="tile-div">
-                  <a class="tile" id="accounts" href="/admin-user-detail-page">User detail page</a>
+                  <a class="tile" id="accounts" href="/admin-user-detail-page"><%=customer.Name%></a>
                 </div>
               <%end%>
             </div>
           </div>
+
           
           <!-- Div to hold sorting dropdown menu -->
           <div class="sort-div">
