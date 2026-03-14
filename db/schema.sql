@@ -1,4 +1,86 @@
-CREATE TABLE users (
-  email TEXT PRIMARY KEY,
-  password TEXT
+CREATE TABLE Customers (
+  CustomerID INTEGER PRIMARY KEY,
+  Name TEXT,
+  Email TEXT,
+  Password TEXT,
+  AccountCreationDate DATETIME,
+  AccountStatus TEXT,
+  LastLoginTime DATETIME
+);
+
+CREATE TABLE Employees (
+  EmployeeID INTEGER PRIMARY KEY,
+  Email TEXT,
+  Password TEXT,
+  Role TEXT
+);
+
+CREATE TABLE Items (
+  ItemID INTEGER PRIMARY KEY,
+  ItemDescription TEXT,
+  Price REAL,
+  CoffeeType TEXT,
+  BeanType TEXT,
+  Roastlvl TEXT
 )
+
+CREATE TABLE Orders (
+  OrderID INTEGER PRIMARY KEY,
+  CustomerID INTEGER,
+  Time DATETIME,
+  TotalCost REAL,
+  OrderStatus TEXT,
+  FOREIGN KEY (CustomerID) REFERENCES Customers(CustomerID)
+);
+
+CREATE TABLE OrderItems (
+  OrderID INTEGER,
+  ItemID INTEGER,
+  Quantity INTEGER,
+  Price REAL,
+  PRIMARY KEY (OrderID, ItemID),
+  FOREIGN KEY (OrderID) REFERENCES Orders(OrderID),
+  FOREIGN KEY (ItemID) REFERENCES Items(ItemID)
+);
+
+CREATE TABLE Stocks (
+  StockID INTEGER PRIMARY KEY,
+  ItemID INTEGER,
+  StockNum INTEGER,
+  LowThreshold INTEGER,
+  FOREIGN KEY (ItemID) REFERENCES Items(ItemID)
+);
+
+CREATE TABLE Loyalty (
+  LoyaltyID INTEGER PRIMARY KEY,
+  CustomerID INTEGER,
+  Discount REAL,
+  StampCount INTEGER,
+  FOREIGN KEY (CustomerID) REFERENCES Customers(CustomerID)
+);
+
+CREATE TABLE Payments (
+  PaymetID INTEGER PRIMARY KEY,
+  OrderID INTEGER,
+  StoreOrderNumb TEXT,
+  ShippingID INTEGER,
+  PaymentStatus TEXT,
+  FOREIGN KEY (OrderID) REFERENCES Orders(OrderID)
+);
+
+CREATE TABLE Refunds (
+  RefundID INTEGER PRIMARY KEY,
+  OrderID INTEGER,
+  CustomerID INTEGER,
+  ExternalTrackID TEXT,
+  FOREIGN KEY (OrderID) REFERENCES Orders(OrderID),
+  FOREIGN KEY (CustomerID) REFERENCES Customers(CustomerID)
+);
+
+CREATE TABLE Accessibility (
+  AccessID INTEGER PRIMARY KEY,
+  CustomerID INTEGER,
+  FontSize INTEGER,
+  DarkMode BOOLEAN,
+  FOREIGN KEY (CustomerID) REFERENCES Customers(CustomerID)
+);
