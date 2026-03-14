@@ -1,22 +1,25 @@
 <!DOCTYPE html>
 <html>
     <head>
-        <link rel="stylesheet" href="style.css">
-        <link rel="stylesheet" href="admin_style.css">
-        <title> Admin Dashboard </title>
+      <link rel="stylesheet" href="style.css">
+      <link rel="stylesheet" href="admin.css">
+      <title> Admin Dashboard </title>
     </head>
     <body>
 
+        <!-- Tabs on the top of the screen to select account type -->
         <div class="tab">
-            <a class="tab-button" <%= 'id="selected-button"' if session[:selected_tab] == 'open_accounts'%> href="/admin-open-accounts">Open accounts</a>
-            <a class="tab-button" <%= 'id="selected-button"' if session[:selected_tab] == 'suspended_accounts'%> href="/admin-suspended-accounts">Suspended accounts</a>
-            <a class="tab-button" <%= 'id="selected-button"' if session[:selected_tab] == 'deleted_accounts'%> href="/admin-deleted-accounts">Deleted accounts</a>
+          <a class="tab-button" <%= 'id="selected-button"' if session[:selected_tab] == 'open_accounts'%> href="/admin-open-accounts">Open accounts</a>
+          <a class="tab-button" <%= 'id="selected-button"' if session[:selected_tab] == 'suspended_accounts'%> href="/admin-suspended-accounts">Suspended accounts</a>
+          <a class="tab-button" <%= 'id="selected-button"' if session[:selected_tab] == 'deleted_accounts'%> href="/admin-deleted-accounts">Deleted accounts</a>
         </div>
 
         <div class="dashboard-container">
           <div>
+            <!-- Div to hold filters in the form of checkboxes-->
             <div class="filters">
               <form method="get" action="/filter-accounts">
+                <!-- List full of filter options -->
                 <ul class="filter-options">
                   <h2>Filters:</h2>
                   <li>
@@ -51,6 +54,7 @@
 
           <div class="accounts-div">
             <div class="card">
+              <!-- Loop through user accounts and place them as buttons on screen -->
               <%(1..20).each do |x| %>
                 <div class="tile-div">
                   <a class="tile" id="accounts" href="/admin-user-detail-page">User detail page</a>
@@ -58,7 +62,8 @@
               <%end%>
             </div>
           </div>
-
+          
+          <!-- Div to hold sorting dropdown menu -->
           <div class="sort-div">
             <h1> Sort </h1>
             <form method="get" action="/sort-accounts" class="sort-form">

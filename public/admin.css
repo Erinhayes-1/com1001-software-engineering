@@ -36,14 +36,13 @@
 }
 
 input[type="checkbox"] {
-  width: 20px;
-  height: 20px
+  width: 17px;
+  height: 17px
 }
 
 .filter-options {
-  font-size: 30px;
+  font-size: 25px;
   list-style-type: none;
-  padding-bottom: 5%;
 }
 
 #filter-buttons {
