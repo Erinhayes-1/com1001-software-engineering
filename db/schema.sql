@@ -21,7 +21,8 @@ CREATE TABLE Items (
   Price REAL,
   CoffeeType TEXT,
   BeanType TEXT,
-  Roastlvl TEXT
+  Roastlvl TEXT,
+  Origin TEXT
 )
 
 CREATE TABLE Orders (
