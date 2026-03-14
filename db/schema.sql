@@ -22,7 +22,7 @@ CREATE TABLE Items (
   CoffeeType TEXT,
   BeanType TEXT,
   Roastlvl TEXT
-)
+);
 
 CREATE TABLE Orders (
   OrderID INTEGER PRIMARY KEY,
