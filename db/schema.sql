@@ -25,6 +25,7 @@ CREATE TABLE Items (
   Origin TEXT
 )
 
+
 CREATE TABLE Orders (
   OrderID INTEGER PRIMARY KEY,
   CustomerID INTEGER,
