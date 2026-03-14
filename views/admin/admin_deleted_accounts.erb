@@ -1,14 +1,84 @@
 <!DOCTYPE html>
 <html>
     <head>
-        <link rel="stylesheet" href="style.css">
-        <title> Admin Dashboard </title>
+      <link rel="stylesheet" href="style.css">
+      <link rel="stylesheet" href="admin.css">
+      <title> Admin Dashboard </title>
     </head>
     <body>
+
+        <!-- Tabs on the top of the screen to select account type -->
         <div class="tab">
-            <a class="tab-button" href="/admin-open-accounts">Open accounts</a>
-            <a class="tab-button" href="/admin-suspended-accounts">Suspended accounts</a>
-            <a class="tab-button" id="selected-button" href="/admin-deleted-accounts">Deleted accounts</a>
+          <a class="tab-button" <%= 'id="selected-button"' if session[:selected_tab] == 'open_accounts'%> href="/admin-open-accounts">Open accounts</a>
+          <a class="tab-button" <%= 'id="selected-button"' if session[:selected_tab] == 'suspended_accounts'%> href="/admin-suspended-accounts">Suspended accounts</a>
+          <a class="tab-button" <%= 'id="selected-button"' if session[:selected_tab] == 'deleted_accounts'%> href="/admin-deleted-accounts">Deleted accounts</a>
         </div>
+
+        <div class="dashboard-container">
+          <div>
+            <!-- Div to hold filters in the form of checkboxes-->
+            <div class="filters">
+              <form method="get" action="/filter-accounts">
+                <!-- List full of filter options -->
+                <ul class="filter-options">
+                  <h2>Filters:</h2>
+                  <li>
+                    <label for="Customer">Customer</label>
+                    <input type="checkbox" name="Staff">
+                  </li>
+
+                  <li>
+                    <label for="Manager">Manager</label>
+                    <input type="checkbox" name="Manager">
+                  </li>
+
+                  <li>
+                    <label for="Admin">Admin</label>
+                    <input type="checkbox" name="Admin">
+                  </li>
+
+                  <li>
+                    <label for="Staff">Staff</label>
+                    <input type="checkbox" name="Staff">
+                  </li>
+                </ul>
+                <input class="tile" id="filter-buttons" type="submit" value="Filter">
+                <input class="tile" type="reset" id="filter-buttons" value="Clear Filters">
+              </form>
+            </div>
+
+            <a href="/create-employee-account" class="tile"> Create Employee Account </a>
+            <br>
+            <a href="/admin-orders" class="tile"> View Orders </a>
+          </div>
+
+          <div class="accounts-div">
+            <div class="card">
+              <!-- Loop through user accounts and place them as buttons on screen -->
+              <%@customers.each do |customer|%>
+                <div class="tile-div">
+                  <a class="tile" id="accounts" href="/admin-user-detail-page"><%=customer.Name if customer.AccountStatus == "deleted"%></a>
+                </div>
+              <%end%>
+            </div>
+          </div>
+          
+          <!-- Div to hold sorting dropdown menu -->
+          <div class="sort-div">
+            <h1> Sort </h1>
+            <form method="get" action="/sort-accounts" class="sort-form">
+              <select name="sort" class="sort-dropdown" id="sort">
+                <option>Date created (most recent)</option>
+                <option>Date created (least recent)</option>
+                <option>Alphabetical A-Z</option>
+                <option>Alphabetical Z-A</option>
+                <option>Most Recent Login</option>
+                <option>Least Recent Login</option>
+              </select>
+              <input type="Submit" value="Sort">
+            </form>
+          </div>  
+        </div>
+  
     </body>
 </html>

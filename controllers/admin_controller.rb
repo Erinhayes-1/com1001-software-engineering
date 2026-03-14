@@ -1,23 +1,24 @@
 get "/admin-dashboard" do
     @customers = Customer.all
-    puts @customers
     erb :"admin/admin_dashboard"
-    #redirect instead of seperate pages?
 end
 
-get "admin/admin-open-accounts" do
+get "/admin-open-accounts" do
+    @customers = Customer.where(AccountStatus: "active")
     session[:selected_tab] = "open_accounts"
-    redirect "/admin-dashboard"
+    erb :"admin/admin_open_accounts"
 end
 
 get "/admin-suspended-accounts" do
+    @customers = Customer.where(AccountStatus: "suspended")
     session[:selected_tab] = "suspended_accounts"
-    redirect "/admin-dashboard"
+    erb :"admin/admin_suspended_accounts"
 end
 
 get "/admin-deleted-accounts" do
+    @customers = Customer.where(AccountStatus: "deleted")
     session[:selected_tab] = "deleted_accounts"
-    redirect "/admin-dashboard"
+    erb :"admin/admin_deleted_accounts"
 end
 
 get "/admin-user-detail-page" do
