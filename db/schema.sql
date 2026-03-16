@@ -22,7 +22,8 @@ CREATE TABLE Items (
   CoffeeType TEXT,
   BeanType TEXT,
   Roastlvl TEXT,
-  Origin TEXT
+  Origin TEXT,
+  Category TEXT
 )
 
 
