@@ -26,7 +26,6 @@ CREATE TABLE Items (
   Category TEXT
 )
 
-
 CREATE TABLE Orders (
   OrderID INTEGER PRIMARY KEY,
   CustomerID INTEGER,
@@ -77,6 +76,9 @@ CREATE TABLE Refunds (
   OrderID INTEGER,
   CustomerID INTEGER,
   ExternalTrackID TEXT,
+  RefundAmount REAL,
+  Reason TEXT,
+  RefundStatus TEXT,
   FOREIGN KEY (OrderID) REFERENCES Orders(OrderID),
   FOREIGN KEY (CustomerID) REFERENCES Customers(CustomerID)
 );
