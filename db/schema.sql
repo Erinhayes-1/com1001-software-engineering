@@ -22,9 +22,9 @@ CREATE TABLE Items (
   CoffeeType TEXT,
   BeanType TEXT,
   Roastlvl TEXT,
-  Origin TEXT
+  Origin TEXT,
+  Category TEXT
 )
-
 
 CREATE TABLE Orders (
   OrderID INTEGER PRIMARY KEY,
@@ -32,6 +32,7 @@ CREATE TABLE Orders (
   Time DATETIME,
   TotalCost REAL,
   OrderStatus TEXT,
+  OrderType TEXT,
   FOREIGN KEY (CustomerID) REFERENCES Customers(CustomerID)
 );
 
@@ -75,6 +76,9 @@ CREATE TABLE Refunds (
   OrderID INTEGER,
   CustomerID INTEGER,
   ExternalTrackID TEXT,
+  RefundAmount REAL,
+  Reason TEXT,
+  RefundStatus TEXT,
   FOREIGN KEY (OrderID) REFERENCES Orders(OrderID),
   FOREIGN KEY (CustomerID) REFERENCES Customers(CustomerID)
 );
