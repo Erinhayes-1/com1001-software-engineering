@@ -33,6 +33,7 @@ CREATE TABLE Orders (
   Time DATETIME,
   TotalCost REAL,
   OrderStatus TEXT,
+  OrderType TEXT,
   FOREIGN KEY (CustomerID) REFERENCES Customers(CustomerID)
 );
 
