@@ -57,7 +57,12 @@
               <!-- Loop through user accounts and place them as buttons on screen -->
               <%@customers.each do |customer|%>
                 <div class="tile-div">
-                  <a class="tile" id="accounts" href="/admin-user-detail-page"><%=customer.Name if customer.AccountStatus == "active"%></a>
+                  <a class="tile" id="accounts" href="/admin-user-detail-page">
+                  <span class="main-text"> Name: <%=customer.Name%></span>
+                  <span class="sub-text">Email: <%=customer.Email%></span>
+                  <span class="sub-text">Creation Date: <%=customer.AccountCreationDate%></span>
+                  <span class="sub-text">Most Recent Activity: <%=customer.LastLoginTime%></span>
+                  </a>
                 </div>
               <%end%>
             </div>
