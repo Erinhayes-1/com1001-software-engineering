@@ -14,6 +14,11 @@
           <a class="tab-button" <%= 'id="selected-button"' if session[:selected_tab] == 'deleted_accounts'%> href="/admin-deleted-accounts">Deleted accounts</a>
         </div>
 
+        <form method="get" action="/account-search" class="search-bar-form">
+          <input type="text" class="search-bar" name="account_search_field" value="<%= @search_term %>">
+          <input type="submit" value="Search" class="submit-button">
+        </form>
+
         <div class="dashboard-container">
           <div>
             <!-- Div to hold filters in the form of checkboxes-->

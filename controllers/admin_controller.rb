@@ -1,24 +1,40 @@
 get "/admin-dashboard" do
-    @customers = Customer.all
-    erb :"admin/admin_dashboard"
+  @customers = Customer.all
+  erb :"admin/admin_dashboard"
+end
+
+get "/account-search" do
+  search_term = params[:account_search_field]
+  all_customers = Customer.all
+
+  if search_term.nil? || search_term.empty?
+    @customers = all_customers
+  else
+    @customers = all_customers.select do |customer|
+      customer.Name.downcase.include?(search_term.downcase)
+    end
+  end
+
+  @search_term = search_term
+  erb :"admin/admin_dashboard"
 end
 
 get "/admin-open-accounts" do
-    @customers = Customer.where(AccountStatus: "active")
-    session[:selected_tab] = "open_accounts"
-    erb :"admin/admin_open_accounts"
+  @customers = Customer.where(AccountStatus: "active")
+  session[:selected_tab] = "open_accounts"
+  erb :"admin/admin_open_accounts"
 end
 
 get "/admin-suspended-accounts" do
-    @customers = Customer.where(AccountStatus: "suspended")
-    session[:selected_tab] = "suspended_accounts"
-    erb :"admin/admin_suspended_accounts"
+  @customers = Customer.where(AccountStatus: "suspended")
+  session[:selected_tab] = "suspended_accounts"
+  erb :"admin/admin_suspended_accounts"
 end
 
 get "/admin-deleted-accounts" do
-    @customers = Customer.where(AccountStatus: "deleted")
-    session[:selected_tab] = "deleted_accounts"
-    erb :"admin/admin_deleted_accounts"
+  @customers = Customer.where(AccountStatus: "deleted")
+  session[:selected_tab] = "deleted_accounts"
+  erb :"admin/admin_deleted_accounts"
 end
 
 get "/admin-user-detail-page" do
