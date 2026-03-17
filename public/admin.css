@@ -76,3 +76,12 @@ input[type="checkbox"] {
 .sort-div h1 {
   margin-bottom: 5%;
 }
+
+.main-text {
+  font-size: 30px;
+}
+
+.sub-text {
+  font-size: 15px;
+  color: #7f7f7f;
+}
