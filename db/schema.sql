@@ -24,7 +24,7 @@ CREATE TABLE Items (
   Roastlvl TEXT,
   Origin TEXT,
   Category TEXT
-)
+);
 
 CREATE TABLE Orders (
   OrderID INTEGER PRIMARY KEY,
