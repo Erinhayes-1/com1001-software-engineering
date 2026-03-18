@@ -85,3 +85,21 @@ input[type="checkbox"] {
   font-size: 15px;
   color: #7f7f7f;
 }
+
+.search-bar-form {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding-top: 10px;
+}
+
+.search-bar {
+  border-radius: 8px;
+  margin-right: 5px;
+  height: 25px;
+  font-size: 25px;
+}
+
+.submit-button {
+  border-radius: 10px;
+}
