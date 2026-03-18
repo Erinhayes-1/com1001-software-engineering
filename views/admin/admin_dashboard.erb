@@ -1,20 +1,20 @@
 <!DOCTYPE html>
 <html>
     <head>
-      <link rel="stylesheet" href="style.css">
-      <link rel="stylesheet" href="admin.css">
+      <link rel="stylesheet" href="/style.css">
+      <link rel="stylesheet" href="/admin.css">
       <title> Admin Dashboard </title>
     </head>
     <body>
 
         <!-- Tabs on the top of the screen to select account type -->
         <div class="tab">
-          <a class="tab-button" <%= 'id="selected-button"' if session[:selected_tab] == 'open_accounts'%> href="/admin-open-accounts">Open accounts</a>
-          <a class="tab-button" <%= 'id="selected-button"' if session[:selected_tab] == 'suspended_accounts'%> href="/admin-suspended-accounts">Suspended accounts</a>
-          <a class="tab-button" <%= 'id="selected-button"' if session[:selected_tab] == 'deleted_accounts'%> href="/admin-deleted-accounts">Deleted accounts</a>
+          <a class="tab-button" <%= 'id="selected-button"' if session[:selected_tab] == 'open_accounts'%> href="/admin-dashboard/admin-open-accounts">Open accounts</a>
+          <a class="tab-button" <%= 'id="selected-button"' if session[:selected_tab] == 'suspended_accounts'%> href="/admin-dashboard/admin-suspended-accounts">Suspended accounts</a>
+          <a class="tab-button" <%= 'id="selected-button"' if session[:selected_tab] == 'deleted_accounts'%> href="/admin-dashboard/admin-deleted-accounts">Deleted accounts</a>
         </div>
 
-        <form method="get" action="/account-search-all" class="search-bar-form">
+        <form method="get" action="/admin-dashboard/account-search" class="search-bar-form">
           <input type="text" class="search-bar" name="account_search_field" value="<%= @search_term %>">
           <input type="submit" value="Search" class="submit-button">
         </form>
