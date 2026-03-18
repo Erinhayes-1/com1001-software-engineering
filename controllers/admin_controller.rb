@@ -3,9 +3,25 @@ get "/admin-dashboard" do
   erb :"admin/admin_dashboard"
 end
 
-get "/account-search" do
+get "/account-search-all" do
   search_term = params[:account_search_field]
   all_customers = Customer.all
+
+  if search_term.nil? || search_term.empty?
+    @customers = all_customers
+  else
+    @customers = all_customers.select do |customer|
+      customer[:Name].to_s.downcase.include?(search_term.downcase)
+    end
+  end
+
+  @search_term = search_term
+  erb :"admin/admin_dashboard"
+end
+
+get "/account-search-open" do
+  search_term = params[:account_search_field]
+  all_customers = Customer.where(AccountStatus: "active").all
 
   if search_term.nil? || search_term.empty?
     @customers = all_customers
@@ -16,7 +32,39 @@ get "/account-search" do
   end
 
   @search_term = search_term
-  erb :"admin/admin_dashboard"
+  erb :"admin/admin_open_accounts"
+end
+
+get "/account-search-suspended" do
+  search_term = params[:account_search_field]
+  all_customers = Customer.where(AccountStatus: "suspended").all
+
+  if search_term.nil? || search_term.empty?
+    @customers = all_customers
+  else
+    @customers = all_customers.select do |customer|
+      customer.Name.downcase.include?(search_term.downcase)
+    end
+  end
+
+  @search_term = search_term
+  erb :"admin/admin_suspended_accounts"
+end
+
+get "/account-search-deleted" do
+  search_term = params[:account_search_field]
+  all_customers = Customer.where(AccountStatus: "deleted").all
+
+  if search_term.nil? || search_term.empty?
+    @customers = all_customers
+  else
+    @customers = all_customers.select do |customer|
+      customer.Name.downcase.include?(search_term.downcase)
+    end
+  end
+
+  @search_term = search_term
+  erb :"admin/admin_deleted_accounts"
 end
 
 get "/admin-open-accounts" do
