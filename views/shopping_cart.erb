@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <link rel="stylesheet" href="../style.css">
+        <title>Shopping Cart</title>
+    </head>
+
+    <body>
+        <div class="page">
+            <div class="shell">
+                <div class="card">
+                    <div class="brand">Shopping Cart</div>
+                    <div class="subtitle">Items currently in your cart.</div>
+
+                    <% if @cart_items.empty? %>
+                        <p>Cart is empty</p>
+                    <% else %>
+                        <% @cart_items.each do |item| %>
+                            <p>
+                                <%= item[:ItemDescription] %> |
+                                £<%= item[:Price] %> |
+                                Qty: <%= item[:Quantity] %>
+                            </p>
+                        <% end %>
+                    <% end %>
+
+                    <p> Total: £<%= @total_cost %> </p>
+
+                    <a href="in-store-item-menu">Back</a>
+
+
+                </div>  
+            </div>  
+        </div>
+    </body>
+</html>
