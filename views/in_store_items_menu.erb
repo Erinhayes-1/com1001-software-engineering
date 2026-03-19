@@ -10,7 +10,6 @@
             <div class="shell">
                 <div class="card">
                     <div class="menu-top">
-
                         <div>
                             <div class="brand">Badly Brewed Coffee</div>
                             <div class="subtitle"> The menu for all items, purchasable in-store.</div>
@@ -23,10 +22,13 @@
 
                             <div class="menu-tile">
                                 <div class="add-to-cart-button">
-                                    <button>Add to cart</button>
+                                    <form action="cart/add" method="post">
+                                        <input type="hidden" name="item_id" value="1">
+                                        <button type="submit"> Add to cart </button>
+                                    </form>
                                 </div>
                                 <div class="menu-tile-name">Cappuccino</div>
-                                <a href="#" class="menu-image cappuccino-image"></a>
+                                <div class="menu-image cappuccino-image"></div>
                                 <div class="menu-tile-description">
                                     Espresso with steamed milk and a thick foam layer
                                 </div>
