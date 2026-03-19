@@ -17,7 +17,63 @@ post "/customer-dashboard/cart/add" do
   item_id = params[:item_id].to_i #take out item id from the post, convert to int
   customer_id = 1 #temp until log in is set up
 
-  puts "customer #{customer_id} added item: #{item_id} to cart"
+  # Check if anything is currently in cart:
+  cart = DB[:Orders]
+    .where(CustomerID: customer_id, OrderStatus: "Cart")
+    .first
+
+  # If cart is empty, make a row
+  if cart.nil?
+    cart_id = DB[:Orders].insert(
+      CustomerID: customer_id,
+      Time: Time.now,
+      TotalCost: 0,
+      OrderStatus: "Cart",
+      OrderType: "Instore"
+    )
+  else
+    cart_id = cart[:OrderID]
+  end
+
+  # Find the item selected
+  item = DB[:Items].where(ItemID: item_id).first
+
+  # Add item to cart
+  DB[:OrderItems].insert(
+    OrderID: cart_id,
+    ItemID: item_id,
+    Quantity: 1,
+    Price: item[:Price]
+  )
 
   redirect "/customer-dashboard/in-store-item-menu"
+    
 end
+
+get "/customer-dashboard/cart" do
+  customer_id = 1
+
+  cart = DB[:Orders]
+    .where(CustomerID: customer_id, OrderStatus: "Cart")
+    .first
+
+  if cart.nil?
+    @cart_items = []
+    @total_cost = 0
+  else
+    @cart_items = DB[:OrderItems]
+      .join(:Items, ItemID: :ItemID)
+      .where(OrderID: cart[:OrderID])
+      .select(:ItemDescription, Sequel[:OrderItems][:Price], :Quantity)
+      .all
+
+    @total_cost = @cart_items.sum do |item|
+      item[:Price] * item[:Quantity]
+    end
+
+    erb :shopping_cart
+  end
+end
+
+
+
