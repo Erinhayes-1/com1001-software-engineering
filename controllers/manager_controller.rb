@@ -3,6 +3,15 @@ get "/manager-dashboard" do
 end
 
 get "/manager-dashboard/manager-menu" do
+    @item_search = params.fetch("item_search", "").strip
+
+    @Items = if @item_search.empty?
+                Item.all
+             else
+                Item.where(Sequel.ilike(:ItemDescription, "%#{@item_search}%"))
+             end
+
+    erb :manager_menu_view
     erb :manager_menu_view
 end
 

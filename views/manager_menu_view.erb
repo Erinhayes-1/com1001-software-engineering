@@ -6,7 +6,45 @@
     </head>
 
     <body> 
-        <h1> Menu for manager. </h1> 
-        <p> test text </p>
+        <div class = "navigation">
+        <form>
+            <p>Enter an item to view on the menu:
+            <input type="text" name="item_search" value="<%= h @item_search %>"/>
+            <input type="submit" value="Submit" /></p>
+        </form>
+
+        <p><a href="/add">Add a new item to the menu</a>.</p>
+        </div>
+
+        <br />
+        <% if @Items.count > 0 %>
+        <table>
+          <tr>
+              <th>ItemID</th>
+              <th>ItemDescription></th>
+              <th>Price</th>
+              <th>CoffeeType></th>
+              <th>BeanType></th>
+              <th>Roastlvl></th>
+              <th>Origin></th>
+              <th>Category></th>
+            </tr>
+        <% @Items.each do |item| %>
+            <tr>
+              <td><%= h item.ItemID %></td>
+              <td><%= h item.ItemDescription %></td>
+              <td><%= h item.Price %></td>
+              <td><%= h item.CoffeeType %></td>
+              <td><%= h item.BeanType %></td>
+              <td><%= h item.Roastlvl %></td>
+              <td><%= h item.Origin %></td>
+              <td><%= h item.Category %></td>
+              <td><a href ="/edit?id=<%= h item.ItemID %>">Edit</a></td>
+            </tr>
+        <% end %>
+        </table>
+        <% else %>
+          <p> There are no items called this. </p>
+        <% end %>
     </body>
 </html>
