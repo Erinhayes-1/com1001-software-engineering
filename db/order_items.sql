@@ -3,7 +3,7 @@
 -- ONLINE ORDERS --
 INSERT INTO OrderItems VALUES(500,101,1,12.50); -- 1x Ethiopian Beans
 INSERT INTO OrdersItems VALUES(501,101,2,12.50); -- 2x Ethiopian Beans
-INSERT INTO OrderItems VALUES(502,102,1,15.00); -- 1x Arabic Beans
+INSERT INTO OrdersItems VALUES(502,102,1,15.00); -- 1x Arabic Beans
 INSERT INTO OrdersItems VALUES(503,102,2,15.00); -- 2x Arabic Beans
 INSERT INTO OrdersItems Values(504,103,1,18.25); -- 1x Sumatran Beans
 INSERT INTO OrdersItems Values(505,103,2,18.25); -- 2x Sumatran Beans
