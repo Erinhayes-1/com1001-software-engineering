@@ -30,11 +30,59 @@
         </div>
       </nav>
 
-    <main class="main-barista-dashboard">
+   <main class="main-barista-dashboard">
         <div class="content-container">
-            <h3> Welcome, Barista </h3>
+            <h2> Refund Requests </h2>
+
+            <div class="filter-container">
+              <select name="status" id="status" class="filter-dropdown-list">
+                <option value="to-fulfil">Pending</option>
+                <option value="ready">Approved</option>
+                <option value="shipped">Rejected</option>
+              </select>
+
+              <button type="button" class="apply-filter-btn">Apply Filter</button>
+            </div>
+
+            <table class="orders-table">
+              <thead>
+              <tbody>
+                <tr class="clickable-row" onclick="window.location='#detail-view-500'">
+                    <th> Order ID </th>
+                    <th> Customer ID </th>
+                    <th> Tracking ID </th>
+                    <th> Reason </th>
+                    <th> Refund Amount </th>
+                    <th> Status </th>
+                </tr>
+                <tr>
+                    <td> 1 </td>
+                    <td> 1 </td>
+                    <td> dekwfwk </td>
+                    <td> late delivery </td>
+                    <td> 1.00 </td>
+                    <td> Pending</td>
+                </tr>
+                <tr>
+                    <td> 1 </td>
+                    <td> Jamie Blogg </td>
+                    <td> Beans </td>
+                    <td> 1.00 </td>
+                    <td> x1 </td>
+                    <td> To fulfil</td>
+                </tr>
+                <tr>
+                    <td> 1 </td>
+                    <td> Jamie Blogg </td>
+                    <td> Beans </td>
+                    <td> 1.00 </td>
+                    <td> x1 </td>
+                    <td> To fulfil</td>
+                </tr>
+              </tbody>
+            </table>
         </div>
     </main>
- 
 </body>
 </html>
+
