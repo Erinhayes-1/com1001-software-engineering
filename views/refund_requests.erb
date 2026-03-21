@@ -47,7 +47,7 @@
             <table class="orders-table">
               <thead>
               <tbody>
-                <tr class="clickable-row" onclick="window.location='#detail-view-500'">
+                <tr>
                     <th> Order ID </th>
                     <th> Customer ID </th>
                     <th> Tracking ID </th>
@@ -56,12 +56,18 @@
                     <th> Status </th>
                 </tr>
                 <tr>
-                    <td> 1 </td>
+                    <td> #500 </td>
                     <td> 1 </td>
                     <td> dekwfwk </td>
                     <td> late delivery </td>
                     <td> 1.00 </td>
-                    <td> Pending</td>
+                    <td>
+                      <select name="status_500" class="status-dropdown">
+                        <option value="Pending" selected>Pending</option>
+                        <option value="Approved">Approve</option>
+                        <option value="Rejected">Rejected</option>
+                      </select>
+                    </td>
                 </tr>
                 <tr>
                     <td> 1 </td>
@@ -69,7 +75,13 @@
                     <td> Beans </td>
                     <td> 1.00 </td>
                     <td> x1 </td>
-                    <td> To fulfil</td>
+                    <td> 
+                      <select name="status_501" class="status-dropdown">
+                        <option value="Pending" selected>Pending</option>
+                        <option value="Approved">Approve</option>
+                        <option value="Rejected">Rejected</option>
+                      </select>
+                    </td>
                 </tr>
                 <tr>
                     <td> 1 </td>
@@ -77,7 +89,13 @@
                     <td> Beans </td>
                     <td> 1.00 </td>
                     <td> x1 </td>
-                    <td> To fulfil</td>
+                    <td> 
+                       <select name="status_501" class="status-dropdown">
+                        <option value="Pending" selected>Pending</option>
+                        <option value="Approved">Approve</option>
+                        <option value="Rejected">Rejected</option>
+                      </select>
+                    </td>
                 </tr>
               </tbody>
             </table>
