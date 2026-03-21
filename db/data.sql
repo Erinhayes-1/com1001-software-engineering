@@ -1,0 +1,154 @@
+-- Customer data --
+-- Format: CustomerID, Name, Email, Password, AccountCreationDate, AccountStatus, LastLogin, Allergies
+INSERT INTO Customers Values(1, "Mohan", "mohan@gmail.com", "Password123", '2026-3-14', "active", '2026-3-14', 'Lactose Intolerant');
+INSERT INTO Customers Values(2, "Karin", "Karin@gmail.com", "Password123", '2026-1-21', "suspended", '2026-3-22', 'None');
+INSERT INTO Customers Values(3, "Matthew", "Mathew@gmail.com", "Password123", '2026-3-14', "active", '2026-3-14', 'Gluten Intolerant');
+INSERT INTO Customers Values(4, "Edward", "Edward@gmail.com", "Password123", '2026-2-17', "deleted", '2026-3-10', 'None');
+INSERT INTO Customers Values(5, "Erin", "Erin@gmail.com", "Password123", '2026-2-10', "active", '2026-3-14', 'Severe Hazelnut Allergy');
+INSERT INTO Customers Values(6, "Guy", "Guy@gmail.com", "Password123", '2026-1-11', "active", '2026-3-14', 'None');
+INSERT INTO Customers Values(7, "Bob", "Bob@gmail.com", "Password123", '2026-3-20', "deleted", '2026-3-20', 'None');
+INSERT INTO Customers Values(8, "Sophie", "Sophie@gmail.com", "Password123", '2026-3-12', "active", '2026-3-21', 'Soy Intolerant');
+INSERT INTO Customers Values(9, "Jim", "Jim@gmail.com", "Password123", '2026-3-22', "suspended", '2026-3-22', 'None');
+
+-- Employees data --
+-- Format: EmployeeID, Email, Password, Role
+-- Baristas --
+INSERT INTO Employees VALUES(1, 'alex12@gmail.com', 'barista123', 'Barista');
+INSERT INTO Employees VALUES(2, 'jessica63@gmail.com', 'barista456', 'Barista');
+INSERT INTO Employees VALUES(3, 'morgan76@gmail.com', 'barista789', 'Barista');
+INSERT INTO Employees VALUES(4, 'leah90@gmail.com', 'barista101', 'Barista');
+-- Managers --
+INSERT INTO Employees VALUES(5, 'taylor24@gmail.com', 'manager111', 'Manager');
+INSERT INTO Employees VALUES(6, 'joe45@gmail.com', 'manager222', 'Manager');
+-- Admins --
+INSERT INTO Employees VALUES(7, 'lily58@gmail.com', 'admin091','Admin');
+INSERT INTO Employees VALUES(8, 'samuel01@gmail.com', 'admin541', 'Admin');
+
+-- Items --
+-- Format: ItemID, Item Desc, Price, CoffeeType, BeanType, RoastLvl, Origin, Category
+-- Beans --
+INSERT INTO Items Values(101,'Ethiopian Yirgacheffe 250g', 12.50,'Whole Bean','Arabica','Light','Ethiopia','Bean');
+INSERT INTO Items Values(102,'Arabic Madina Reserva 250g',15.00,'Whole Bean','Arabica', 'Medium', 'Arabic','Bean');
+INSERT INTO Items Values(103, 'Sumatran Gayo Mountain 250g', 18.25,'Ground Coffee','Robusta','Dark','Indonesian','Bean');
+INSERT INTO Items Values(104,'Brazilian Sul de Minas 250g',14.00,'Whole Bean','Arabica','Medium','Brazil','Bean');
+-- Prepared Drinks --
+INSERT INTO Items Values(201,'Coffee and steamed milk',3.50,'Flat White','House Blend','Medium-Dark','Brazil & Columbia','Drink');
+INSERT INTO Items Values(202,'Coffee, steamed milk and intensely frothy',3.80,'Cappucino','House Blend','Medium-Dark','Brazil & Columbia','Drink');
+INSERT INTO Items Values(203,'Coffee, steamed milk and a small layer of foam',3.80,'Latte','House Blend','Medium-Dark','Brazil & Columbia','Drink');
+INSERT INTO Items Values(204,'Double-shot of coffee',2.50,'Espresso','House Blend','Medium-Dark','Brazil & Columbia','Drink');
+INSERT INTO Items Values(205,'Chocolate Latte',4.20,'Mocha','House Blend','Medium-Dark','Brazil & Columbia','Drink');
+
+-- Orders data -- 
+-- Format: (OrderID, CustomerID, Time (and date), TotalCost, OrderStatus, OrderType
+-- First 10, Online Orders --
+INSERT INTO Orders VALUES(500,1,'2026-03-14 08:06:22', 12.50 , 'Delivered','Online'); -- 1x Ethiopian Beans
+INSERT INTO Orders VALUES(501,2,'2026-03-14 08:30:00', 25.00, 'Delivered','Online'); -- 2x Ethiopian Beans
+INSERT INTO Orders VALUES(502,3,'2026-03-14 10:30:50', 15.00, 'To Fulfil','Online'); -- 1x Arabic Beans
+INSERT INTO Orders VALUES(503,4,'2026-03-15 12:30:04', 30.00, 'Shipped','Online'); -- 2x Arabic Beans
+INSERT INTO Orders VALUES(504,5,'2026-03-15 13:48:09', 18.25, 'In Transit','Online'); -- 1x Sumatran Beans
+INSERT INTO Orders VALUES(505,6,'2026-03-16 14:04:18', 36.50, 'Out For Delivery','Online'); -- 2x Sumatran Beans
+INSERT INTO Orders VALUES(506,7,'2026-03-17 16:26:45', 14.00, 'In Transit','Online'); -- 1x Brazilian Beans
+INSERT INTO Orders VALUES(507,8,'2026-03-17 17:53:34', 28.00, 'Ready To Ship','Online'); -- 2x Brazilian Beans
+INSERT INTO Orders VALUES(508,9,'2026-03-20 19:41:08', 25.00, 'To Fulfil','Online'); -- 2x Ethiopian Beans
+INSERT INTO Orders VALUES(509,10,'2026-03-23 20:19:53', 15.00, 'Shipped','Online'); -- 1x Arabic Beans
+-- In-Store Only, Non-Refundable, NULL for orders where account has not been made --
+INSERT INTO Orders VALUES(600, 11, '2026-03-14 9:05:32', 3.50,'Completed','In-Store');  -- 1x Flat white
+INSERT INTO Orders VALUES(601, NULL, '2026-03-14 9:21:41', 3.80,'Completed', 'In-Store'); -- 1x Cappucino
+INSERT INTO Orders VALUES(602, 12, '2026-03-14 10:45:54', 7.60,'Completed', 'In-Store'); -- 2x Lattes
+INSERT INTO Orders VALUES(603, NULL, '2026-03-14 10:06:35', 2.50,'Completed', 'In-Store'); -- 1x Espresso
+INSERT INTO Orders VALUES(604, 13, '2026-03-14 11:52:07', 3.50,'Completed', 'In-Store'); -- 1x Flat White
+INSERT INTO Orders VALUES(605, 14, '2026-03-14 12:15:47', 4.20,'Completed', 'In-Store'); -- 1x Mocha
+INSERT INTO Orders VALUES(606, NULL, '2026-03-14 13:22:18', 3.80,'Completed', 'In-Store'); -- 1x Cappucino
+INSERT INTO Orders VALUES(607, NULL, '2026-03-14 14:12:37', 11.40,'Completed', 'In-Store'); -- 3x Cappucinos
+INSERT INTO Orders VALUES(608, 15, '2026-03-14 15:55:52', 10.10,'Completed', 'In-Store'); -- 2x Lattes + 1x Mocha
+INSERT INTO Orders VALUES(609, 16, '2026-03-14 16:02:22', 12.60,'Completed', 'In-Store'); -- 3x Mochas
+
+-- OrderItems --
+-- Format: OrderID, ItemID, Quantity, Price --
+-- ONLINE ORDERS --
+INSERT INTO OrderItems VALUES(500,101,1,12.50); -- 1x Ethiopian Beans
+INSERT INTO OrdersItems VALUES(501,101,2,12.50); -- 2x Ethiopian Beans
+INSERT INTO OrdersItems VALUES(502,102,1,15.00); -- 1x Arabic Beans
+INSERT INTO OrdersItems VALUES(503,102,2,15.00); -- 2x Arabic Beans
+INSERT INTO OrdersItems Values(504,103,1,18.25); -- 1x Sumatran Beans
+INSERT INTO OrdersItems Values(505,103,2,18.25); -- 2x Sumatran Beans
+INSERT INTO OrdersItems VALUES(506,104,1,14.00); -- 1x Brazilian Beans
+INSERT INTO OrdersItems VALUES(507,104,2,14.00); -- 2x Brazilian Beans
+INSERT INTO OrdersItems VALUES(508,101,2,12.50); -- 2x Ethiopian Beans
+INSERT INTO OrdersItems VALUES(509,102,1,15.00); -- 1x Arabic Beans
+-- IN-STORE --
+INSERT INTO OrdersItems VALUES(600,201,1,3.50); -- 1x Flat White
+INSERT INTO OrdersItems VALUES(601,202,1,3.80); -- 1x Cappucino
+INSERT INTO OrdersItems VALUES(602,203,2,3.80); -- 2x Lattes
+INSERT INTO OrdersItems VALUES(603,204,1,2.50); -- 1x Espresso
+INSERT INTO OrdersItems VALUES(604,201,1,3.50); -- 1x Flat White
+INSERT INTO OrdersItems VALUES(605,205,1,4.20); -- 1x Mocha
+INSERT INTO OrdersItems VALUES(606,202,1,3.80); -- 1x Cappucino
+INSERT INTO OrdersItems VALUES(607,202,3,3.80); -- 3x Cappucinos
+INSERT INTO OrdersItems VALUES(608,203,2,3.80); -- 2x Lattes (mixed order)
+INSERT INTO OrdersItems VALUES(608,205,1,4.20); -- 1x Mocha (mixed order)
+INSERT INTO OrdersItems VALUES(609,205,3,4.20); -- 3x Mochas
+
+-- Stock --
+-- Format: StockID, ItemID, StockNum, LowThreshold
+INSERT INTO Stocks VALUES (1, 101, 50, 10); -- Ethiopian
+INSERT INTO Stocks VALUES (2, 102, 8, 15); -- Arabic (LOW STOCK)
+INSERT INTO Stocks VALUES (3, 103, 25, 5); -- Sumatran
+INSERT INTO Stocks VALUES (4, 104, 12, 10); -- Brazilian
+
+-- loyalty table --
+-- Format: LoyaltyID, CustomerID, Discount, StampCount
+INSERT INTO Loyalty VALUES (10000001, 1, 0.00, 8);
+INSERT INTO Loyalty VALUES (10000002, 2, 0.00, 3);
+INSERT INTO Loyalty VALUES (10000003, 3, 0.00, 5);
+INSERT INTO Loyalty VALUES (10000004, 4, 0.00, 0);
+INSERT INTO Loyalty VALUES (10000005, 5, 5.00, 0); -- has £5.00 credit from previous stamps
+INSERT INTO Loyalty VALUES (10000006, 6, 0.00, 2);
+INSERT INTO Loyalty VALUES (10000007, 7, 0.00, 0);
+INSERT INTO Loyalty VALUES (10000008, 8, 0.00, 9);
+INSERT INTO Loyalty VALUES (10000009, 9, 0.00, 8);
+
+-- payments data --
+-- Format: OrderID, StoreOrderNumb, ShippingID, PaymentStatus)
+-- Online -- 
+INSERT INTO payments VALUES (500, 'ONL-500', 7001, 'Paid');
+INSERT INTO payments VALUES (501, 'ONL-501', 7002, 'Paid');
+INSERT INTO payments VALUES (502, 'ONL-502', 7003, 'Paid');
+INSERT INTO payments VALUES (503, 'ONL-503', 7004, 'Pending');
+INSERT INTO payments VALUES (504, 'ONL-504', 7005, 'Paid');
+INSERT INTO payments VALUES (505, 'ONL-505', 7006, 'Pending');
+INSERT INTO payments VALUES (506, 'ONL-506', 7007, 'Paid');
+INSERT INTO payments VALUES (507, 'ONL-507', 7008, 'Paid');
+INSERT INTO payments VALUES (508, 'ONL-508', 7009, 'Paid');
+INSERT INTO payments VALUES (509, 'ONL-509', 7010, 'Paid');
+-- InStore -- 
+INSERT INTO payments VALUES(600, 'STR-600', NULL, 'Completed');
+INSERT INTO payments VALUES(601, 'STR-601', NULL, 'Completed');
+INSERT INTO payments VALUES(602, 'STR-602', NULL, 'Completed');
+INSERT INTO payments VALUES(603, 'STR-603', NULL, 'Completed');
+INSERT INTO payments VALUES(604, 'STR-604', NULL, 'Completed');
+INSERT INTO payments VALUES(605, 'STR-605', NULL, 'Completed');
+INSERT INTO payments VALUES(606, 'STR-606', NULL, 'Completed');
+INSERT INTO payments VALUES(607, 'STR-607', NULL, 'Completed');
+INSERT INTO payments VALUES(608, 'STR-608', NULL, 'Completed');
+INSERT INTO payments VALUES(609, 'STR-609', NULL, 'Completed');
+
+-- Refunds data --
+-- Format: OrderID, CustomerID, ExternalTrackID, RefundAmount, Reason, RefundStatus
+INSERT INTO Refunds VALUES(500, 1, RA745752500UK, 12.50, 'Damaged Packaging', 'Pending');
+INSERT INTO Refunds VALUES(501, 2, RA745753501UK, 25.00, 'Wrong item sent', 'Pending');
+INSERT INTO Refunds VALUES(504, 5, RA745754504UK, 18.25, 'Beans tasted off', 'Pending');
+INSERT INTO Refunds VALUES(506, 7, RA745755506UK, 14.00, 'Late delivery: arrived 3 days late', 'Pending');
+INSERT INTO Refunds VALUES(508, 9, RA745756508UK, 25.00, 'Ordered by mistake', 'Pending');
+
+-- Accessibility settings --
+-- Format: AccessID, CustomerID, FontSize, DarkMode
+INSERT INTO Accessibility Values (1, 1, 22, 0);
+INSERT INTO Accessibility Values (2, 2, 16, 1);
+INSERT INTO Accessibility Values (3, 3, 16, 0);
+INSERT INTO Accessibility Values (4, 4, 14, 0);
+INSERT INTO Accessibility Values (5, 5, 18, 1);
+INSERT INTO Accessibility Values (6, 6, 16, 0);
+INSERT INTO Accessibility Values (7, 7, 16, 1);
+INSERT INTO Accessibility Values (8, 8, 20, 0);
+INSERT INTO Accessibility Values (9, 9, 16, 1);

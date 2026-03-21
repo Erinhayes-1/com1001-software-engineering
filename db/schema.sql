@@ -5,7 +5,8 @@ CREATE TABLE Customers (
   Password TEXT,
   AccountCreationDate DATETIME,
   AccountStatus TEXT,
-  LastLoginTime DATETIME
+  LastLoginTime DATETIME,
+  Allergies TEXT
 );
 
 CREATE TABLE Employees (
