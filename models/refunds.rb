@@ -1,6 +1,7 @@
 require "active_support/all"
+require "sequel"
 
-class Refund < Sequel:: Model
+class Refund < Sequel::Model(:Refunds)
     set_primary_key :RefundID
 
     include Validation
@@ -25,5 +26,6 @@ class Refund < Sequel:: Model
         self.ExternalTrackID   = params.fetch("ExternalTrackID", "").to_s.strip
         self.RefundAmount      = params.fetch("RefundAmount", "").to_s.strip
         self.Reason            = params.fetch("Reason", "").to_s.strip
-        self.RefundStatus      = params.fetch("RefundStatus", "").to_s.strip
+        self.RefundStatus      = params.fetch("RefundStatus", "Pending").to_s.strip
     end
+end

@@ -67,27 +67,27 @@ INSERT INTO Orders VALUES(609, 16, '2026-03-14 16:02:22', 12.60,'Completed', 'In
 -- Format: OrderID, ItemID, Quantity, Price --
 -- ONLINE ORDERS --
 INSERT INTO OrderItems VALUES(500,101,1,12.50); -- 1x Ethiopian Beans
-INSERT INTO OrdersItems VALUES(501,101,2,12.50); -- 2x Ethiopian Beans
-INSERT INTO OrdersItems VALUES(502,102,1,15.00); -- 1x Arabic Beans
-INSERT INTO OrdersItems VALUES(503,102,2,15.00); -- 2x Arabic Beans
-INSERT INTO OrdersItems Values(504,103,1,18.25); -- 1x Sumatran Beans
-INSERT INTO OrdersItems Values(505,103,2,18.25); -- 2x Sumatran Beans
-INSERT INTO OrdersItems VALUES(506,104,1,14.00); -- 1x Brazilian Beans
-INSERT INTO OrdersItems VALUES(507,104,2,14.00); -- 2x Brazilian Beans
-INSERT INTO OrdersItems VALUES(508,101,2,12.50); -- 2x Ethiopian Beans
-INSERT INTO OrdersItems VALUES(509,102,1,15.00); -- 1x Arabic Beans
+INSERT INTO OrderItems VALUES(501,101,2,12.50); -- 2x Ethiopian Beans
+INSERT INTO OrderItems VALUES(502,102,1,15.00); -- 1x Arabic Beans
+INSERT INTO OrderItems VALUES(503,102,2,15.00); -- 2x Arabic Beans
+INSERT INTO OrderItems Values(504,103,1,18.25); -- 1x Sumatran Beans
+INSERT INTO OrderItems Values(505,103,2,18.25); -- 2x Sumatran Beans
+INSERT INTO OrderItems VALUES(506,104,1,14.00); -- 1x Brazilian Beans
+INSERT INTO OrderItems VALUES(507,104,2,14.00); -- 2x Brazilian Beans
+INSERT INTO OrderItems VALUES(508,101,2,12.50); -- 2x Ethiopian Beans
+INSERT INTO OrderItems VALUES(509,102,1,15.00); -- 1x Arabic Beans
 -- IN-STORE --
-INSERT INTO OrdersItems VALUES(600,201,1,3.50); -- 1x Flat White
-INSERT INTO OrdersItems VALUES(601,202,1,3.80); -- 1x Cappucino
-INSERT INTO OrdersItems VALUES(602,203,2,3.80); -- 2x Lattes
-INSERT INTO OrdersItems VALUES(603,204,1,2.50); -- 1x Espresso
-INSERT INTO OrdersItems VALUES(604,201,1,3.50); -- 1x Flat White
-INSERT INTO OrdersItems VALUES(605,205,1,4.20); -- 1x Mocha
-INSERT INTO OrdersItems VALUES(606,202,1,3.80); -- 1x Cappucino
-INSERT INTO OrdersItems VALUES(607,202,3,3.80); -- 3x Cappucinos
-INSERT INTO OrdersItems VALUES(608,203,2,3.80); -- 2x Lattes (mixed order)
-INSERT INTO OrdersItems VALUES(608,205,1,4.20); -- 1x Mocha (mixed order)
-INSERT INTO OrdersItems VALUES(609,205,3,4.20); -- 3x Mochas
+INSERT INTO OrderItems VALUES(600,201,1,3.50); -- 1x Flat White
+INSERT INTO OrderItems VALUES(601,202,1,3.80); -- 1x Cappucino
+INSERT INTO OrderItems VALUES(602,203,2,3.80); -- 2x Lattes
+INSERT INTO OrderItems VALUES(603,204,1,2.50); -- 1x Espresso
+INSERT INTO OrderItems VALUES(604,201,1,3.50); -- 1x Flat White
+INSERT INTO OrderItems VALUES(605,205,1,4.20); -- 1x Mocha
+INSERT INTO OrderItems VALUES(606,202,1,3.80); -- 1x Cappucino
+INSERT INTO OrderItems VALUES(607,202,3,3.80); -- 3x Cappucinos
+INSERT INTO OrderItems VALUES(608,203,2,3.80); -- 2x Lattes (mixed order)
+INSERT INTO OrderItems VALUES(608,205,1,4.20); -- 1x Mocha (mixed order)
+INSERT INTO OrderItems VALUES(609,205,3,4.20); -- 3x Mochas
 
 -- Stock --
 -- Format: StockID, ItemID, StockNum, LowThreshold
@@ -111,35 +111,35 @@ INSERT INTO Loyalty VALUES (10000009, 9, 0.00, 8);
 -- payments data --
 -- Format: OrderID, StoreOrderNumb, ShippingID, PaymentStatus)
 -- Online -- 
-INSERT INTO payments VALUES (500, 'ONL-500', 7001, 'Paid');
-INSERT INTO payments VALUES (501, 'ONL-501', 7002, 'Paid');
-INSERT INTO payments VALUES (502, 'ONL-502', 7003, 'Paid');
-INSERT INTO payments VALUES (503, 'ONL-503', 7004, 'Pending');
-INSERT INTO payments VALUES (504, 'ONL-504', 7005, 'Paid');
-INSERT INTO payments VALUES (505, 'ONL-505', 7006, 'Pending');
-INSERT INTO payments VALUES (506, 'ONL-506', 7007, 'Paid');
-INSERT INTO payments VALUES (507, 'ONL-507', 7008, 'Paid');
-INSERT INTO payments VALUES (508, 'ONL-508', 7009, 'Paid');
-INSERT INTO payments VALUES (509, 'ONL-509', 7010, 'Paid');
+INSERT INTO payments VALUES (100, 500, 'ONL-500', 7001, 'Paid');
+INSERT INTO payments VALUES (101, 501, 'ONL-501', 7002, 'Paid');
+INSERT INTO payments VALUES (102, 502, 'ONL-502', 7003, 'Paid');
+INSERT INTO payments VALUES (103, 503, 'ONL-503', 7004, 'Pending');
+INSERT INTO payments VALUES (104, 504, 'ONL-504', 7005, 'Paid');
+INSERT INTO payments VALUES (105, 505, 'ONL-505', 7006, 'Pending');
+INSERT INTO payments VALUES (106, 506, 'ONL-506', 7007, 'Paid');
+INSERT INTO payments VALUES (107, 507, 'ONL-507', 7008, 'Paid');
+INSERT INTO payments VALUES (108, 508, 'ONL-508', 7009, 'Paid');
+INSERT INTO payments VALUES (109, 509, 'ONL-509', 7010, 'Paid');
 -- InStore -- 
-INSERT INTO payments VALUES(600, 'STR-600', NULL, 'Completed');
-INSERT INTO payments VALUES(601, 'STR-601', NULL, 'Completed');
-INSERT INTO payments VALUES(602, 'STR-602', NULL, 'Completed');
-INSERT INTO payments VALUES(603, 'STR-603', NULL, 'Completed');
-INSERT INTO payments VALUES(604, 'STR-604', NULL, 'Completed');
-INSERT INTO payments VALUES(605, 'STR-605', NULL, 'Completed');
-INSERT INTO payments VALUES(606, 'STR-606', NULL, 'Completed');
-INSERT INTO payments VALUES(607, 'STR-607', NULL, 'Completed');
-INSERT INTO payments VALUES(608, 'STR-608', NULL, 'Completed');
-INSERT INTO payments VALUES(609, 'STR-609', NULL, 'Completed');
+INSERT INTO payments VALUES(110, 600, 'STR-600', NULL, 'Completed');
+INSERT INTO payments VALUES(111, 601, 'STR-601', NULL, 'Completed');
+INSERT INTO payments VALUES(112, 602, 'STR-602', NULL, 'Completed');
+INSERT INTO payments VALUES(113, 603, 'STR-603', NULL, 'Completed');
+INSERT INTO payments VALUES(114, 604, 'STR-604', NULL, 'Completed');
+INSERT INTO payments VALUES(115, 605, 'STR-605', NULL, 'Completed');
+INSERT INTO payments VALUES(116, 606, 'STR-606', NULL, 'Completed');
+INSERT INTO payments VALUES(117, 607, 'STR-607', NULL, 'Completed');
+INSERT INTO payments VALUES(118, 608, 'STR-608', NULL, 'Completed');
+INSERT INTO payments VALUES(119, 609, 'STR-609', NULL, 'Completed');
 
 -- Refunds data --
--- Format: OrderID, CustomerID, ExternalTrackID, RefundAmount, Reason, RefundStatus
-INSERT INTO Refunds VALUES(500, 1, RA745752500UK, 12.50, 'Damaged Packaging', 'Pending');
-INSERT INTO Refunds VALUES(501, 2, RA745753501UK, 25.00, 'Wrong item sent', 'Pending');
-INSERT INTO Refunds VALUES(504, 5, RA745754504UK, 18.25, 'Beans tasted off', 'Pending');
-INSERT INTO Refunds VALUES(506, 7, RA745755506UK, 14.00, 'Late delivery: arrived 3 days late', 'Pending');
-INSERT INTO Refunds VALUES(508, 9, RA745756508UK, 25.00, 'Ordered by mistake', 'Pending');
+-- Format: RefundID, OrderID, CustomerID, ExternalTrackID, RefundAmount, Reason, RefundStatus
+INSERT INTO Refunds VALUES(1, 500, 1, 'RA745752500UK', 12.50, 'Damaged Packaging', 'Pending');
+INSERT INTO Refunds VALUES(2, 501, 2, 'RA745753501UK', 25.00, 'Wrong item sent', 'Pending');
+INSERT INTO Refunds VALUES(3, 504, 5, 'RA745754504UK', 18.25, 'Beans tasted off', 'Pending');
+INSERT INTO Refunds VALUES(4, 506, 7, 'RA745755506UK', 14.00, 'Late delivery: arrived 3 days late', 'Pending');
+INSERT INTO Refunds VALUES(5, 508, 9, 'RA745756508UK', 25.00, 'Ordered by mistake', 'Pending');
 
 -- Accessibility settings --
 -- Format: AccessID, CustomerID, FontSize, DarkMode

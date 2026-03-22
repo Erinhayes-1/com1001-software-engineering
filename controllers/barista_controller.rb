@@ -2,7 +2,9 @@ get "/barista-dashboard/outgoing-orders" do
     erb :outgoing_orders
 end
 
+require_relative '../models/refunds'
 get "/barista-dashboard/refund-requests" do
+    @all_refunds = Refund.all
     erb :refund_requests
 end
 
@@ -23,6 +25,7 @@ get "/barista-dashboard" do
 end
 
 get "/customer-search/refund-requests" do
+    @all_refunds = Refund.all
     erb :refund_requests
 end
 
@@ -31,6 +34,7 @@ get "/customer-search/outgoing-orders" do
 end
 
 get "/outgoing-orders/refund-requests" do
+    @all_refunds = Refund.all
     erb :refund_requests
 end
 
@@ -41,3 +45,6 @@ end
 get "/landing-page" do
     erb :all_user_landing_page
 end
+
+
+

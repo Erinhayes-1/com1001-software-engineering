@@ -64,7 +64,7 @@ CREATE TABLE Loyalty (
 );
 
 CREATE TABLE Payments (
-  PaymetID INTEGER PRIMARY KEY,
+  PaymentID INTEGER PRIMARY KEY,
   OrderID INTEGER,
   StoreOrderNumb TEXT,
   ShippingID INTEGER,
