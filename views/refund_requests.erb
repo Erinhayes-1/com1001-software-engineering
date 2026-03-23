@@ -32,15 +32,19 @@
    <main class="main-barista-dashboard">
         <div class="content-container">
             <h2>Refund Requests (<%= @all_refunds.count%>)</h2>
-            <div class="filter-container">
-              <select name="status" id="status" class="filter-dropdown-list">
-                <option value="to-fulfil">Pending</option>
-                <option value="ready">Approved</option>
-                <option value="shipped">Rejected</option>
-              </select>
-
-              <button type="button" class="apply-filter-btn">Apply Filter</button>
+            <form method="get" action="">
+              <div class="filter-container">
+                <select name="status" id="status" class="filter-dropdown-list">
+                  <option value ="">All</option>
+                  <option value="Pending">Pending</option>
+                  <option value="Approved">Approved</option>
+                  <option value="Rejected">Rejected</option>
+                </select>
+              <button type="submit" class="apply-filter-btn">Apply Filter</button>
+              <form method="get" action="">
+                <button type="submit" class="clear-filter-btn">Clear</button>
             </div>
+          </form>
 
             <table class="orders-table">
               <thead>
@@ -64,14 +68,18 @@
                     <td><%=refund.Reason %></td>
                     <td><%=refund.RefundAmount %></td>
                     <td>
-                      <select name="status[<%= refund.RefundID %>]">
+                    <form method="get" action="">
+                      <input type="hidden" name="refund_id" value="<%= refund.RefundID %>">
+                      <select name="refund_status" class="status-select-list">
                         <option value="Pending" <%='selected' if refund.RefundStatus == 'Pending' %>>Pending</option>
                         <option value="Approved" <%='selected' if refund.RefundStatus == 'Approved' %>>Approved</option>
                         <option value="Rejected" <%='selected' if refund.RefundStatus == 'Rejected' %>>Rejected</option>
                       </select>
+                      <button type="submit" class="apply-btn">Apply</button>
+                    </form>
                     </td>
                 </tr>
-               <% end %>
+               <%end%>
               </tbody>
             </table>
         </div>
