@@ -41,7 +41,8 @@
                   <option value="Rejected">Rejected</option>
                 </select>
               <button type="submit" class="apply-filter-btn">Apply Filter</button>
-              <a href="?">Clear</a>
+              <form method="get" action="">
+                <button type="submit" class="clear-filter-btn">Clear</button>
             </div>
           </form>
 
@@ -67,14 +68,18 @@
                     <td><%=refund.Reason %></td>
                     <td><%=refund.RefundAmount %></td>
                     <td>
-                      <select name="updatestatus">
+                    <form method="get" action="">
+                      <input type="hidden" name="refund_id" value="<%= refund.RefundID %>">
+                      <select name="refund_status" class="status-select-list">
                         <option value="Pending" <%='selected' if refund.RefundStatus == 'Pending' %>>Pending</option>
                         <option value="Approved" <%='selected' if refund.RefundStatus == 'Approved' %>>Approved</option>
                         <option value="Rejected" <%='selected' if refund.RefundStatus == 'Rejected' %>>Rejected</option>
                       </select>
+                      <button type="submit" class="apply-btn">Apply</button>
+                    </form>
                     </td>
                 </tr>
-               <% end %>
+               <%end%>
               </tbody>
             </table>
         </div>

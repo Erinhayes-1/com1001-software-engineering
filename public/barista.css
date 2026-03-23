@@ -111,14 +111,14 @@ body {
 }
 
 .filter-dropdown-list {
-    padding: 0.45 0.8rem;
-    border: 1.5px solid var(--steam);
-    border-radius: 7px;
-    font-size: 0.85rem;
-    font-weight: 500;
-    background: var(--milk);
+    padding: 0.45rem 1.1rem;
+    background: var(--cream);
     color: var(--espresso);
+    font-size: 0.85rem;
+    font-weight: 600;
+    border-radius: 7px;
     cursor: pointer;
+    border: 1.5px solid var(--caramel);
 }
 
 .apply-filter-btn {
@@ -136,6 +136,22 @@ body {
 .apply-filter-btn:hover {
     background: var(--roast);
 }
+
+.clear-filter-btn {
+    padding: 0.45rem 1.1rem;
+    background: var(--espresso);
+    color: var(--cream);
+    font-size: 0.85rem;
+    font-weight: 600;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+}
+
+.clear-filter-btn:hover {
+  background: var(--roast);
+}
+
 
 /* dashboard tables */
 .orders-table {
@@ -176,6 +192,30 @@ body {
     background: #fdf3e5;
 }
 
+.status-select-list {
+    padding: 0.45rem 1.1rem;
+    background: var(--cream);
+    color: var(--espresso);
+    font-size: 0.85rem;
+    font-weight: 600;
+    border-radius: 7px;
+    cursor: pointer;
+}
+
+.apply-btn {
+    padding: 0.45rem 1.1rem;
+    background: var(--espresso);
+    color: var(--cream);
+    font-size: 0.85rem;
+    font-weight: 600;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+}
+
+.apply-btn:hover {
+    background: var(--roast);
+}
 /* customer search */
 .search-page-wrapper {
     display: flex;

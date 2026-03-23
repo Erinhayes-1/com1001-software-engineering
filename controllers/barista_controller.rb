@@ -3,6 +3,11 @@ get "/barista-dashboard/outgoing-orders" do
 end
 
 get "/barista-dashboard/refund-requests" do
+    if params[:refund_id] && !params[:refund_id].empty?
+        DB[:Refunds]
+            .where(RefundID: params[:refund_id].to_i)
+            .update(RefundStatus: params[:refund_status])
+    end
     if params[:status] && !params[:status].empty?
         @all_refunds = Refund.all.select { |r| r.RefundStatus == params[:status]}
     else
@@ -28,6 +33,11 @@ get "/barista-dashboard" do
 end
 
 get "/customer-search/refund-requests" do
+     if params[:refund_id] && !params[:refund_id].empty?
+        DB[:Refunds]
+            .where(RefundID: params[:refund_id].to_i)
+            .update(RefundStatus: params[:refund_status])
+    end
      if params[:status] && !params[:status].empty?
          @all_refunds = Refund.all.select { |r| r.RefundStatus == params[:status]}
     else
@@ -41,6 +51,11 @@ get "/customer-search/outgoing-orders" do
 end
 
 get "/outgoing-orders/refund-requests" do
+    if params[:refund_id] && !params[:refund_id].empty?
+        DB[:Refunds]
+            .where(RefundID: params[:refund_id].to_i)
+            .update(RefundStatus: params[:refund_status])
+    end
      if params[:status] && !params[:status].empty?
          @all_refunds = Refund.all.select { |r| r.RefundStatus == params[:status]}
     else
