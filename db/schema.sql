@@ -11,9 +11,13 @@ CREATE TABLE Customers (
 
 CREATE TABLE Employees (
   EmployeeID INTEGER PRIMARY KEY,
+  Name TEXT,
   Email TEXT,
   Password TEXT,
-  Role TEXT
+  Role TEXT,
+  AccountCreationDate DATETIME,
+  AccountStatus TEXT,
+  LastLoginTime DATETIME
 );
 
 CREATE TABLE Items (

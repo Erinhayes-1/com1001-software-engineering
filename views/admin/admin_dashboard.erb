@@ -9,9 +9,9 @@
 
         <!-- Tabs on the top of the screen to select account type -->
         <div class="tab">
-          <a class="tab-button" <%= 'id="selected-button"' if session[:selected_tab] == 'open_accounts'%> href="/admin-dashboard/admin-open-accounts">Open accounts</a>
-          <a class="tab-button" <%= 'id="selected-button"' if session[:selected_tab] == 'suspended_accounts'%> href="/admin-dashboard/admin-suspended-accounts">Suspended accounts</a>
-          <a class="tab-button" <%= 'id="selected-button"' if session[:selected_tab] == 'deleted_accounts'%> href="/admin-dashboard/admin-deleted-accounts">Deleted accounts</a>
+          <a class="tab-button" <%= 'id="selected-button"' if session[:selected_tab] == 'open'%> href="/admin-dashboard/admin-open-accounts">Open accounts</a>
+          <a class="tab-button" <%= 'id="selected-button"' if session[:selected_tab] == 'suspended'%> href="/admin-dashboard/admin-suspended-accounts">Suspended accounts</a>
+          <a class="tab-button" <%= 'id="selected-button"' if session[:selected_tab] == 'deleted'%> href="/admin-dashboard/admin-deleted-accounts">Deleted accounts</a>
         </div>
 
         <form method="get" action="/admin-dashboard/account-search" class="search-bar-form">
@@ -28,23 +28,23 @@
                 <ul class="filter-options">
                   <h2>Filters:</h2>
                   <li>
-                    <label for="Customer">Customer</label>
-                    <input type="checkbox" name="Staff">
+                    <label>Customer</label>
+                    <input type="checkbox" name="customer_check" <%= "checked" if @customer_check == "on" %>>
                   </li>
 
                   <li>
-                    <label for="Manager">Manager</label>
-                    <input type="checkbox" name="Manager">
+                    <label>Manager</label>
+                    <input type="checkbox" name="manager_check" <%= "checked" if @manager_check == "on" %>>
                   </li>
 
                   <li>
-                    <label for="Admin">Admin</label>
-                    <input type="checkbox" name="Admin">
+                    <label>Admin</label>
+                    <input type="checkbox" name="admin_check" <%= "checked" if @admin_check == "on" %>>
                   </li>
 
                   <li>
-                    <label for="Staff">Staff</label>
-                    <input type="checkbox" name="Staff">
+                    <label>Barista</label>
+                    <input type="checkbox" name="barista_check" <%= "checked" if @barista_check == "on" %>>
                   </li>
                 </ul>
                 <input class="tile" id="filter-buttons" type="submit" value="Filter">
@@ -60,16 +60,16 @@
           <div class="accounts-div">
             <div class="card">
               <!-- Loop through user accounts and place them as buttons on screen -->
-              <%if @customers.empty?%>
+              <%if @accounts.empty?%>
                 <p>No matching accounts</p>
               <%else%>
-                <%@customers.each do |customer|%>
+                <%@accounts.each do |account|%>
                   <div class="tile-div">
                     <a class="tile" id="accounts" href="/admin-user-detail-page">
-                    <span class="main-text"> Name: <%=customer.Name%></span>
-                    <span class="sub-text">Email: <%=customer.Email%></span>
-                    <span class="sub-text">Creation Date: <%=customer.AccountCreationDate%></span>
-                    <span class="sub-text">Most Recent Activity: <%=customer.LastLoginTime%></span>
+                    <span class="main-text"> Name: <%=account.Name%></span>
+                    <span class="sub-text">Email: <%=account.Email%></span>
+                    <span class="sub-text">Creation Date: <%=account.AccountCreationDate%></span>
+                    <span class="sub-text">Most Recent Activity: <%=account.LastLoginTime%></span>
                     </a>
                   </div>
                 <%end%>
@@ -89,7 +89,7 @@
                 <option>Most Recent Login</option>
                 <option>Least Recent Login</option>
               </select>
-              <input type="Submit" value="Sort">
+              <input type="Submit" value="Sort" class="submit-button">
             </form>
           </div>  
         </div>
