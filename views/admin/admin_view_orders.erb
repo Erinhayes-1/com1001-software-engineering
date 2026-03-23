@@ -6,6 +6,36 @@
         <title> View Orders </title>
     </head>
     <body>
-    <p> This is the page where the admin can view orders </p>
+        <div class="page" > 
+            <form method="get" action="/admin-dashboard/order-search" class="search-bar-form">
+                <input type="text" class="search-bar" name="order_id_field" placeholder="Enter Order ID" value="<%= @search_term %>">
+                <input type="submit" value="Search" class="submit-button">
+             </form>
+             <% if @results && !@results.empty? %>
+                <h2>Search Results:</h2>
+                <table>
+                    <tr>
+                        <th>Order ID</th>
+                        <th>Customer ID</th>
+                        <th>Time</th>
+                        <th>Total Cost</th>
+                        <th>Status</th>
+                        <th>Order Type</th>
+                    </tr>
+                    <% @results.each do |order| %>
+                        <tr>
+                            <td><%= order['OrderID'] %></td>
+                            <td><%= order['CustomerID'] %></td>
+                            <td><%= order['Time'] %></td>
+                            <td><%= order['TotalCost'] %></td>
+                            <td><%= order['OrderStatus'] %></td>
+                            <td><%= order['OrderType'] %></td>
+                        </tr>
+                    <% end %>
+                </table>
+            <% elsif @search_term %>
+                <p>No orders found with ID <%= @search_term %>.</p>
+            <% end %>
+        </div>
     </body>
 </html>

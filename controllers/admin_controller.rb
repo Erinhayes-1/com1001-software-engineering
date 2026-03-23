@@ -49,6 +49,19 @@ get "/admin-dashboard/account-search" do
   erb :"admin/admin_dashboard"
 end
 
+get '/admin-dashboard/order-search' do
+  search_term = params[:order_id_field]
+  @search_term = search_term
+
+  if search_term && !search_term.empty?
+    @results = DB[:Orders].where(OrderID: search_term).all 
+  else
+    @results = []
+  end
+
+  erb :'admin/admin_view_orders'
+end
+
 get "/admin-user-detail-page" do
   erb :"admin/admin_user_details"
 end
