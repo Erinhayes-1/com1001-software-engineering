@@ -23,4 +23,15 @@ class Customer < Sequel::Model
     return false if Customer[id].nil?
     true
   end
+  def Customer
+    puts Email_exists?("test")
+  end
+
+  # Checks if the email linked to the customer has an account
+  def self.Email_exists?(email)
+    return false if email.nil?
+    return false if Customer[email].nil?
+    true
+  end
+  
 end
