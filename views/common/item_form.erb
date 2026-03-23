@@ -1,0 +1,57 @@
+<p class="label">Item Description</p>
+<p class = "field"><input type ="text" name="ItemDescription" value="<%= h @Item.ItemDescription %>" /></p>
+<% if @Item.errors.include?("ItemDescription") %>
+  <% @Item.errors["ItemDescription"].each do |error| %>
+    <p class = "error"><strong>Item Description <%= error %></strong></p>
+  <% end %>
+<% end %>
+
+<p class="label">Price</p>
+<p class = "field"><input type ="number" name="Price" step="0.01" value="<%= h @Item.Price %>" /></p>
+<% if @Item.errors.include?("Price") %>
+  <% @Item.errors["Price"].each do |error| %>
+    <p class = "error"><strong>Price <%= error %></strong></p>
+  <% end %>
+<% end %>
+
+<p class="label">CoffeeType</p>
+<p class = "field"><input type ="text" name="CoffeeType" value="<%= h @Item.CoffeeType %>" /></p>
+<% if @Item.errors.include?("CoffeeType") %>
+  <% @Item.errors["CoffeeType"].each do |error| %>
+    <p class = "error"><strong>CoffeeType <%= error %></strong></p>
+  <% end %>
+<% end %>
+
+<p class="label">BeanType</p>
+<p class = "field"><input type ="text" name="BeanType" value="<%= h @Item.BeanType %>" /></p>
+<% if @Item.errors.include?("BeanType") %>
+  <% @Item.errors["BeanType"].each do |error| %>
+    <p class = "error"><strong>BeanType <%= error %></strong></p>
+  <% end %>
+<% end %>
+
+<p class="label">Roastlvl</p>
+<p class = "field"><input type ="text" name="Roastlvl" value="<%= h @Item.Roastlvl %>" /></p>
+<% if @Item.errors.include?("Roastlvl") %>
+  <% @Item.errors["Roastlvl"].each do |error| %>
+    <p class = "error"><strong>Roastlvl <%= error %></strong></p>
+  <% end %>
+<% end %>
+
+<p class="label">Origin</p>
+<p class = "field"><input type ="text" name="Origin" value="<%= h @Item.Origin %>" /></p>
+<% if @Item.errors.include?("Origin") %>
+  <% @Item.errors["Origin"].each do |error| %>
+    <p class = "error"><strong>Origin <%= error %></strong></p>
+  <% end %>
+<% end %>
+
+<p class="label">Category</p>
+<p class = "field"><input type ="text" name="Category" value="<%= h @Item.Category %>" /></p>
+<% if @Item.errors.include?("Category") %>
+  <% @Item.errors["Category"].each do |error| %>
+    <p class = "error"><strong>Category <%= error %></strong></p>
+  <% end %>
+<% end %>
+
+<p class="submit"><input type ="submit" value="Submit" /></p>
