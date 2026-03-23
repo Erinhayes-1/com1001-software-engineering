@@ -36,7 +36,10 @@ body {
     align-items: center;
     justify-content: space-between;
     padding: 0 2rem;
-    height: 60px;
+    height: 80px;
+}
+.brand {
+    scale: 0.8;
 }
 
 .brand a {
@@ -44,7 +47,11 @@ body {
     align-items: center;
     justify-content: space-between;
     padding: 0 2rem;
-    height: 60px;
+    height: 40px;
+    text-decoration: none;
+    color: #c47f2e;
+    font-style: inherit;
+
 }
 
 .nav-right {
@@ -64,7 +71,7 @@ body {
     font-size: 0.85rem;
     text-decoration: none;
     padding: 0.35rem 0.8rem;
-    border-radius: 6px;
+    border: none;
 }
 
 .nav-list a.tile:hover {
@@ -80,7 +87,7 @@ body {
 
 /* main dashboard */
 .main-barista-dashboard {
-    padding: 2rem;
+    padding: 4rem;
 }
 
 .content-container {
@@ -108,9 +115,22 @@ body {
     border: 1.5px solid var(--steam);
     border-radius: 7px;
     font-size: 0.85rem;
+    font-weight: 500;
     background: var(--milk);
     color: var(--espresso);
     cursor: pointer;
+}
+
+.apply-filter-btn {
+    padding: 0.45rem 1.1rem;
+    background: var(--espresso);
+    color: var(--cream);
+    font-size: 0.85rem;
+    font-weight: 600;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+
 }
 
 .apply-filter-btn:hover {
