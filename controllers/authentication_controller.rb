@@ -3,14 +3,20 @@ get "/sign-up" do
 end
 
 post "/sign-up" do
-    erb :sign_up
 
+    # Check if the user has an account already
     @customers = Customer.where(Email: params.fetch("email", ""))
 
     if @customers.empty?()
-        puts "no customer"
+        # Create account
+
+
+
+
+        # Redirect user to their dashboard
+        redirect '/customer-dashboard'
     else 
-        puts params.fetch("email", "")
+        @error = "An account with that email already exists"
     end
 end
 
