@@ -3,7 +3,15 @@ get "/sign-up" do
 end
 
 post "/sign-up" do
-    @customer = Customer.new
+    erb :sign_up
+
+    @customers = Customer.where(Email: params.fetch("email", ""))
+
+    if @customers.empty?()
+        puts "no customer"
+    else 
+        puts params.fetch("email", "")
+    end
 end
 
 get "/log-in" do
