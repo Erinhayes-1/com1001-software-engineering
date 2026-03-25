@@ -30,6 +30,8 @@
   background: rgba(255, 248, 240, 0.06);
   grid-template-columns: 2fr 1fr;
   grid-template-rows: repeat(2, 1fr);
+
+  border-radius: 10px;
   gap: 20px;
   padding-top: 20px;
   padding-bottom: 20px;
@@ -62,18 +64,22 @@
   justify-content: left;
 }
 
-#suspend, #delete {
+#suspend, #delete, #restore {
   grid-column: 2;
   padding: 7px;
   font-size: 20px;
 }
 
 #delete {
-  color: rgb(152, 11, 11);
+  color: rgb(227, 140, 140);
 }
 
 #suspend {
-  color: rgb(252, 197, 95)
+  color: rgb(229, 200, 145)
+}
+
+#restore {
+  color: rgb(165, 221, 146)
 }
 
 .account-div #accounts {
@@ -171,4 +177,10 @@ input[type="checkbox"] {
   background: rgba(227, 136, 32, 0.856);
   box-shadow: 0 12px 28px rgba(0,0,0,0.35);
   cursor: pointer;
+}
+
+.accounts-heading {
+  font-family: Georgia;
+  font-size: 50px;
+  margin-top: 0px;
 }
