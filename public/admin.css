@@ -13,12 +13,6 @@
   grid-template-columns: 1fr 2fr;
 }
 
-.tile#accounts {
-  color: #f6f4f3;
-  padding-top: 50px;
-  padding-bottom: 50px;
-}
-
 .accounts-div {
   padding-top: 20px;
   padding-bottom: 20px;
@@ -26,17 +20,71 @@
   padding-right: 5%;
 
   height: 100vh;
-  overflow-y: hidden;
+  overflow-y: scroll;
   color-scheme: dark;
 }
 
-.accounts-div:hover {
-  overflow-y: scroll;
-}
+.account-div {
+  display: grid;
+  border: 1px solid rgba(255, 248, 240, 0.10);
+  background: rgba(255, 248, 240, 0.06);
+  grid-template-columns: 2fr 1fr;
+  grid-template-rows: repeat(2, 1fr);
 
-.tile-div {
+  border-radius: 10px;
+  gap: 20px;
   padding-top: 20px;
   padding-bottom: 20px;
+  padding-left: 10px;
+  padding-right: 10px;
+  margin-bottom: 35px;
+}
+
+.account-button {
+    display: grid;
+    text-decoration: none;
+    place-content: center;
+    height: 50px;
+    border-radius: 10px;
+    font-weight: 700;
+}
+
+.account-button:hover {
+    transform: translateY(-1px);
+    background: rgba(255, 248, 240, 0.08);
+    box-shadow: 0 12px 28px rgba(0,0,0,0.35);
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.account-button#accounts {
+  color: #f6f4f3;
+  padding-top: 50px;
+  padding-bottom: 50px;
+  justify-content: left;
+}
+
+#suspend, #delete, #restore {
+  grid-column: 2;
+  padding: 7px;
+  font-size: 20px;
+}
+
+#delete {
+  color: rgb(227, 140, 140);
+}
+
+#suspend {
+  color: rgb(229, 200, 145)
+}
+
+#restore {
+  color: rgb(165, 221, 146)
+}
+
+.account-div #accounts {
+  grid-row: span 2;
+  grid-column: 1;
 }
 
 input[type="checkbox"] {
@@ -84,10 +132,12 @@ input[type="checkbox"] {
 
 .main-text {
   font-size: 30px;
+  text-align: left;
 }
 
 .sub-text {
   font-size: 15px;
+  text-align: left;
   color: #7f7f7f;
 }
 
@@ -127,4 +177,10 @@ input[type="checkbox"] {
   background: rgba(227, 136, 32, 0.856);
   box-shadow: 0 12px 28px rgba(0,0,0,0.35);
   cursor: pointer;
+}
+
+.accounts-heading {
+  font-family: Georgia;
+  font-size: 50px;
+  margin-top: 0px;
 }

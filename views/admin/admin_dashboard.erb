@@ -9,8 +9,8 @@
 
         <!-- Tabs on the top of the screen to select account type -->
         <div class="tab">
-          <a class="tab-button" <%= 'id="selected-button"' if session[:selected_tab] == 'open'%> href="/admin-dashboard/admin-open-accounts">Open accounts</a>
           <a class="tab-button" <%= 'id="selected-button"' if session[:selected_tab] == 'suspended'%> href="/admin-dashboard/admin-suspended-accounts">Suspended accounts</a>
+          <a class="tab-button" <%= 'id="selected-button"' if session[:selected_tab] == 'open'%> href="/admin-dashboard/admin-open-accounts">Open accounts</a>
           <a class="tab-button" <%= 'id="selected-button"' if session[:selected_tab] == 'deleted'%> href="/admin-dashboard/admin-deleted-accounts">Deleted accounts</a>
         </div>
 
@@ -59,18 +59,30 @@
 
           <div class="accounts-div">
             <div class="card">
+              <h1 class="accounts-heading">Accounts (<%=@accounts.length%>)</h1>
+              
               <!-- Loop through user accounts and place them as buttons on screen -->
               <%if @accounts.empty?%>
                 <p>No matching accounts</p>
               <%else%>
                 <%@accounts.each do |account|%>
-                  <div class="tile-div">
-                    <a class="tile" id="accounts" href="/admin-user-detail-page">
+                  <div class="account-div">
+                    <a class="account-button" id="accounts" href="/admin-user-detail-page">
                     <span class="main-text"> Name: <%=account.Name%></span>
                     <span class="sub-text">Email: <%=account.Email%></span>
                     <span class="sub-text">Creation Date: <%=account.AccountCreationDate%></span>
                     <span class="sub-text">Most Recent Activity: <%=account.LastLoginTime%></span>
                     </a>
+
+                    <%if session[:selected_tab] == "open" %> 
+                      <a class="account-button" id="suspend" href="">Suspend</a>
+                      <a class="account-button" id="delete" href="">Delete</a>
+                    <%elsif session[:selected_tab] == "suspended"%>
+                      <a class="account-button" id="suspend" href="">Reactivate</a>
+                    <%elsif session[:selected_tab] == "deleted"%>
+                      <a class="account-button" id="restore" href="">Restore</a>
+                    <%end%>
+                      
                   </div>
                 <%end%>
               <%end%>
