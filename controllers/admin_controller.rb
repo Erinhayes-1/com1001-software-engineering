@@ -64,7 +64,7 @@ get '/admin-dashboard/order-search' do
   @search_term = search_term
 
   if search_term && !search_term.empty?
-    @results = DB[:Orders].where(OrderID: search_term).all 
+    @results = Order.where(OrderID: search_term).all 
   else
     @results = []
   end

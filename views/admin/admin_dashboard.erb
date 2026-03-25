@@ -64,13 +64,16 @@
                 <p>No matching accounts</p>
               <%else%>
                 <%@accounts.each do |account|%>
-                  <div class="tile-div">
-                    <a class="tile" id="accounts" href="/admin-user-detail-page">
+                  <div class="account-div">
+                    <a class="account-button" id="accounts" href="/admin-user-detail-page">
                     <span class="main-text"> Name: <%=account.Name%></span>
                     <span class="sub-text">Email: <%=account.Email%></span>
                     <span class="sub-text">Creation Date: <%=account.AccountCreationDate%></span>
                     <span class="sub-text">Most Recent Activity: <%=account.LastLoginTime%></span>
                     </a>
+
+                    <a class="account-button" id="suspend" href="">Suspend</a>
+                    <a class="account-button" id="delete" href="">Delete</a>
                   </div>
                 <%end%>
               <%end%>
