@@ -75,12 +75,16 @@
                     </a>
 
                     <%if session[:selected_tab] == "open" %> 
-                      <a class="account-button" id="suspend" href="">Suspend</a>
-                      <a class="account-button" id="delete" href="">Delete</a>
+                      <a class="account-button" id="suspend" 
+                      href="/suspend?id=<%=get_id(account)%>&account_type=<%=account_type(account)%>">Suspend</a>
+                      <a class="account-button" id="delete" 
+                      href="/delete?id=<%=get_id(account)%>&account_type=<%=account_type(account)%>">Delete</a>
                     <%elsif session[:selected_tab] == "suspended"%>
-                      <a class="account-button" id="suspend" href="">Reactivate</a>
+                      <a class="account-button" id="suspend" 
+                      href="/reactivate?id=<%=get_id(account)%>&account_type=<%=account_type(account)%>">Reactivate</a>
                     <%elsif session[:selected_tab] == "deleted"%>
-                      <a class="account-button" id="restore" href="">Restore</a>
+                      <a class="account-button" id="restore" 
+                      href="/reactivate?id=<%=get_id(account)%>&account_type=<%=account_type(account)%>">Restore</a>
                     <%end%>
                       
                   </div>
