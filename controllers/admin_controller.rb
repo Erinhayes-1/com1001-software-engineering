@@ -1,5 +1,13 @@
 get "/admin-dashboard" do
-  redirect "/admin-dashboard/admin-open-accounts"
+  if session[:selected_tab] == "open"
+    redirect "/admin-dashboard/admin-open-accounts"
+  elsif session[:selected_tab] == "suspended"
+    redirect "/admin-dashboard/admin-suspended-accounts"
+  elsif session[:selected_tab] == "deleted"
+    redirect "/admin-dashboard/admin-deleted-accounts"
+  else
+    redirect redirect "/admin-dashboard/admin-open-accounts"
+  end
 end
 
 get "/admin-dashboard/admin-open-accounts" do
@@ -31,7 +39,6 @@ get "/admin-dashboard/account-search" do
   # Check which tab is chosen
   all_customers = Customer.where(AccountStatus: session[:selected_tab]).all
   all_customers += Employee.where(AccountStatus: session[:selected_tab]).all
-  puts all_customers.length
 
   if search_term.nil? || search_term.empty?
     @accounts = all_customers
@@ -106,6 +113,100 @@ end
 
 # get "sort-accounts" do
 # end
+
+get "/suspend" do
+
+  id = params.fetch("id","").strip
+  account_type = params.fetch("account_type","").strip
+
+  # Suspend customer account
+  if account_type == "customer"
+    if Customer.id_exists?(id)
+      customer = Customer[id]
+      customer.suspend_account
+
+      if customer.valid?
+        customer.save_changes
+      end
+    end
+
+  # Suspend employee account
+  elsif account_type == "employee"
+    if Employee.id_exists?(id)
+      employee = Employee[id]
+      employee.suspend_account
+
+      if employee.valid?
+        employee.save_changes
+      end
+    end
+  end
+
+  redirect "/admin-dashboard"
+end
+
+# Re open account after suspension
+get "/reactivate" do
+
+  id = params.fetch("id","").strip
+  account_type = params.fetch("account_type","").strip
+
+  # Restore customer account
+  if account_type == "customer"
+    if Customer.id_exists?(id)
+      customer = Customer[id]
+      customer.reactivate_account
+
+      if customer.valid?
+        customer.save_changes
+      end
+    end
+
+  # Restore employee account
+  elsif account_type == "employee"
+    if Employee.id_exists?(id)
+      employee = Employee[id]
+      employee.reactivate_account
+
+      if employee.valid?
+        employee.save_changes
+      end
+    end
+  end
+
+  redirect "/admin-dashboard"
+end
+
+get "/delete" do
+
+  id = params.fetch("id","").strip
+  account_type = params.fetch("account_type","").strip
+
+  # Restore customer account
+  if account_type == "customer"
+    if Customer.id_exists?(id)
+      customer = Customer[id]
+      customer.delete_account
+
+      if customer.valid?
+        customer.save_changes
+      end
+    end
+
+  # Restore employee account
+  elsif account_type == "employee"
+    if Employee.id_exists?(id)
+      employee = Employee[id]
+      employee.delete_account
+
+      if employee.valid?
+        employee.save_changes
+      end
+    end
+  end
+
+  redirect "/admin-dashboard"
+end
 
 def set_checks
   @customer_check = "on"

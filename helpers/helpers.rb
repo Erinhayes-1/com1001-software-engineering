@@ -10,4 +10,21 @@ helpers do
   include Validation
 
   # ... Add your own helper modules here ...
+
+  # Account helper methods for database
+  def account_type(account)
+    if account.is_a?(Customer)
+      return "customer"
+    elsif account.is_a?(Employee)
+      return "employee"
+    end
+  end
+
+  def get_id(account)
+    if account.is_a?(Customer)
+      return account.CustomerID
+    elsif account.is_a?(Employee)
+      return account.EmployeeID
+    end
+  end
 end
