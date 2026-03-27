@@ -3,11 +3,12 @@ require "active_support/all"
 class Order < Sequel::Model
   # set the primary key 
   set_primary_key :OrderID
+ 
 
   # one order has many orderItems, create new method .order_items to find data
   # key: :OrderID as pascal case used instead of default order_id
-  one_to_many :order_items, class: :OrderItem, key: :OrderID
-  one_to_one :payments, class: Payment, key: :OrderID
+  one_to_many :order_items, class: :OrderItem, key: :OrderID, primary_key: :OrderID
+  one_to_one :payment, class: :Payment, key: :OrderID, primary_key: :OrderID
   include Validation
   extend Validation
 

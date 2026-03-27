@@ -1,6 +1,7 @@
 require "active_support/all"
 
-class OrderItem < Sequel::Model
+class OrderItem < Sequel::Model(:OrderItems)
+    set_dataset :OrderItems
     # define composite primary key
     set_primary_key [:OrderID, :ItemID]
     #define the links between orders and Items

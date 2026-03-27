@@ -34,13 +34,13 @@
             <h2>Outgoing Orders (<%= @online_orders.count%>)</h2>
             <form method="get" action="">
               <div class="filter-container">
-                <select name="status" id="order_status_list" class="filter-dropdown-list">
+                <select name="order_status_list" id="order_status_list" class="filter-dropdown-list">
                   <option value ="">All</option>
-                  <option value="To-fulfil">To Fulfil</option>
-                  <option value="Ready-to-ship">Ready To Ship</option>
+                  <option value="To Fulfil">To Fulfil</option>
+                  <option value="Ready To Ship">Ready To Ship</option>
                   <option value="Shipped">Shipped</option>
-                  <option value="In-transit">In Transit</option>
-                  <option value="Out-for-delivery">Out for Delivery</option>
+                  <option value="In Transit">In Transit</option>
+                  <option value="Out For Delivery">Out for Delivery</option>
                   <option value="Delivered">Delivered</option>
                 </select>
               <button type="submit" class="apply-filter-btn">Apply Filter</button>
@@ -65,21 +65,19 @@
               <tbody>
                 <% @online_orders.each do |order| %>
                 <tr>
-                    <td><%=order.OrderID %></td>
+                    <td>#<%=order.OrderID %></td>
                     <td>
                       <% order.order_items.each do |orderitem| %>
                         <div>#<%= orderitem.ItemID%></div>
                       <%end%>
                     </td>
-                    <td>
-                      <%= order.payment.PaymentID if order.payment %>
-                    </td>
+                    <td>#<%= order.payment.PaymentID if order.payment %></td>
                      <td>
                       <% order.order_items.each do |orderitem| %>
-                        <div>#<%= orderitem.Quantity%>x</div>
+                        <div><%= orderitem.Quantity%>x</div>
                       <%end%>
                     </td>
-                    <td><%=order.Time %></td>
+                    <td><%=order.Time.strftime("%d/%m/%Y %H: %M")%></td>
                     <td><%=order.TotalCost%></td>
                     <td>
                       <%= order.payment.PaymentStatus if order.payment %>
@@ -88,11 +86,11 @@
                     <form method="get" action="">
                       <input type="hidden" name="order_id" value="<%= order.OrderID %>">
                       <select name="order_status" class="status-select-list">
-                        <option value="To-Fulfil" <%='selected' if order.OrderStatus == 'To Fulfil' %>>To Fulfil</option>
-                        <option value="Ready-to-Ship" <%='selected' if order.OrderStatus == 'Ready to Ship' %>>Ready to Ship</option>
+                        <option value="To Fulfil" <%='selected' if order.OrderStatus == 'To Fulfil' %>>To Fulfil</option>
+                        <option value="Ready To Ship" <%='selected' if order.OrderStatus == 'Ready to Ship' %>>Ready to Ship</option>
                         <option value="Shipped" <%='selected' if order.OrderStatus == 'Shipped' %>>Shipped</option>
-                        <option value="In-transit" <%='selected' if order.OrderStatus == 'In Transit' %>>In Transit</option>
-                        <option value="Out-for-delivery" <%='selected' if order.OrderStatus == 'Out For Delivery' %>>Out for Delivery</option>
+                        <option value="In Transit" <%='selected' if order.OrderStatus == 'In Transit' %>>In Transit</option>
+                        <option value="Out For Delivery" <%='selected' if order.OrderStatus == 'Out For Delivery' %>>Out for Delivery</option>
                         <option value="Delivered" <%='selected' if order.OrderStatus == 'Delivered' %>>Delivered</option>
                       </select>
                       <button type="submit" class="apply-btn">Apply</button>
