@@ -28,46 +28,79 @@
          </div> 
         </div>
       </nav>
-    <main class="main-barista-dashboard">
+
+      <main class="main-barista-dashboard">
         <div class="content-container">
-            <h2>Outgoing orders </h2>
-
-            <div class="filter-container">
-              <select name="status" id="status" class="filter-dropdown-list">
-                <option value="to-fulfil">To Fulfil</option>
-                <option value="ready">Ready to Ship</option>
-                <option value="shipped">Shipped</option>
-                <option value="delivered">Delivered</option>
-              </select>
-
-              <button type="button" class="apply-filter-btn">Apply Filter</button>
+            <h2>Outgoing Orders (<%= @online_orders.count%>)</h2>
+            <form method="get" action="">
+              <div class="filter-container">
+                <select name="status" id="status" class="filter-dropdown-list">
+                  <option value ="">All</option>
+                  <option value="To-fulfil">To Fulfil</option>
+                  <option value="Ready-to-ship">Ready To Ship</option>
+                  <option value="Shipped">Shipped</option>
+                  <option value="In-transit">In Transit</option>
+                  <option value="Out-for-delivery">Out for Delivery</option>
+                  <option value="Delivered">Delivered</option>
+                </select>
+              <button type="submit" class="apply-filter-btn">Apply Filter</button>
+              <form method="get" action="">
+                <button type="submit" class="clear-filter-btn">Clear</button>
             </div>
+          </form>
 
-<table class="orders-table">
+            <table class="orders-table">
               <thead>
                 <tr>
                     <th> Order ID </th>
-                    <th> Customer ID </th>
-                    <th> Order Date </th>
-                    <th> Price </th>
+                    <th> Item ID </th>
+                    <th> Quantity </th>
+                    <th> Date Ordered</th>
+                    <th> Total Cost </th>
                     <th> Order Status </th>
-                    <th> Item(s) ordered </th>
                 </tr>
               </thead>
               <tbody>
+                <% @online_orders.each do |order| %>
                 <tr>
-                    <td> </td>
-                    <td></td>
-                    <td></td>
-                    <td></td>
-                    <td> </td>
-                    <td> </td>
+                    <td><%=order.OrderID %></td>
+                    <td>
+                      <% order.order_items.each do |orderitem| %>
+                        <div>#<%= orderitem.ItemID%></div>
+                      <%end%>
+                    </td>
+                     <td>
+                      <% order.order_items.each do |orderitem| %>
+                        <div>#<%= orderitem.Quantity%>x</div>
+                      <%end%>
+                    </td>
+                    <td><%=order.Time %></td>
+                    <td><%=order.TotalCost%></td>
+                    <td>
+                    <form method="get" action="">
+                      <input type="hidden" name="order_id" value="<%= order.OrderID %>">
+                      <select name="order_status" class="status-select-list">
+                        <option value="To-Fulfil" <%='selected' if refund.RefundStatus == 'Pending' %>>Pending</option>
+                        <option value="Ready-to-Ship" <%='selected' if refund.RefundStatus == 'Approved' %>>Approved</option>
+                        <option value="Shipped" <%='selected' if refund.RefundStatus == 'Rejected' %>>Rejected</option>
+                        <option value="In-transit" <%='selected' if refund.RefundStatus == 'Rejected' %>>Rejected</option>
+                        <option value="Out-for-delivery" <%='selected' if refund.RefundStatus == 'Rejected' %>>Rejected</option>
+                        <option value="Delivered" <%='selected' if refund.RefundStatus == 'Rejected' %>>Rejected</option>
+                        
+
+                      </select>
+                      <button type="submit" class="apply-btn">Apply</button>
+                    </form>
+                    </td>
                 </tr>
+               <%end%>
               </tbody>
             </table>
         </div>
     </main>
 </body>
 </html>
+
+
 
 
