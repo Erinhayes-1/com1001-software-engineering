@@ -47,6 +47,15 @@ get "/customer-search/refund-requests" do
 end
 
 get "/customer-search/outgoing-orders" do
+    #handle the update changes
+    if params [:order_id] && !params[:order_id].empty?
+        DB[:Orders]
+            .where(OrderID: params[:order_id].to_i)
+            .update(OrderStatus: params[:order_status])
+    end
+    if params[:order_status_list] && !params[:order_status_list].empty?
+        @online_orders = Order.all.select { |o| o.OrderType == 'Online'}
+    end
     erb :outgoing_orders
 end
 

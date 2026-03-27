@@ -7,6 +7,7 @@ class Order < Sequel::Model
   # one order has many orderItems, create new method .order_items to find data
   # key: :OrderID as pascal case used instead of default order_id
   one_to_many :order_items, class: :OrderItem, key: :OrderID
+  one_to_one :payments, class: Payment, key: :OrderID
   include Validation
   extend Validation
 

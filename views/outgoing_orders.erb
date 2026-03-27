@@ -34,7 +34,7 @@
             <h2>Outgoing Orders (<%= @online_orders.count%>)</h2>
             <form method="get" action="">
               <div class="filter-container">
-                <select name="status" id="status" class="filter-dropdown-list">
+                <select name="status" id="order_status_list" class="filter-dropdown-list">
                   <option value ="">All</option>
                   <option value="To-fulfil">To Fulfil</option>
                   <option value="Ready-to-ship">Ready To Ship</option>
@@ -54,9 +54,11 @@
                 <tr>
                     <th> Order ID </th>
                     <th> Item ID </th>
+                    <th> Payment ID </th>
                     <th> Quantity </th>
                     <th> Date Ordered</th>
                     <th> Total Cost </th>
+                    <th> Payment Status </th>
                     <th> Order Status </th>
                 </tr>
               </thead>
@@ -69,6 +71,9 @@
                         <div>#<%= orderitem.ItemID%></div>
                       <%end%>
                     </td>
+                    <td>
+                      <%= order.payment.PaymentID if order.payment %>
+                    </td>
                      <td>
                       <% order.order_items.each do |orderitem| %>
                         <div>#<%= orderitem.Quantity%>x</div>
@@ -77,17 +82,18 @@
                     <td><%=order.Time %></td>
                     <td><%=order.TotalCost%></td>
                     <td>
+                      <%= order.payment.PaymentStatus if order.payment %>
+                    </td>
+                    <td>
                     <form method="get" action="">
                       <input type="hidden" name="order_id" value="<%= order.OrderID %>">
                       <select name="order_status" class="status-select-list">
-                        <option value="To-Fulfil" <%='selected' if refund.RefundStatus == 'Pending' %>>Pending</option>
-                        <option value="Ready-to-Ship" <%='selected' if refund.RefundStatus == 'Approved' %>>Approved</option>
-                        <option value="Shipped" <%='selected' if refund.RefundStatus == 'Rejected' %>>Rejected</option>
-                        <option value="In-transit" <%='selected' if refund.RefundStatus == 'Rejected' %>>Rejected</option>
-                        <option value="Out-for-delivery" <%='selected' if refund.RefundStatus == 'Rejected' %>>Rejected</option>
-                        <option value="Delivered" <%='selected' if refund.RefundStatus == 'Rejected' %>>Rejected</option>
-                        
-
+                        <option value="To-Fulfil" <%='selected' if order.OrderStatus == 'To Fulfil' %>>To Fulfil</option>
+                        <option value="Ready-to-Ship" <%='selected' if order.OrderStatus == 'Ready to Ship' %>>Ready to Ship</option>
+                        <option value="Shipped" <%='selected' if order.OrderStatus == 'Shipped' %>>Shipped</option>
+                        <option value="In-transit" <%='selected' if order.OrderStatus == 'In Transit' %>>In Transit</option>
+                        <option value="Out-for-delivery" <%='selected' if order.OrderStatus == 'Out For Delivery' %>>Out for Delivery</option>
+                        <option value="Delivered" <%='selected' if order.OrderStatus == 'Delivered' %>>Delivered</option>
                       </select>
                       <button type="submit" class="apply-btn">Apply</button>
                     </form>
