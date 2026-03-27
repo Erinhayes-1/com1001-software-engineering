@@ -1,6 +1,6 @@
 require "active_support/all"
 
-class Orders < Sequel::Model
+class Order < Sequel::Model
   # set the primary key 
   set_primary_key :OrderID
 
@@ -12,8 +12,10 @@ class Orders < Sequel::Model
 
   # further validation checks 
   def self.OrderID_exists?(order_id)
+    # does it exist?
     return false if order_id.nil?
-    return false unless str_digits?(order_id)
+    #format check 
+    return false unless str_digits?(order_id.to_s)
     return false if Order[order_id].nil?
     true
   end
