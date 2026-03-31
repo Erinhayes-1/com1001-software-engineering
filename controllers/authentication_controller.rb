@@ -9,8 +9,9 @@ post "/sign-up" do
 
     if @customers.empty?()
         # Create account
+        @customer = Customer.new
 
-
+        @customer.signup(params)
 
 
         # Redirect user to their dashboard
