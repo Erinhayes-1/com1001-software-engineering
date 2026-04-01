@@ -12,6 +12,7 @@ post "/sign-up" do
         @customer = Customer.new
 
         @customer.signup(params)
+        @customer.save
 
 
         # Redirect user to their dashboard

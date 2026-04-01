@@ -42,10 +42,11 @@ class Customer < Sequel::Model
     self.Email = params.fetch("email", "").strip
     plaintext_password = params.fetch("password", "").strip
 
-    self.encrypted_password = plaintext_password
+    self.Password = BCrypt::Password.create(plaintext_password)
+    self.Name = "test"
   end
 
-  def encrypted_password=(plaintext_password)
-    self.password_hash = BCrypt::Password.create(plaintext_password)
-  end
+  # def Password=(plaintext_password)
+  #   encrypted_password = BCrypt::Password.create(plaintext_password)
+  # end
 end
