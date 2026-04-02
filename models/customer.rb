@@ -8,14 +8,16 @@ class Customer < Sequel::Model
   extend Validation
 
   def signup(params)
-    self.Email = params.fetch("email", "").strip
-    plaintext_password = params.fetch("password", "").strip
+    @invalid_form = params.include?(nil)
+    puts @invalid_form
 
-    self.Password = BCrypt::Password.create(plaintext_password)
-    self.Name = "test"
+    @name = params.fetch("name", "").strip
+    @email = params.fetch("email", "").strip
+    @password = params.fetch("password", "").strip
+
+
+
+    self.Password = BCrypt::Password.create(password)
+    
   end
-
-  # def Password=(plaintext_password)
-  #   encrypted_password = BCrypt::Password.create(plaintext_password)
-  # end
 end
