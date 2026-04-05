@@ -12,6 +12,10 @@ post "/sign-up" do
         @customer = Customer.new
 
         @customer.signup(params)
+        puts @customer.CustomerID
+        puts @customer.AccountCreationDate
+        puts @customer.LastLoginTime
+
         @customer.save
 
 
