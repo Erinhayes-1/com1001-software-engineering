@@ -56,15 +56,24 @@ class Customer < Sequel::Model
     @creation_date = DateTime.now()
     @customerID = SecureRandom.uuid.remove('-').to_i
     @encrypted_password = BCrypt::Password.create(@password)
-    puts @encrypted_password.is_a?(String)
+
+    #puts @@customerID
+    puts "customer id"
+    puts Customer[id].nil?
 
     self.Name = @name
-    self.CustomerID = SecureRandom.uuid.remove('-').to_i()
+    self.CustomerID = @@customerID
     self.Email = @email
     self.Password = @encrypted_password
     self.AccountCreationDate = @creation_date
     self.AccountStatus = "active"
     self.LastLoginTime = @creation_date
     self.Allergies = "none"
+
+    #@@customerID += 1
+  end
+
+  def self.customerID_exists?(id)
+    return false if Customer[id].nil?
   end
 end
