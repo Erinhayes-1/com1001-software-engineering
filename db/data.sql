@@ -48,7 +48,7 @@ INSERT INTO Orders VALUES(503,4,'2026-03-15 12:30:04', 30.00, 'Shipped','Online'
 INSERT INTO Orders VALUES(504,5,'2026-03-15 13:48:09', 18.25, 'In Transit','Online', 60004); -- 1x Sumatran Beans
 INSERT INTO Orders VALUES(505,6,'2026-03-16 14:04:18', 36.50, 'Out For Delivery','Online', 60005); -- 2x Sumatran Beans
 INSERT INTO Orders VALUES(506,7,'2026-03-17 16:26:45', 14.00, 'In Transit','Online', 60006); -- 1x Brazilian Beans
-INSERT INTO Orders VALUES(507,8,'2026-03-17 17:53:34', 28.00, 'Ready To Ship','Online', 60007); -- 2x Brazilian Beans
+INSERT INTO Orders VALUES(507,8,'2026-03-17 17:53:34', 28.00, 'To Fulfil','Online', NULL); -- 2x Brazilian Beans
 INSERT INTO Orders VALUES(508,9,'2026-03-20 19:41:08', 25.00, 'To Fulfil','Online', NULL); -- 2x Ethiopian Beans
 INSERT INTO Orders VALUES(509,10,'2026-03-23 20:19:53', 15.00, 'Shipped','Online', 60009); -- 1x Arabic Beans
 -- In-Store Only, Non-Refundable, NULL for orders where account has not been made --
@@ -113,10 +113,10 @@ INSERT INTO Loyalty VALUES (10000009, 9, 0.00, 8);
 -- Online -- 
 INSERT INTO Payments VALUES (100, 500, 'ONL-500', 7001, 'Paid');
 INSERT INTO Payments VALUES (101, 501, 'ONL-501', 7002, 'Paid');
-INSERT INTO Payments VALUES (102, 502, 'ONL-502', 7003, 'Paid');
-INSERT INTO Payments VALUES (103, 503, 'ONL-503', 7004, 'Pending');
+INSERT INTO Payments VALUES (102, 502, 'ONL-502', 7003, 'Pending');
+INSERT INTO Payments VALUES (103, 503, 'ONL-503', 7004, 'Paid');
 INSERT INTO Payments VALUES (104, 504, 'ONL-504', 7005, 'Paid');
-INSERT INTO Payments VALUES (105, 505, 'ONL-505', 7006, 'Pending');
+INSERT INTO Payments VALUES (105, 505, 'ONL-505', 7006, 'Paid');
 INSERT INTO Payments VALUES (106, 506, 'ONL-506', 7007, 'Paid');
 INSERT INTO Payments VALUES (107, 507, 'ONL-507', 7008, 'Paid');
 INSERT INTO Payments VALUES (108, 508, 'ONL-508', 7009, 'Paid');

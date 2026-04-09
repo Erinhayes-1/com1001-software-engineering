@@ -7,6 +7,7 @@
         <link rel="stylesheet" href="../barista.css">
     </head>
 
+  <!-- top navigation bar -->
    <body>
       <nav id="nav-bar">
         <div class="nav">
@@ -29,6 +30,7 @@
         </div>
       </nav>
 
+    <!-- Headers - Count of how many active orders, filtering dropdown, clear filter button and apply filter button -->
       <main class="main-barista-dashboard">
         <div class="content-container">
             <h2>Outgoing Orders (<%= @online_orders.count%>)</h2>
@@ -49,6 +51,7 @@
             </form>
           </div>
 
+          <!-- Actual table with information from Orders and Payments database -->
             <table class="orders-table">
               <thead>
                 <tr>
@@ -60,7 +63,7 @@
                     <th> Total Cost </th>
                     <th> Payment Status </th>
                     <th> Order Status </th>
-                    <th> TrackingID </th>
+                    <th> Tracking ID </th>
                 </tr>
               </thead>
               <tbody>
@@ -72,23 +75,35 @@
                         <div>#<%= orderitem.ItemID%></div>
                       <%end%>
                     </td>
-                    <td>#<%= order.payment.PaymentID if order.payment %></td>
+                    <td>
+                    #<%= order.payment.PaymentID if order.payment %>
+                    </td>
                      <td>
                       <% order.order_items.each do |orderitem| %>
                         <div><%= orderitem.Quantity%>x</div>
                       <%end%>
                     </td>
-                    <td><%=order.Time.strftime("%d/%m/%Y %H: %M")%></td>
-                    <td><%=order.TotalCost%></td>
+                    <td>
+                    <%=order.Time.strftime("%d/%m/%Y %H: %M")%>
+                    </td>
+                    <td>
+                    <%=order.TotalCost%>
+                    </td>
                     <td>
                       <%= order.payment.PaymentStatus if order.payment %>
                     </td>
                     <td>
+                    <!-- Drop down list of all Order Status values for each order -->
                     <form method="get" action="">
                       <input type="hidden" name="order_id" value="<%= order.OrderID %>">
                       <input type="hidden" name="order_status_list" value="<%= params[:order_status_list] %>">
                       <select name="order_status" class="status-select-list">
-                        <option value="To Fulfil" <%='selected' if order.OrderStatus == 'To Fulfil' %>>To Fulfil</option>
+
+                      <!-- Baristas are not allowed to change an order to To fulfil as they have tracking IDs -->
+                        <option value="To Fulfil" <%='selected' if order.OrderStatus == 'To Fulfil' %>
+                                                  <%= 'disabled' if order.OrderStatus != 'To Fulfil'%>>
+                          To Fulfil
+                        </option>
                         <option value="Ready to Ship" <%='selected' if order.OrderStatus == 'Ready to Ship' %>>Ready to Ship</option>
                         <option value="Shipped" <%='selected' if order.OrderStatus == 'Shipped' %>>Shipped</option>
                         <option value="In Transit" <%='selected' if order.OrderStatus == 'In Transit' %>>In Transit</option>
@@ -99,15 +114,23 @@
                     </form>
                     </td>
                     <td> 
-                      <% if order.TrackingID.nil? %>
-                        <form method="post" action="generate_trackingno">
-                          <input type="hidden" name="order_id" value="<%= order.OrderID %>">
-                          <button type="sumbit">Generate Label</button>
-                        </form>
+                    <!-- if the order has an Order Status of To Fulfil, and has a Payment Status of Paid>
+                        a Barista can generate a unique tracking number and label to be sent to courier -->
+                      <% if order.TrackingID != nil && order.TrackingID != 0 %>
+                        <%= order.TrackingID%>
+
+                        <%elsif order.payment && order.payment.PaymentStatus.to_s.strip.downcase == 'paid' %>
+                          <form method="get" action="">
+                            <input type="hidden" name="order_id" value="<%= order.OrderID %>">
+                            <input type="hidden" name="generate_label_trigger" value="true">
+                            <button type="submit" class="apply-btn">Generate Label</button>
+                          </form>
+
+                        <!-- If the Payment Status is not Paid, the Barista cannot generate a label and tracking ID -->
                         <%else%>
-                          <%= order.TrackingID %>
+                          Awaiting Payment 
                         <%end%>
-                    </td>
+                      </td>
                 </tr>
                <%end%>
               </tbody>
