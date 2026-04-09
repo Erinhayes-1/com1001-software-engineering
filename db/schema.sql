@@ -38,6 +38,7 @@ CREATE TABLE Orders (
   TotalCost REAL,
   OrderStatus TEXT,
   OrderType TEXT,
+  TrackingID Integer,
   FOREIGN KEY (CustomerID) REFERENCES Customers(CustomerID)
 );
 
