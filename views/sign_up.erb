@@ -1,23 +1,17 @@
 <html>
-  <head>
-    <link rel="stylesheet" href="../style.css">
-  </head>
-
   <body>
-   
-    <div>
+    <form method="post" action="/sign-up">
+      <label>Name</label>
+      <input type="text" name="name" value="<%= h @name %>"></input>
 
-        <%# User sign up form %>
-        <form method="post">
-            <p>Email</p>
-            <input type="text" value=""></input>
 
-            <p>Password</p>
-            <input type="text"></input>
+      <label>Email</label>
+      <input type="text" name="email" value="<%= h @email %>"></input>
 
-            <input type="submit" value="log in"></input>
-        </form>
+      <label>Password</label>
+      <input type="text" name="password" value="<%= h @password %>"></input>
 
-    </div>
+      <button type="submit">Create account</button>
+    </form>
   </body>
 </html>

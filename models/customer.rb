@@ -1,6 +1,16 @@
 require "active_support/all"
+require "bcrypt"
+require "securerandom"
+require "date"
+require "bcrypt"
+require "securerandom"
+require "date"
 
 class Customer < Sequel::Model
+  ENCRYPTION_KEY = OpenSSL::Cipher.new('AES-256-CBC').random_key
+
+  ENCRYPTION_KEY = OpenSSL::Cipher.new('AES-256-CBC').random_key
+
   include Validation
   extend Validation
 
@@ -22,5 +32,47 @@ class Customer < Sequel::Model
     return false unless str_digits?(id)
     return false if Customer[id].nil?
     true
+  end
+  def Customer
+    puts Email_exists?("test")
+  end
+
+  # Checks if the email linked to the customer has an account
+  def self.Email_exists?(email)
+    return false if email.nil?
+    return false if Customer[email].nil?
+    true
+  end
+  
+
+  def signup(params)
+    @invalid_form = params.include?(nil)
+
+    @name = params.fetch("name", "").strip
+    @email = params.fetch("email", "").strip
+    @password = params.fetch("password", "").strip
+
+    if @invalid_form
+      @name_error = "Please enter your name" if @name.empty?
+      @email_error = "Please enter your email address" if @email.empty?
+      @password_error = "Please enter your password" if @password.empty?
+    end
+
+    @creation_date = DateTime.now()
+    @encrypted_password = BCrypt::Password.create(@password)
+
+    loop do 
+      @customerID = SecureRandom.uuid.remove('-').to_i
+      break if Customer[@customerID].nil?
+    end
+
+    self.Name = @name
+    self.CustomerID = @customerID
+    self.Email = @email
+    self.Password = @encrypted_password
+    self.AccountCreationDate = @creation_date
+    self.AccountStatus = "active"
+    self.LastLoginTime = @creation_date
+    self.Allergies = "none"
   end
 end
