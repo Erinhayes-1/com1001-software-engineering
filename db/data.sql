@@ -111,27 +111,27 @@ INSERT INTO Loyalty VALUES (10000009, 9, 0.00, 8);
 -- payments data --
 -- Format: OrderID, StoreOrderNumb, ShippingID, PaymentStatus)
 -- Online -- 
-INSERT INTO payments VALUES (100, 500, 'ONL-500', 7001, 'Paid');
-INSERT INTO payments VALUES (101, 501, 'ONL-501', 7002, 'Paid');
-INSERT INTO payments VALUES (102, 502, 'ONL-502', 7003, 'Paid');
-INSERT INTO payments VALUES (103, 503, 'ONL-503', 7004, 'Pending');
-INSERT INTO payments VALUES (104, 504, 'ONL-504', 7005, 'Paid');
-INSERT INTO payments VALUES (105, 505, 'ONL-505', 7006, 'Pending');
-INSERT INTO payments VALUES (106, 506, 'ONL-506', 7007, 'Paid');
-INSERT INTO payments VALUES (107, 507, 'ONL-507', 7008, 'Paid');
-INSERT INTO payments VALUES (108, 508, 'ONL-508', 7009, 'Paid');
-INSERT INTO payments VALUES (109, 509, 'ONL-509', 7010, 'Paid');
+INSERT INTO Payments VALUES (100, 500, 'ONL-500', 7001, 'Paid');
+INSERT INTO Payments VALUES (101, 501, 'ONL-501', 7002, 'Paid');
+INSERT INTO Payments VALUES (102, 502, 'ONL-502', 7003, 'Paid');
+INSERT INTO Payments VALUES (103, 503, 'ONL-503', 7004, 'Pending');
+INSERT INTO Payments VALUES (104, 504, 'ONL-504', 7005, 'Paid');
+INSERT INTO Payments VALUES (105, 505, 'ONL-505', 7006, 'Pending');
+INSERT INTO Payments VALUES (106, 506, 'ONL-506', 7007, 'Paid');
+INSERT INTO Payments VALUES (107, 507, 'ONL-507', 7008, 'Paid');
+INSERT INTO Payments VALUES (108, 508, 'ONL-508', 7009, 'Paid');
+INSERT INTO Payments VALUES (109, 509, 'ONL-509', 7010, 'Paid');
 -- InStore -- 
-INSERT INTO payments VALUES(110, 600, 'STR-600', NULL, 'Completed');
-INSERT INTO payments VALUES(111, 601, 'STR-601', NULL, 'Completed');
-INSERT INTO payments VALUES(112, 602, 'STR-602', NULL, 'Completed');
-INSERT INTO payments VALUES(113, 603, 'STR-603', NULL, 'Completed');
-INSERT INTO payments VALUES(114, 604, 'STR-604', NULL, 'Completed');
-INSERT INTO payments VALUES(115, 605, 'STR-605', NULL, 'Completed');
-INSERT INTO payments VALUES(116, 606, 'STR-606', NULL, 'Completed');
-INSERT INTO payments VALUES(117, 607, 'STR-607', NULL, 'Completed');
-INSERT INTO payments VALUES(118, 608, 'STR-608', NULL, 'Completed');
-INSERT INTO payments VALUES(119, 609, 'STR-609', NULL, 'Completed');
+INSERT INTO Payments VALUES(110, 600, 'STR-600', NULL, 'Completed');
+INSERT INTO Payments VALUES(111, 601, 'STR-601', NULL, 'Completed');
+INSERT INTO Payments VALUES(112, 602, 'STR-602', NULL, 'Completed');
+INSERT INTO Payments VALUES(113, 603, 'STR-603', NULL, 'Completed');
+INSERT INTO Payments VALUES(114, 604, 'STR-604', NULL, 'Completed');
+INSERT INTO Payments VALUES(115, 605, 'STR-605', NULL, 'Completed');
+INSERT INTO Payments VALUES(116, 606, 'STR-606', NULL, 'Completed');
+INSERT INTO Payments VALUES(117, 607, 'STR-607', NULL, 'Completed');
+INSERT INTO Payments VALUES(118, 608, 'STR-608', NULL, 'Completed');
+INSERT INTO Payments VALUES(119, 609, 'STR-609', NULL, 'Completed');
 
 -- Refunds data --
 -- Format: RefundID, OrderID, CustomerID, ExternalTrackID, RefundAmount, Reason, RefundStatus
