@@ -32,22 +32,22 @@
       <main class="main-barista-dashboard">
         <div class="content-container">
             <h2>Outgoing Orders (<%= @online_orders.count%>)</h2>
-            <form method="get" action="">
               <div class="filter-container">
+                <form method="get" action="">
                 <select name="order_status_list" id="order_status_list" class="filter-dropdown-list">
                   <option value ="">All</option>
-                  <option value="To Fulfil">To Fulfil</option>
-                  <option value="Ready To Ship">Ready To Ship</option>
-                  <option value="Shipped">Shipped</option>
-                  <option value="In Transit">In Transit</option>
-                  <option value="Out For Delivery">Out for Delivery</option>
-                  <option value="Delivered">Delivered</option>
+                  <option value="To Fulfil"<%= 'selected' if params[:order_status_list] == 'To Fulfil' %>>To Fulfil</option>
+                  <option value="Ready to Ship"<%= 'selected' if params[:order_status_list] == 'Ready to Ship' %>>Ready To Ship</option>
+                  <option value="Shipped"<%= 'selected' if params[:order_status_list] == 'Shipped' %>>Shipped</option>
+                  <option value="In Transit"<%= 'selected' if params[:order_status_list] == 'In Transit' %>>In Transit</option>
+                  <option value="Out For Delivery"<%= 'selected' if params[:order_status_list] == 'Out For Delivery' %>>Out For Delivery</option>
+                  <option value="Delivered"<%= 'selected' if params[:order_status_list] == 'Delivered' %>>Delivered</option>
                 </select>
               <button type="submit" class="apply-filter-btn">Apply Filter</button>
-              <form method="get" action="">
+              </form> <form method="get" action="">
                 <button type="submit" class="clear-filter-btn">Clear</button>
-            </div>
-          </form>
+            </form>
+          </div>
 
             <table class="orders-table">
               <thead>
@@ -85,9 +85,10 @@
                     <td>
                     <form method="get" action="">
                       <input type="hidden" name="order_id" value="<%= order.OrderID %>">
+                      <input type="hidden" name="order_status_list" value="<%= params[:order_status_list] %>">
                       <select name="order_status" class="status-select-list">
                         <option value="To Fulfil" <%='selected' if order.OrderStatus == 'To Fulfil' %>>To Fulfil</option>
-                        <option value="Ready To Ship" <%='selected' if order.OrderStatus == 'Ready to Ship' %>>Ready to Ship</option>
+                        <option value="Ready to Ship" <%='selected' if order.OrderStatus == 'Ready to Ship' %>>Ready to Ship</option>
                         <option value="Shipped" <%='selected' if order.OrderStatus == 'Shipped' %>>Shipped</option>
                         <option value="In Transit" <%='selected' if order.OrderStatus == 'In Transit' %>>In Transit</option>
                         <option value="Out For Delivery" <%='selected' if order.OrderStatus == 'Out For Delivery' %>>Out for Delivery</option>
