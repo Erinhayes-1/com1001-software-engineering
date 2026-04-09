@@ -1,11 +1,11 @@
 <html>
   <body>
-    <form method="post">
+    <form method="post" action="/sign-up">
       <label>Email</label>
-      <input type="text" value="<%= h @email %>"></input>
+      <input type="text" name="email" value="<%= h @email %>"></input>
 
       <label>Password</label>
-      <input type="text" value="<%= h @password %>"></input>
+      <input type="text" name="password" value="<%= h @password %>"></input>
 
       <button type="submit">Create account</button>
     </form>
