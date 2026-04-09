@@ -15,14 +15,14 @@ INSERT INTO Customers Values(9, "Jim", "Jim@gmail.com", "Password123", '2026-3-2
 -- Baristas --
 INSERT INTO Employees VALUES(1, 'alex', 'alex12@gmail.com', 'barista123', 'Barista', 2026-3-14, "open", 2026-3-14);
 INSERT INTO Employees VALUES(2, 'jessica', 'jessica63@gmail.com', 'barista456', 'Barista', 2026-3-14, "suspended", 2026-3-14);
-INSERT INTO Employees VALUES(3, 'morgan' 'morgan76@gmail.com', 'barista789', 'Barista', 2026-3-14, "open", 2026-3-14);
-INSERT INTO Employees VALUES(4, 'leah' 'leah90@gmail.com', 'barista101', 'Barista', 2026-3-14, "open", 2026-3-14);
+INSERT INTO Employees VALUES(3, 'morgan', 'morgan76@gmail.com', 'barista789', 'Barista', 2026-3-14, "open", 2026-3-14);
+INSERT INTO Employees VALUES(4, 'leah','leah90@gmail.com', 'barista101', 'Barista', 2026-3-14, "open", 2026-3-14);
 -- Managers --
-INSERT INTO Employees VALUES(5, 'taylor' 'taylor24@gmail.com', 'manager111', 'Manager', 2026-3-14, "deleted", 2026-3-14);
-INSERT INTO Employees VALUES(6, 'joe' 'joe45@gmail.com', 'manager222', 'Manager', 2026-3-14, "open", 2026-3-14);
+INSERT INTO Employees VALUES(5, 'taylor', 'taylor24@gmail.com', 'manager111', 'Manager', 2026-3-14, "deleted", 2026-3-14);
+INSERT INTO Employees VALUES(6, 'joe', 'joe45@gmail.com', 'manager222', 'Manager', 2026-3-14, "open", 2026-3-14);
 -- Admins --
-INSERT INTO Employees VALUES(7, 'lily' 'lily58@gmail.com', 'admin091','Admin', 2026-3-14, "deleted", 2026-3-14);
-INSERT INTO Employees VALUES(8, 'samuel' 'samuel01@gmail.com', 'admin541', 'Admin', 2026-3-14, "suspended", 2026-3-14);
+INSERT INTO Employees VALUES(7, 'lily', 'lily58@gmail.com', 'admin091','Admin', 2026-3-14, "deleted", 2026-3-14);
+INSERT INTO Employees VALUES(8, 'samuel', 'samuel01@gmail.com', 'admin541', 'Admin', 2026-3-14, "suspended", 2026-3-14);
 
 -- Items --
 -- Format: ItemID, Item Desc, Price, CoffeeType, BeanType, RoastLvl, Origin, Category
