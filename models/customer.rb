@@ -2,8 +2,13 @@ require "active_support/all"
 require "bcrypt"
 require "securerandom"
 require "date"
+require "bcrypt"
+require "securerandom"
+require "date"
 
 class Customer < Sequel::Model
+  ENCRYPTION_KEY = OpenSSL::Cipher.new('AES-256-CBC').random_key
+
   ENCRYPTION_KEY = OpenSSL::Cipher.new('AES-256-CBC').random_key
 
   include Validation
