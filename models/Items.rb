@@ -15,9 +15,9 @@ class Item < Sequel::Model
     end
 
     def load(params)
-        self.ItemID = params.fetch("ItemID", "").strip
+        self.ItemID = params.fetch("ItemID", "")
         self.ItemDescription = params.fetch("ItemDescription", "").strip
-        self.Price = params.fetch("Price", "").strip
+        self.Price = params.fetch("Price", "")
         self.CoffeeType = params.fetch("CoffeeType", "").strip
         self.BeanType = params.fetch("BeanType", "").strip
         self.Roastlvl = params.fetch("Roastlvl", "").strip

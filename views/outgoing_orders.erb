@@ -60,6 +60,7 @@
                     <th> Total Cost </th>
                     <th> Payment Status </th>
                     <th> Order Status </th>
+                    <th> TrackingID </th>
                 </tr>
               </thead>
               <tbody>
@@ -96,6 +97,16 @@
                       </select>
                       <button type="submit" class="apply-btn">Apply</button>
                     </form>
+                    </td>
+                    <td> 
+                      <% if order.TrackingID.nil? %>
+                        <form method="post" action="generate_trackingno">
+                          <input type="hidden" name="order_id" value="<%= order.OrderID %>">
+                          <button type="sumbit">Generate Label</button>
+                        </form>
+                        <%else%>
+                          <%= order.TrackingID %>
+                        <%end%>
                     </td>
                 </tr>
                <%end%>

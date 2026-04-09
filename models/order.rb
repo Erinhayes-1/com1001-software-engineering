@@ -29,11 +29,11 @@ class Order < Sequel::Model
     #.fetch ensures app doesn't crash and .to_s.strip removes unecessary spaces 
     # use self.attribute so data is preserved
     # don't include OrderID as it is primary Key and should not be allowed to change
-    self.CustomerID = params.fetch("CustomerID", self.CustomerID).to_s.stip
-    self.Time       = params.fetch("Time", self.Time).to_s.strip
-    self.TotalCost  = params.fetch("TotalCost",self.TotalCost).to_s.strip
+    self.CustomerID = params.fetch("CustomerID", self.CustomerID)
+    self.Time       = params.fetch("Time", self.Time)
+    self.TotalCost  = params.fetch("TotalCost",self.TotalCost)
     self.OrderStatus = params.fetch("OrderStatus", self.OrderStatus).to_s.strip
     self.OrderType = params.fetch("OrderType", self.OrderType).to_s.strip
-    self.TrackingID = params.fetch("TrackingID", self.TrackingID).to_s
+    self.TrackingID = params.fetch("TrackingID", self.TrackingID)
   end
 end

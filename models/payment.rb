@@ -28,7 +28,7 @@ class Payment < Sequel::Model
         #.fetch ensures app doesn't crash and .to_s.strip removes unecessary spaces
         # use self.attribute so data is preserved
         # don't include primary keys as they are identity and should not be allowed to change
-        self.StoreOrderNumb = params.fetch("OrderNumber", self.StoreOrderNumb).to_s.strip
+        self.StoreOrderNumb = params.fetch("OrderNumber", self.StoreOrderNumb)
         self.ShippingID = params.fetch("ShippingID", self.ShippingID).to_i
         self.PaymentStatus = params.fetch("PaymentStatus", self.PaymentStatus).to_s.strip
     end
