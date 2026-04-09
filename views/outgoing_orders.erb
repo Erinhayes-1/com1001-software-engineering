@@ -28,46 +28,84 @@
          </div> 
         </div>
       </nav>
-    <main class="main-barista-dashboard">
+
+      <main class="main-barista-dashboard">
         <div class="content-container">
-            <h2>Outgoing orders </h2>
+            <h2>Outgoing Orders (<%= @online_orders.count%>)</h2>
+              <div class="filter-container">
+                <form method="get" action="">
+                <select name="order_status_list" id="order_status_list" class="filter-dropdown-list">
+                  <option value ="">All</option>
+                  <option value="To Fulfil"<%= 'selected' if params[:order_status_list] == 'To Fulfil' %>>To Fulfil</option>
+                  <option value="Ready to Ship"<%= 'selected' if params[:order_status_list] == 'Ready to Ship' %>>Ready To Ship</option>
+                  <option value="Shipped"<%= 'selected' if params[:order_status_list] == 'Shipped' %>>Shipped</option>
+                  <option value="In Transit"<%= 'selected' if params[:order_status_list] == 'In Transit' %>>In Transit</option>
+                  <option value="Out For Delivery"<%= 'selected' if params[:order_status_list] == 'Out For Delivery' %>>Out For Delivery</option>
+                  <option value="Delivered"<%= 'selected' if params[:order_status_list] == 'Delivered' %>>Delivered</option>
+                </select>
+              <button type="submit" class="apply-filter-btn">Apply Filter</button>
+              </form> <form method="get" action="">
+                <button type="submit" class="clear-filter-btn">Clear</button>
+            </form>
+          </div>
 
-            <div class="filter-container">
-              <select name="status" id="status" class="filter-dropdown-list">
-                <option value="to-fulfil">To Fulfil</option>
-                <option value="ready">Ready to Ship</option>
-                <option value="shipped">Shipped</option>
-                <option value="delivered">Delivered</option>
-              </select>
-
-              <button type="button" class="apply-filter-btn">Apply Filter</button>
-            </div>
-
-<table class="orders-table">
+            <table class="orders-table">
               <thead>
                 <tr>
                     <th> Order ID </th>
-                    <th> Customer ID </th>
-                    <th> Order Date </th>
-                    <th> Price </th>
+                    <th> Item ID </th>
+                    <th> Payment ID </th>
+                    <th> Quantity </th>
+                    <th> Date Ordered</th>
+                    <th> Total Cost </th>
+                    <th> Payment Status </th>
                     <th> Order Status </th>
-                    <th> Item(s) ordered </th>
                 </tr>
               </thead>
               <tbody>
+                <% @online_orders.each do |order| %>
                 <tr>
-                    <td> </td>
-                    <td></td>
-                    <td></td>
-                    <td></td>
-                    <td> </td>
-                    <td> </td>
+                    <td>#<%=order.OrderID %></td>
+                    <td>
+                      <% order.order_items.each do |orderitem| %>
+                        <div>#<%= orderitem.ItemID%></div>
+                      <%end%>
+                    </td>
+                    <td>#<%= order.payment.PaymentID if order.payment %></td>
+                     <td>
+                      <% order.order_items.each do |orderitem| %>
+                        <div><%= orderitem.Quantity%>x</div>
+                      <%end%>
+                    </td>
+                    <td><%=order.Time.strftime("%d/%m/%Y %H: %M")%></td>
+                    <td><%=order.TotalCost%></td>
+                    <td>
+                      <%= order.payment.PaymentStatus if order.payment %>
+                    </td>
+                    <td>
+                    <form method="get" action="">
+                      <input type="hidden" name="order_id" value="<%= order.OrderID %>">
+                      <input type="hidden" name="order_status_list" value="<%= params[:order_status_list] %>">
+                      <select name="order_status" class="status-select-list">
+                        <option value="To Fulfil" <%='selected' if order.OrderStatus == 'To Fulfil' %>>To Fulfil</option>
+                        <option value="Ready to Ship" <%='selected' if order.OrderStatus == 'Ready to Ship' %>>Ready to Ship</option>
+                        <option value="Shipped" <%='selected' if order.OrderStatus == 'Shipped' %>>Shipped</option>
+                        <option value="In Transit" <%='selected' if order.OrderStatus == 'In Transit' %>>In Transit</option>
+                        <option value="Out For Delivery" <%='selected' if order.OrderStatus == 'Out For Delivery' %>>Out for Delivery</option>
+                        <option value="Delivered" <%='selected' if order.OrderStatus == 'Delivered' %>>Delivered</option>
+                      </select>
+                      <button type="submit" class="apply-btn">Apply</button>
+                    </form>
+                    </td>
                 </tr>
+               <%end%>
               </tbody>
             </table>
         </div>
     </main>
 </body>
 </html>
+
+
 
 
