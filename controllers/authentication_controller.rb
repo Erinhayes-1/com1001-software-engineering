@@ -6,7 +6,7 @@ post "/sign-up" do
 
     # Check if the user has an account already
     @customers = Customer.where(Email: params.fetch("email", ""))
-
+    
     if @customers.empty?()
         # Create account
         @customer = Customer.new

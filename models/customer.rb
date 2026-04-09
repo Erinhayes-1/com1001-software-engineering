@@ -9,8 +9,6 @@ class Customer < Sequel::Model
   include Validation
   extend Validation
 
-  #@@customerID = 0
-
   def signup(params)
     @invalid_form = params.include?(nil)
 
@@ -25,26 +23,20 @@ class Customer < Sequel::Model
     end
 
     @creation_date = DateTime.now()
-    @customerID = SecureRandom.uuid.remove('-').to_i
     @encrypted_password = BCrypt::Password.create(@password)
 
-    #puts @@customerID
-    puts "customer id"
-    puts Customer[id].nil?
+    loop do 
+      @customerID = SecureRandom.uuid.remove('-').to_i
+      break if Customer[@customerID].nil?
+    end
 
     self.Name = @name
-    self.CustomerID = @@customerID
+    self.CustomerID = @customerID
     self.Email = @email
     self.Password = @encrypted_password
     self.AccountCreationDate = @creation_date
     self.AccountStatus = "active"
     self.LastLoginTime = @creation_date
     self.Allergies = "none"
-
-    #@@customerID += 1
-  end
-
-  def self.customerID_exists?(id)
-    return false if Customer[id].nil?
   end
 end
