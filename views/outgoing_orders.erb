@@ -34,6 +34,11 @@
       <main class="main-barista-dashboard">
         <div class="content-container">
             <h2>Outgoing Orders (<%= @online_orders.count%>)</h2>
+              <% if @success_message %>
+                  <br>
+                  <p class="success-message"><%= @success_message%></p>
+                  <br>
+              <%end%>
               <div class="filter-container">
                 <form method="get" action="">
                 <select name="order_status_list" id="order_status_list" class="filter-dropdown-list">

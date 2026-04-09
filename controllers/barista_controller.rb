@@ -16,7 +16,10 @@ get "/barista-dashboard/outgoing-orders" do
     #check if it already has an ID to prevent double-generation on refresh
         existing_order = DB[:Orders].where(OrderID: order_id).first
          if existing_order && existing_order[:TrackingID].nil?
-             @random_tracking = rand(60009...61000)
+            loop do
+                @random_tracking = rand(60009...61000)
+                break unless DB[:Orders].where(TrackingID: @random_tracking).first
+            end
     
             # update the database
             DB[:Orders].where(OrderID: order_id).update(
