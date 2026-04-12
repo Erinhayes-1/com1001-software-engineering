@@ -58,7 +58,12 @@
           </div>
 
           <div class="accounts-div">
-            <div class="card">
+            <%if !session[:select_multiple]%>
+              <a class="submit-button" href="/select-multiple" id="select-multiple">Select Multiple</a>
+            <%else%>
+              <a class="submit-button" href="/select-all" id="select-multiple">Select All</a>
+            <%end%>
+            <div class="card" id="accounts-div">
               <h1 class="accounts-heading">Accounts (<%=@accounts.length%>)</h1>
 
               <!-- Loop through user accounts and place them as buttons on screen -->
@@ -67,26 +72,29 @@
               <%else%>
                 <%@accounts.each do |account|%>
                   <div class="account-div">
-                    <a class="account-button" id="accounts" href="/admin-user-detail-page">
+                    <a class="account-button" id="accounts" href="/admin-user-detail-page" name="<%=account.Name%>">
                     <span class="main-text"> Name: <%=account.Name%></span>
                     <span class="sub-text">Email: <%=account.Email%></span>
                     <span class="sub-text">Creation Date: <%=account.AccountCreationDate%></span>
                     <span class="sub-text">Most Recent Activity: <%=account.LastLoginTime%></span>
                     </a>
 
-                    <%if session[:selected_tab] == "open" %> 
-                      <a class="account-button" id="suspend" 
-                      href="/suspend?id=<%=get_id(account)%>&account_type=<%=account_type(account)%>">Suspend</a>
-                      <a class="account-button" id="delete" 
-                      href="/delete?id=<%=get_id(account)%>&account_type=<%=account_type(account)%>">Delete</a>
-                    <%elsif session[:selected_tab] == "suspended"%>
-                      <a class="account-button" id="suspend" 
-                      href="/reactivate?id=<%=get_id(account)%>&account_type=<%=account_type(account)%>">Reactivate</a>
-                    <%elsif session[:selected_tab] == "deleted"%>
-                      <a class="account-button" id="restore" 
-                      href="/reactivate?id=<%=get_id(account)%>&account_type=<%=account_type(account)%>">Restore</a>
+                    <%if !session[:select_multiple]%>
+                      <%if session[:selected_tab] == "open"%> 
+                        <a class="account-button" id="suspend" 
+                        href="/suspend?id=<%=get_id(account)%>&account_type=<%=account_type(account)%>">Suspend</a>
+                        <a class="account-button" id="delete" 
+                        href="/delete?id=<%=get_id(account)%>&account_type=<%=account_type(account)%>">Delete</a>
+                      <%elsif session[:selected_tab] == "suspended"%>
+                        <a class="account-button" id="suspend" 
+                        href="/reactivate?id=<%=get_id(account)%>&account_type=<%=account_type(account)%>">Reactivate</a>
+                      <%elsif session[:selected_tab] == "deleted"%>
+                        <a class="account-button" id="restore" 
+                        href="/reactivate?id=<%=get_id(account)%>&account_type=<%=account_type(account)%>">Restore</a>
+                      <%end%>
+                    <%else%>
+                      <input type="checkbox" id="account-check" name="<%=account.Name%>">
                     <%end%>
-                      
                   </div>
                 <%end%>
               <%end%>

@@ -208,6 +208,11 @@ get "/delete" do
   redirect "/admin-dashboard"
 end
 
+get "/select-multiple" do
+  session[:select_multiple] = true
+  redirect "/admin-dashboard"
+end
+
 def set_checks
   @customer_check = "on"
   @manager_check = "on"
