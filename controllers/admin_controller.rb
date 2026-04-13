@@ -182,7 +182,7 @@ get "/delete" do
   id = params.fetch("id","").strip
   account_type = params.fetch("account_type","").strip
 
-  # Restore customer account
+  # Delete customer account
   if account_type == "customer"
     if Customer.id_exists?(id)
       customer = Customer[id]
@@ -193,7 +193,7 @@ get "/delete" do
       end
     end
 
-  # Restore employee account
+  # Delete employee account
   elsif account_type == "employee"
     if Employee.id_exists?(id)
       employee = Employee[id]
@@ -210,6 +210,54 @@ end
 
 get "/select-multiple" do
   session[:select_multiple] = true
+  redirect "/admin-dashboard"
+end
+
+get "/select-all" do
+  session[:all_checked] = true
+  redirect "/admin-dashboard"
+end
+
+get "/admin-dashboard/modify-all-selected" do
+
+  accounts_checked = params.fetch("accounts",[])
+  action = params.fetch("action","").strip
+
+  accounts_checked.each do |account_info|
+    id, account_type = account_info.split("/")
+    # Suspend customer account
+    if account_type == "customer"
+      if Customer.id_exists?(id)
+        customer = Customer[id]
+        if action == "suspend"
+          customer.suspend_account
+        elsif action == "delete"
+          customer.delete_account
+        end
+
+        if customer.valid?
+          customer.save_changes
+        end
+      end
+
+    # Suspend employee account
+    elsif account_type == "employee"
+      if Employee.id_exists?(id)
+        employee = Employee[id]
+        if action == "suspend"
+          employee.suspend_account
+        elsif action == "delete"
+          employee.delete_account
+        end
+
+        if employee.valid?
+          employee.save_changes
+        end
+
+      end
+    end
+  end
+  session[:select_multiple] = false
   redirect "/admin-dashboard"
 end
 
