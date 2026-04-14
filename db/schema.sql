@@ -34,7 +34,7 @@ CREATE TABLE Items (
 CREATE TABLE Orders (
   OrderID INTEGER PRIMARY KEY,
   CustomerID INTEGER,
-  Time DATETIME,
+  OrderDate DATETIME,
   TotalCost REAL,
   OrderStatus TEXT,
   OrderType TEXT,

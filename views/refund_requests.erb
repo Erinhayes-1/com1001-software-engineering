@@ -36,14 +36,17 @@
               <div class="filter-container">
                 <select name="status" id="status" class="filter-dropdown-list">
                   <option value ="">All</option>
-                  <option value="Pending">Pending</option>
-                  <option value="Approved">Approved</option>
-                  <option value="Rejected">Rejected</option>
+                  <option value="Pending" <%= 'selected' if params[:status] == 'Pending' %>>Pending</option>
+                  <option value="Approved"  <%= 'selected' if params[:status] == 'Approved' %>>Approved</option>
+                  <option value="Rejected"  <%= 'selected' if params[:status] == 'Rejected' %>>Rejected</option>
                 </select>
-              <button type="submit" class="apply-filter-btn">Apply Filter</button>
+
+                <button type="submit" class="apply-filter-btn">Apply Filter</button>
+              </form>
+
               <form method="get" action="">
                 <button type="submit" class="clear-filter-btn">Clear</button>
-            </div>
+              </div>
           </form>
 
             <table class="orders-table">
@@ -74,6 +77,10 @@
                     <!-- Status dropdown -->
                     <form method="get" action="">
                       <input type="hidden" name="refund_id" value="<%= refund.RefundID %>">
+                      <input type="hidden" name="manual_update" value="true">
+                      <!-- sticky filter -->
+                      <input type="hidden" name="status" value="<%= params[:status] %>">
+
                       <select name="refund_status" class="status-select-list">
                         <option value="Pending" <%='selected' if refund.RefundStatus == 'Pending' %>>Pending</option>
                         <option value="Approved" <%='selected' if refund.RefundStatus == 'Approved' %>>Approved</option>
@@ -83,9 +90,9 @@
                     </form>
                     </td>
                     <!-- time elapsed display -->
-                    <td class="<%= 'expired' if days_diff > 14 %>">
-                      <%= days_diff %> days 
-                      <%= "(Expired)" if days_diff > 14 %>
+                    <td class="<%= 'expired' if days_diff && days_diff > 14 %>">
+                      <%= days_diff ? "#{days_diff} days" : "n/a" %> 
+                      <%= "(Expired)" if days_diff && days_diff > 14 %>
                     </td>
                 </tr>
                <%end%>

@@ -30,7 +30,7 @@ class Order < Sequel::Model
     # use self.attribute so data is preserved
     # don't include OrderID as it is primary Key and should not be allowed to change
     self.CustomerID = params.fetch("CustomerID", self.CustomerID)
-    self.Time       = params.fetch("Time", self.Time)
+    self.OrderDate       = params.fetch("Time", self.OrderDate)
     self.TotalCost  = params.fetch("TotalCost",self.TotalCost)
     self.OrderStatus = params.fetch("OrderStatus", self.OrderStatus).to_s.strip
     self.OrderType = params.fetch("OrderType", self.OrderType).to_s.strip
