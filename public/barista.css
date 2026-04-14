@@ -221,4 +221,9 @@ body {
     display: flex;
 }
 
+/* expired tag if refund request over 14 days */
+.expired {
+    color: red;
+    font-weight: bold;
+}
 
