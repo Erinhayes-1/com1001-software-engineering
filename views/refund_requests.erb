@@ -56,11 +56,13 @@
                     <th> Reason </th>
                     <th> Refund Amount </th>
                     <th> Status </th>
-                    <th>
+                    <th> Time Elapsed <th>
                 </tr>
               </thead>
               <tbody>
                 <% @all_refunds.each do |refund| %>
+
+                <% days_diff = @days_elapsed[refund.RefundID]%>
                 <tr>
                     <td><%=refund.RefundID %></td>
                     <td><%=refund.OrderID %></td>
@@ -69,6 +71,7 @@
                     <td><%=refund.Reason %></td>
                     <td><%=refund.RefundAmount %></td>
                     <td>
+                    <!-- Status dropdown -->
                     <form method="get" action="">
                       <input type="hidden" name="refund_id" value="<%= refund.RefundID %>">
                       <select name="refund_status" class="status-select-list">
@@ -78,6 +81,11 @@
                       </select>
                       <button type="submit" class="apply-btn">Apply</button>
                     </form>
+                    </td>
+                    <!-- time elapsed display -->
+                    <td class="<%= 'expired' if days_diff > 14 %>">
+                      <%= days_diff %> days 
+                      <%= "(Expired)" if days_diff > 14 %>
                     </td>
                 </tr>
                <%end%>

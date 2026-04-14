@@ -61,16 +61,23 @@ end
 # ALL ROUTES - REFUND REQUESTS
 # helper method for refund requests
 def handle_refund_requests
+    # handle status update from dropdown
+    # ensures it updates db
     if params[:refund_id] && !params[:refund_id].empty?
         DB[:Refunds]
             .where(RefundID: params[:refund_id].to_i)
             .update(RefundStatus: params[:refund_status])
     end
+
+    # filtering logic
+    # if status filter selected, only show matching refunds
      if params[:status] && !params[:status].empty?
          @all_refunds = Refund.all.select { |r| r.RefundStatus == params[:status]}
     else
         @all_refunds = Refund.all
     end
+
+    #
     erb :refund_requests
 end
 
