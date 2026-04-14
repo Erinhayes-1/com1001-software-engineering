@@ -85,6 +85,7 @@ CREATE TABLE Refunds (
   RefundAmount REAL,
   Reason TEXT,
   RefundStatus TEXT,
+  RefundDate DATETIME,
   FOREIGN KEY (OrderID) REFERENCES Orders(OrderID),
   FOREIGN KEY (CustomerID) REFERENCES Customers(CustomerID)
 );
