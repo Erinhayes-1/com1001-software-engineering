@@ -7,6 +7,8 @@ require "securerandom"
 require "date"
 
 class Customer < Sequel::Model
+  set_dataset :Customers
+  
   ENCRYPTION_KEY = OpenSSL::Cipher.new('AES-256-CBC').random_key
 
   ENCRYPTION_KEY = OpenSSL::Cipher.new('AES-256-CBC').random_key
