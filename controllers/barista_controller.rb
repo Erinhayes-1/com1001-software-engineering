@@ -92,7 +92,7 @@ end
 
 #ALL ROUTES - CUSTOMER SEARCH
 # Helper method
-def handle_customer_search do
+def handle_customer_search 
     erb :barista_customer_search
 end
 
