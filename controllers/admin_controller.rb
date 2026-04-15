@@ -218,6 +218,16 @@ get "/select-all" do
   redirect "/admin-dashboard"
 end
 
+get "/de-select-all" do
+  session[:all_checked] = false
+  redirect "/admin-dashboard"
+end
+
+get "/cancel-select-all" do
+  session[:select_multiple] = false
+  redirect "/admin-dashboard"
+end
+
 get "/admin-dashboard/modify-all-selected" do
 
   accounts_checked = params.fetch("accounts",[])
@@ -233,6 +243,8 @@ get "/admin-dashboard/modify-all-selected" do
           customer.suspend_account
         elsif action == "delete"
           customer.delete_account
+        elsif action == "reactivate" || action == "restore"
+          customer.reactivate_account
         end
 
         if customer.valid?
@@ -248,6 +260,8 @@ get "/admin-dashboard/modify-all-selected" do
           employee.suspend_account
         elsif action == "delete"
           employee.delete_account
+        elsif action == "reactivate" || action == "restore"
+          employee.reactivate_account
         end
 
         if employee.valid?

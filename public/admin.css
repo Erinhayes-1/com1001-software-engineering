@@ -209,6 +209,10 @@ a.submit-button {
   background-color: rgb(208, 21, 21);
 }
 
+.submit-button#reactivate-selected:hover {
+  background-color: rgb(53, 153, 33);
+}
+
 
 .accounts-heading {
   font-family: Georgia;

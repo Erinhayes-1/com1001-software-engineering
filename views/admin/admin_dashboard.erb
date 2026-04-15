@@ -61,16 +61,26 @@
             <% if !@accounts.empty?%>
               <%if !session[:select_multiple]%>
                 <a class="submit-button" href="/select-multiple">Select Multiple</a>
-              <%else%>
+              <%elsif !session[:all_checked]%>
                 <a class="submit-button" href="/select-all">Select All</a>
+                <a class="submit-button" href="/cancel-select-all">Cancel</a>
+              <%elsif session[:all_checked]%>
+                <a class="submit-button" href="/de-select-all">Deselect All</a>
+                <a class="submit-button" href="/cancel-select-all">Cancel</a>
               <%end%>
             <%end%>
             
             <form action="modify-all-selected">
               <div class="card" id="accounts-div">
                 <%if session[:select_multiple]%>
-                  <button type="submit" class="submit-button" name="action" value="suspend" id="suspend-selected">Suspend Selected</button>
-                  <button type="submit" class="submit-button" name="action" value="delete" id="delete-selected">Delete Selected</button>
+                  <%if session[:selected_tab] == "open"%>
+                    <button type="submit" class="submit-button" name="action" value="suspend" id="suspend-selected">Suspend Selected</button>
+                    <button type="submit" class="submit-button" name="action" value="delete" id="delete-selected">Delete Selected</button>
+                  <%elsif session[:selected_tab] == "suspended"%>
+                    <button type="submit" class="submit-button" name="action" value="reactivate" id="reactivate-selected">Reactivate Selected</button>
+                  <%elsif session[:selected_tab] == "deleted"%>
+                    <button type="submit" class="submit-button" name="action" value="restore" id="reactivate-selected">Restore Selected</button>
+                  <%end%>
                 <%end%>
                 <h1 class="accounts-heading">Accounts (<%=@accounts.length%>)</h1>
 
