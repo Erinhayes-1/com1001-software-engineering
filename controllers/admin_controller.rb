@@ -119,27 +119,22 @@ get "/suspend" do
   id = params.fetch("id","").strip
   account_type = params.fetch("account_type","").strip
 
-  # Suspend customer account
   if account_type == "customer"
     if Customer.id_exists?(id)
-      customer = Customer[id]
-      customer.suspend_account
-
-      if customer.valid?
-        customer.save_changes
-      end
+      account = Customer[id]
     end
-
-  # Suspend employee account
   elsif account_type == "employee"
     if Employee.id_exists?(id)
-      employee = Employee[id]
-      employee.suspend_account
-
-      if employee.valid?
-        employee.save_changes
-      end
+      account = Employee[id]
     end
+  end
+
+  if account.valid?
+    account.suspend_account
+  end
+
+  if account.valid?
+    account.save_changes
   end
 
   redirect "/admin-dashboard"
@@ -151,27 +146,22 @@ get "/reactivate" do
   id = params.fetch("id","").strip
   account_type = params.fetch("account_type","").strip
 
-  # Restore customer account
   if account_type == "customer"
     if Customer.id_exists?(id)
-      customer = Customer[id]
-      customer.reactivate_account
-
-      if customer.valid?
-        customer.save_changes
-      end
+      account = Customer[id]
     end
-
-  # Restore employee account
   elsif account_type == "employee"
     if Employee.id_exists?(id)
-      employee = Employee[id]
-      employee.reactivate_account
-
-      if employee.valid?
-        employee.save_changes
-      end
+      account = Employee[id]
     end
+  end
+
+  if account.valid?
+    account.reactivate_account
+  end
+
+  if account.valid?
+    account.save_changes
   end
 
   redirect "/admin-dashboard"
@@ -182,27 +172,22 @@ get "/delete" do
   id = params.fetch("id","").strip
   account_type = params.fetch("account_type","").strip
 
-  # Delete customer account
   if account_type == "customer"
     if Customer.id_exists?(id)
-      customer = Customer[id]
-      customer.delete_account
-
-      if customer.valid?
-        customer.save_changes
-      end
+      account = Customer[id]
     end
-
-  # Delete employee account
   elsif account_type == "employee"
     if Employee.id_exists?(id)
-      employee = Employee[id]
-      employee.delete_account
-
-      if employee.valid?
-        employee.save_changes
-      end
+      account = Employee[id]
     end
+  end
+
+  if account.valid?
+    account.delete_account
+  end
+
+  if account.valid?
+    account.save_changes
   end
 
   redirect "/admin-dashboard"
@@ -225,6 +210,7 @@ end
 
 get "/cancel-select-all" do
   session[:select_multiple] = false
+  session[:all_checked] = false
   redirect "/admin-dashboard"
 end
 
@@ -238,40 +224,30 @@ get "/admin-dashboard/modify-all-selected" do
     # Suspend customer account
     if account_type == "customer"
       if Customer.id_exists?(id)
-        customer = Customer[id]
-        if action == "suspend"
-          customer.suspend_account
-        elsif action == "delete"
-          customer.delete_account
-        elsif action == "reactivate" || action == "restore"
-          customer.reactivate_account
-        end
-
-        if customer.valid?
-          customer.save_changes
-        end
+        account = Customer[id]
       end
-
-    # Suspend employee account
     elsif account_type == "employee"
       if Employee.id_exists?(id)
-        employee = Employee[id]
-        if action == "suspend"
-          employee.suspend_account
-        elsif action == "delete"
-          employee.delete_account
-        elsif action == "reactivate" || action == "restore"
-          employee.reactivate_account
-        end
-
-        if employee.valid?
-          employee.save_changes
-        end
-
+        account = Employee[id]
       end
+    end
+      
+    if account.valid?
+      if action == "suspend"
+        account.suspend_account
+      elsif action == "delete"
+        account.delete_account
+      elsif action == "reactivate" || action == "restore"
+        account.reactivate_account
+      end
+    end
+    
+    if account.valid?
+      account.save_changes
     end
   end
   session[:select_multiple] = false
+  session[:all_checked] = false
   redirect "/admin-dashboard"
 end
 
