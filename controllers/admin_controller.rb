@@ -119,27 +119,22 @@ get "/suspend" do
   id = params.fetch("id","").strip
   account_type = params.fetch("account_type","").strip
 
-  # Suspend customer account
   if account_type == "customer"
     if Customer.id_exists?(id)
-      customer = Customer[id]
-      customer.suspend_account
-
-      if customer.valid?
-        customer.save_changes
-      end
+      account = Customer[id]
     end
-
-  # Suspend employee account
   elsif account_type == "employee"
     if Employee.id_exists?(id)
-      employee = Employee[id]
-      employee.suspend_account
-
-      if employee.valid?
-        employee.save_changes
-      end
+      account = Employee[id]
     end
+  end
+
+  if account.valid?
+    account.suspend_account
+  end
+
+  if account.valid?
+    account.save_changes
   end
 
   redirect "/admin-dashboard"
@@ -151,27 +146,22 @@ get "/reactivate" do
   id = params.fetch("id","").strip
   account_type = params.fetch("account_type","").strip
 
-  # Restore customer account
   if account_type == "customer"
     if Customer.id_exists?(id)
-      customer = Customer[id]
-      customer.reactivate_account
-
-      if customer.valid?
-        customer.save_changes
-      end
+      account = Customer[id]
     end
-
-  # Restore employee account
   elsif account_type == "employee"
     if Employee.id_exists?(id)
-      employee = Employee[id]
-      employee.reactivate_account
-
-      if employee.valid?
-        employee.save_changes
-      end
+      account = Employee[id]
     end
+  end
+
+  if account.valid?
+    account.reactivate_account
+  end
+
+  if account.valid?
+    account.save_changes
   end
 
   redirect "/admin-dashboard"
@@ -182,29 +172,82 @@ get "/delete" do
   id = params.fetch("id","").strip
   account_type = params.fetch("account_type","").strip
 
-  # Restore customer account
   if account_type == "customer"
     if Customer.id_exists?(id)
-      customer = Customer[id]
-      customer.delete_account
-
-      if customer.valid?
-        customer.save_changes
-      end
+      account = Customer[id]
     end
-
-  # Restore employee account
   elsif account_type == "employee"
     if Employee.id_exists?(id)
-      employee = Employee[id]
-      employee.delete_account
-
-      if employee.valid?
-        employee.save_changes
-      end
+      account = Employee[id]
     end
   end
 
+  if account.valid?
+    account.delete_account
+  end
+
+  if account.valid?
+    account.save_changes
+  end
+
+  redirect "/admin-dashboard"
+end
+
+get "/select-multiple" do
+  session[:select_multiple] = true
+  redirect "/admin-dashboard"
+end
+
+get "/select-all" do
+  session[:all_checked] = true
+  redirect "/admin-dashboard"
+end
+
+get "/de-select-all" do
+  session[:all_checked] = false
+  redirect "/admin-dashboard"
+end
+
+get "/cancel-select-all" do
+  session[:select_multiple] = false
+  session[:all_checked] = false
+  redirect "/admin-dashboard"
+end
+
+get "/admin-dashboard/modify-all-selected" do
+
+  accounts_checked = params.fetch("accounts",[])
+  action = params.fetch("action","").strip
+
+  accounts_checked.each do |account_info|
+    id, account_type = account_info.split("/")
+    # Suspend customer account
+    if account_type == "customer"
+      if Customer.id_exists?(id)
+        account = Customer[id]
+      end
+    elsif account_type == "employee"
+      if Employee.id_exists?(id)
+        account = Employee[id]
+      end
+    end
+      
+    if account.valid?
+      if action == "suspend"
+        account.suspend_account
+      elsif action == "delete"
+        account.delete_account
+      elsif action == "reactivate" || action == "restore"
+        account.reactivate_account
+      end
+    end
+    
+    if account.valid?
+      account.save_changes
+    end
+  end
+  session[:select_multiple] = false
+  session[:all_checked] = false
   redirect "/admin-dashboard"
 end
 
