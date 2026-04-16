@@ -31,6 +31,18 @@ get "/admin-dashboard/admin-deleted-accounts" do
   erb :"admin/admin_dashboard"
 end
 
+get "/admin-user-detail-page" do
+  selected_account_id = params.fetch("account_id","")
+  account_type = params.fetch("account_type","").strip
+
+  if account_type == "customer"
+    @selected_account = Customer[selected_account_id]
+  elsif account_type == "employee"
+    @selected_account = Employee[selected_account_id]
+  end
+  erb :"admin/admin_user_details"
+end
+
 get "/admin-dashboard/account-search" do
   set_checks
   search_term = params[:account_search_field]
@@ -63,10 +75,6 @@ get '/admin-dashboard/order-search' do
   end
 
   erb :'admin/admin_view_orders'
-end
-
-get "/admin-user-detail-page" do
-  erb :"admin/admin_user_details"
 end
 
 get "/admin-log-details" do
@@ -115,7 +123,6 @@ end
 # end
 
 get "/suspend" do
-
   id = params.fetch("id","").strip
   account_type = params.fetch("account_type","").strip
 
@@ -142,7 +149,6 @@ end
 
 # Re open account after suspension
 get "/reactivate" do
-
   id = params.fetch("id","").strip
   account_type = params.fetch("account_type","").strip
 
@@ -168,7 +174,6 @@ get "/reactivate" do
 end
 
 get "/delete" do
-
   id = params.fetch("id","").strip
   account_type = params.fetch("account_type","").strip
 
@@ -215,7 +220,6 @@ get "/cancel-select-all" do
 end
 
 get "/admin-dashboard/modify-all-selected" do
-
   accounts_checked = params.fetch("accounts",[])
   action = params.fetch("action","").strip
 
