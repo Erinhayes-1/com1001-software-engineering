@@ -10,10 +10,13 @@
         
         <div class="logs-container">
 
-            <div>
-                <p class="card" id="user-information-cards">Account creation date:</p>
-                <p class="card" id="user-information-cards">Username:</p>
-                <p class="card" id="user-information-cards">Email:</p>
+            <div class="user-info">
+                <p class="card" id="user-information-cards"><b>Username:</b> <%=@selected_account.Name%></p>
+                <p class="card" id="user-information-cards"><b>Email:</b> <%=@selected_account.Email%></p>
+                <p class="card" id="user-information-cards"><b>Account Status:</b> <%=@selected_account.AccountStatus%></p>
+                <p class="card" id="user-information-cards"><b>Last Login:</b> <%=@selected_account.LastLoginTime%></p>
+                <p class="card" id="user-information-cards"><b>Account creation date:</b> <%=@selected_account.AccountCreationDate%></p>
+                <p class="card" id="user-information-cards"><b>Password:</b> <%=@selected_account.Password%></p>
             </div>
 
             <div>
