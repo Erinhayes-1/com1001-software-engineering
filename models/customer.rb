@@ -20,7 +20,6 @@ class Customer < Sequel::Model
     self.AccountStatus = "suspended"
   end
 
-  # Only sets account status to deleted
   def delete_account
     self.AccountStatus = "deleted"
   end

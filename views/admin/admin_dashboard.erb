@@ -90,7 +90,7 @@
                 <%else%>
                   <%@accounts.each do |account|%>
                     <div class="account-div">
-                      <a class="account-button" id="accounts" href="/admin-user-detail-page" name="<%=account.Name%>">
+                      <a class="account-button" id="accounts" href="/admin-user-detail-page?account_id=<%=get_id(account)%>&account_type=<%=account_type(account)%>" name="<%=account.Name%>">
                       <span class="main-text"> Name: <%=account.Name%></span>
                       <span class="sub-text">Email: <%=account.Email%></span>
                       <span class="sub-text">Creation Date: <%=account.AccountCreationDate%></span>
@@ -104,7 +104,7 @@
                           <a class="account-button" id="delete" 
                           href="/delete?id=<%=get_id(account)%>&account_type=<%=account_type(account)%>">Delete</a>
                         <%elsif session[:selected_tab] == "suspended"%>
-                          <a class="account-button" id="suspend" 
+                          <a class="account-button" id="restore" 
                           href="/reactivate?id=<%=get_id(account)%>&account_type=<%=account_type(account)%>">Reactivate</a>
                         <%elsif session[:selected_tab] == "deleted"%>
                           <a class="account-button" id="restore" 
