@@ -76,4 +76,8 @@ class Customer < Sequel::Model
     self.LastLoginTime = @creation_date
     self.Allergies = "none"
   end
+
+  def self.encrypt_password(pass)
+    return BCrypt::Password.create(pass)
+  end
 end

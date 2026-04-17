@@ -11,12 +11,20 @@
         <div class="logs-container">
 
             <div class="user-info">
-                <p class="card" id="user-information-cards"><b>Username:</b> <%=@selected_account.Name%></p>
-                <p class="card" id="user-information-cards"><b>Email:</b> <%=@selected_account.Email%></p>
-                <p class="card" id="user-information-cards"><b>Account Status:</b> <%=@selected_account.AccountStatus%></p>
-                <p class="card" id="user-information-cards"><b>Last Login:</b> <%=@selected_account.LastLoginTime%></p>
-                <p class="card" id="user-information-cards"><b>Account creation date:</b> <%=@selected_account.AccountCreationDate%></p>
-                <p class="card" id="user-information-cards"><b>Password:</b> <%=@selected_account.Password%></p>
+
+                <p class="card" id="user-information-cards"><b>Username: </b> <%=@selected_account.Name%></p>
+                <p class="card" id="user-information-cards"><b>Email: </b> <%=@selected_account.Email%></p>
+                <p class="card" id="user-information-cards"><b>Account Status: </b> <%=@selected_account.AccountStatus%></p>
+                <p class="card" id="user-information-cards"><b>Last Login: </b> <%=@selected_account.LastLoginTime%></p>
+                <p class="card" id="user-information-cards"><b>Account creation date: </b> <%=@selected_account.AccountCreationDate%></p>
+                <div class="password-info">
+                  <p class="card" id="password-cards"><b>Password: </b> <%=@selected_account.Password.first(10)%>...</p>
+                  <%if !session[:reset_password]%>
+                    <a href="/reset-password?account_type=<%=account_type(@selected_account)%>" class="submit-button" id="reset-password"><b>Reset</b></a>
+                  <%else%>
+                    <a href="" class="submit-button" id="password-reset"><b>✔</b></a>
+                  <%end%>
+                </div>
             </div>
 
             <div>
