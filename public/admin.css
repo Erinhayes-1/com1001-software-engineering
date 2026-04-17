@@ -14,11 +14,6 @@
 }
 
 .accounts-div {
-  /* display: flex; */
-  /* flex-direction: column;
-  gap: 20px;
-  align-items: flex-start; */
-
   padding-top: 20px;
   padding-bottom: 20px;
   padding-left: 5%;
@@ -122,12 +117,59 @@ input[type="checkbox"] {
 }
 
 .user-info {
-  margin-top: 60px;
-  margin-left: 60px;
+  margin-top: 20px;
+  margin-left: 20px;
+}
+
+.password-info {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+}
+
+#reset-password {
+  display: flex;
+  align-items: center;
+  align-self: top;
+  grid-column: 2;
+  margin-left: 10px;
+  margin-top: 5px;
+  padding-top: 5px;
+  padding-bottom: 5px;
+  padding-right: 5px;
+}
+
+#password-reset {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  grid-column: 2;
+  margin-left: 10px;
+  margin-top: 5px;
+  padding-top: 5px;
+  padding-bottom: 5px;
+  padding-right: 5px;
+  margin-right: 0px;
+  pointer-events: none;
+  background-color: rgb(53, 153, 33);
+}
+
+#reset-password:hover {
+  background-color: rgb(208, 21, 21);
 }
 
 #user-information-cards {
-  width: 150px;
+  grid-column: 1;
+  width: 250px;
+  font-size: 17px;
+  margin-left: 100px;
+  padding-top: 15px;
+  padding-bottom: 15px;
+}
+
+#password-cards {
+  grid-column: 1;
+  margin-top: 0px;
+  width: 250px;
   font-size: 17px;
   margin-left: 100px;
   padding-top: 15px;
@@ -209,7 +251,7 @@ a.submit-button {
 }
 
 .submit-button#suspend-selected:hover {
-  background-color: rgb(246, 192, 91);
+  background-color: rgb(230, 165, 67);
 }
 
 .submit-button#delete-selected:hover {
@@ -239,4 +281,14 @@ a.submit-button {
 
 .card#accounts-div {
   margin-top: 20px;
+}
+
+#back-button {
+  font-size: 50px;
+  padding-top: 1px;
+}
+
+#back-button:hover {
+  background-color: bisque;
+  color: #525252
 }

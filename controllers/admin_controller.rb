@@ -1,4 +1,5 @@
 get "/admin-dashboard" do
+  session[:reset_password] = false
   if session[:selected_tab] == "open"
     redirect "/admin-dashboard/admin-open-accounts"
   elsif session[:selected_tab] == "suspended"
@@ -6,7 +7,7 @@ get "/admin-dashboard" do
   elsif session[:selected_tab] == "deleted"
     redirect "/admin-dashboard/admin-deleted-accounts"
   else
-    redirect redirect "/admin-dashboard/admin-open-accounts"
+    redirect "/admin-dashboard/admin-open-accounts"
   end
 end
 
@@ -33,12 +34,18 @@ end
 
 get "/admin-user-detail-page" do
   selected_account_id = params.fetch("account_id","")
+
+  if !selected_account_id.empty?
+    session[:selected_account_id] = selected_account_id
+    session[:reset_password] = false
+  end
+
   account_type = params.fetch("account_type","").strip
 
   if account_type == "customer"
-    @selected_account = Customer[selected_account_id]
+    @selected_account = Customer[session[:selected_account_id]]
   elsif account_type == "employee"
-    @selected_account = Employee[selected_account_id]
+    @selected_account = Employee[session[:selected_account_id]]
   end
   erb :"admin/admin_user_details"
 end
@@ -253,6 +260,21 @@ get "/admin-dashboard/modify-all-selected" do
   session[:select_multiple] = false
   session[:all_checked] = false
   redirect "/admin-dashboard"
+end
+
+get "/reset-password" do
+  account_type = params.fetch("account_type","")
+  if account_type == "customer"
+    selected_account = Customer[session[:selected_account_id]]
+  elsif account_type == "employee"
+    selected_account = Employee[session[:selected_account_id]]
+  end
+  session[:reset_password] = true
+  if selected_account && selected_account.valid?
+    selected_account.Password = Customer.encrypt_password("Password")
+    selected_account.save_changes
+  end
+  redirect "/admin-user-detail-page?account_type=#{account_type}"
 end
 
 def set_checks
