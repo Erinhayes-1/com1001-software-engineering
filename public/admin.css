@@ -117,8 +117,8 @@ input[type="checkbox"] {
 }
 
 .user-info {
-  margin-top: 60px;
-  margin-left: 60px;
+  margin-top: 20px;
+  margin-left: 20px;
 }
 
 .password-info {
@@ -135,19 +135,22 @@ input[type="checkbox"] {
   margin-top: 5px;
   padding-top: 5px;
   padding-bottom: 5px;
+  padding-right: 5px;
 }
 
 #password-reset {
   display: flex;
   align-items: center;
-  align-self: top;
+  justify-content: center;
   grid-column: 2;
   margin-left: 10px;
   margin-top: 5px;
   padding-top: 5px;
   padding-bottom: 5px;
+  padding-right: 5px;
+  margin-right: 0px;
   pointer-events: none;
-  background-color: background-color: rgb(53, 153, 33);
+  background-color: rgb(53, 153, 33);
 }
 
 #reset-password:hover {
@@ -278,4 +281,14 @@ a.submit-button {
 
 .card#accounts-div {
   margin-top: 20px;
+}
+
+#back-button {
+  font-size: 50px;
+  padding-top: 1px;
+}
+
+#back-button:hover {
+  background-color: bisque;
+  color: #525252
 }

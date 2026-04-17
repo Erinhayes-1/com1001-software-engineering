@@ -60,10 +60,10 @@
           <div class="accounts-div">
             <% if !@accounts.empty?%>
               <%if !session[:select_multiple]%>
-                <a class="submit-button" href="/select-multiple">Select Multiple</a>
+                <a class="submit-button" href="/select-multiple"><b>Select Multiple</b></a>
               <%elsif !session[:all_checked]%>
-                <a class="submit-button" href="/select-all">Select All</a>
-                <a class="submit-button" href="/cancel-select-all">Cancel</a>
+                <a class="submit-button" href="/select-all"><b>Select All</b></a>
+                <a class="submit-button" href="/cancel-select-all"><b>Cancel</b></a>
               <%elsif session[:all_checked]%>
                 <a class="submit-button" href="/de-select-all">Deselect All</a>
                 <a class="submit-button" href="/cancel-select-all">Cancel</a>
