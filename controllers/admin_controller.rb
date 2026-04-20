@@ -1,3 +1,4 @@
+# Admin dashboard
 get "/admin-dashboard" do
   session[:reset_password] = false
   if session[:selected_tab] == "open"
@@ -32,25 +33,7 @@ get "/admin-dashboard/admin-deleted-accounts" do
   erb :"admin/admin_dashboard"
 end
 
-get "/admin-user-detail-page" do
-  selected_account_id = params.fetch("account_id","")
-
-  if !selected_account_id.empty?
-    session[:selected_account_id] = selected_account_id
-    session[:reset_password] = false
-  end
-
-  account_type = params.fetch("account_type","").strip
-
-  if account_type == "customer"
-    @selected_account = Customer[session[:selected_account_id]]
-  elsif account_type == "employee"
-    @selected_account = Employee[session[:selected_account_id]]
-  end
-  erb :"admin/admin_user_details"
-end
-
-get "/admin-dashboard/account-search" do
+post "/admin-dashboard/account-search" do
   set_checks
   search_term = params[:account_search_field]
   @accounts = []
@@ -96,7 +79,7 @@ get "/admin-orders" do
   erb :"admin/admin_view_orders"
 end
 
-get "/filter-accounts" do
+post "/filter-accounts" do
     # Gets current checkbox status
     @customer_check = params.fetch("customer_check", nil)
     @manager_check = params.fetch("manager_check", nil)
@@ -126,23 +109,14 @@ get "/filter-accounts" do
     erb :"admin/admin_dashboard"
 end
 
-# get "sort-accounts" do
+# post "sort-accounts" do
 # end
 
 get "/suspend" do
   id = params.fetch("id","").strip
   account_type = params.fetch("account_type","").strip
 
-  if account_type == "customer"
-    if Customer.id_exists?(id)
-      account = Customer[id]
-    end
-  elsif account_type == "employee"
-    if Employee.id_exists?(id)
-      account = Employee[id]
-    end
-  end
-
+  account = get_account(account_type, id)
   if account.valid?
     account.suspend_account
   end
@@ -159,16 +133,7 @@ get "/reactivate" do
   id = params.fetch("id","").strip
   account_type = params.fetch("account_type","").strip
 
-  if account_type == "customer"
-    if Customer.id_exists?(id)
-      account = Customer[id]
-    end
-  elsif account_type == "employee"
-    if Employee.id_exists?(id)
-      account = Employee[id]
-    end
-  end
-
+  account = get_account(account_type, id)
   if account.valid?
     account.reactivate_account
   end
@@ -184,16 +149,7 @@ get "/delete" do
   id = params.fetch("id","").strip
   account_type = params.fetch("account_type","").strip
 
-  if account_type == "customer"
-    if Customer.id_exists?(id)
-      account = Customer[id]
-    end
-  elsif account_type == "employee"
-    if Employee.id_exists?(id)
-      account = Employee[id]
-    end
-  end
-
+  account = get_account(account_type, id)
   if account.valid?
     account.delete_account
   end
@@ -226,22 +182,13 @@ get "/cancel-select-all" do
   redirect "/admin-dashboard"
 end
 
-get "/admin-dashboard/modify-all-selected" do
+post "/admin-dashboard/modify-all-selected" do
   accounts_checked = params.fetch("accounts",[])
   action = params.fetch("action","").strip
 
   accounts_checked.each do |account_info|
     id, account_type = account_info.split("/")
-    # Suspend customer account
-    if account_type == "customer"
-      if Customer.id_exists?(id)
-        account = Customer[id]
-      end
-    elsif account_type == "employee"
-      if Employee.id_exists?(id)
-        account = Employee[id]
-      end
-    end
+    account = get_account(account_type, id)
       
     if account.valid?
       if action == "suspend"
@@ -262,21 +209,26 @@ get "/admin-dashboard/modify-all-selected" do
   redirect "/admin-dashboard"
 end
 
-get "/reset-password" do
-  account_type = params.fetch("account_type","")
-  if account_type == "customer"
-    selected_account = Customer[session[:selected_account_id]]
-  elsif account_type == "employee"
-    selected_account = Employee[session[:selected_account_id]]
+
+# User detail page
+get "/admin-user-detail-page" do
+  if session[:selected_tab] == "activity_logs"
+    redirect "/admin-user-detail-page/activity-logs"
+  elsif session[:selected_tab] == "history"
+    redirect "/admin-user-detail-page/history"
+  elsif session[:selected_tab] == "orders"
+    redirect "/admin-user-detail-page/order-logs"
+  else
+    redirect "/admin-user-detail-page/activity-logs"
   end
-  session[:reset_password] = true
-  if selected_account && selected_account.valid?
-    selected_account.Password = Customer.encrypt_password("Password")
-    selected_account.save_changes
-  end
-  redirect "/admin-user-detail-page?account_type=#{account_type}"
+  @selected_account_id = params.fetch("account_id","")
+  @account_type = params.fetch("account_type","").strip
+  setup_user_detail
+  puts @account_type
+  erb :"admin/admin_user_details"
 end
 
+# Helpers
 def set_checks
   @customer_check = "on"
   @manager_check = "on"
@@ -288,3 +240,18 @@ def get_accounts
   @accounts = Customer.where(AccountStatus: session[:selected_tab]).all
   @accounts += Employee.where(AccountStatus: session[:selected_tab]).all
 end
+
+def setup_user_detail
+  if !@selected_account_id.empty?
+    session[:selected_account_id] = @selected_account_id
+    session[:reset_password] = false
+  end
+
+  @selected_account = get_account(@account_type, session[:selected_account_id])
+  # if @account_type == "customer"
+  #   @selected_account = Customer[session[:selected_account_id]]
+  # elsif account_type == "employee"
+  #   @selected_account = Employee[session[:selected_account_id]]
+  # end
+end
+# Reminder to make the user details controller like the dashboard

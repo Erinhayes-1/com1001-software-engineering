@@ -27,4 +27,12 @@ helpers do
       return account.EmployeeID
     end
   end
-end  
+
+  def get_account(account_type, id)
+    if account_type == "customer" && Customer.id_exists?(id)
+      return Customer[id]
+    elsif account_type == "employee" && Employee.id_exists?(id)
+      return Employee[id]
+    end
+  end
+end 
