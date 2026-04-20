@@ -1,49 +1,46 @@
 <!DOCTYPE html>
 <html>
     <head>
-        <link rel="stylesheet" href="style.css">
-        <link rel="stylesheet" href="admin.css">
+        <link rel="stylesheet" href="../style.css">
+        <link rel="stylesheet" href="../admin.css">
         <title> User Details </title>
     </head>
 
     <body>
         
-        <div class="logs-container">
-            <div class="user-info">
-                <a href="/admin-dashboard" class="submit-button" id="back-button">←</a>
-                <p class="card" id="user-information-cards"><b>Username: </b> <%=@selected_account.Name%></p>
-                <p class="card" id="user-information-cards"><b>Email: </b> <%=@selected_account.Email%></p>
-                <p class="card" id="user-information-cards"><b>Account Status: </b> <%=@selected_account.AccountStatus%></p>
-                <p class="card" id="user-information-cards"><b>Last Login: </b> <%=@selected_account.LastLoginTime%></p>
-                <p class="card" id="user-information-cards"><b>Account creation date: </b> <%=@selected_account.AccountCreationDate%></p>
-                <div class="password-info">
-                  <p class="card" id="password-cards"><b>Password: </b> <%=@selected_account.Password.first(10)%>...</p>
-                  <%if !session[:reset_password]%>
-                    <a href="/reset-password?account_type=<%=account_type(@selected_account)%>" class="submit-button" id="reset-password"><b>Reset</b></a>
-                  <%else%>
-                    <a href="" class="submit-button" id="password-reset"><b>✔</b></a>
-                  <%end%>
-                </div>
-            </div>
+      <div class="logs-container">
+          <div class="user-info">
+              <a href="/admin-dashboard" class="submit-button" id="back-button">←</a>
+              <p class="card" id="user-information-cards"><b>Username: </b> <%=@selected_account.Name%></p>
+              <p class="card" id="user-information-cards"><b>Email: </b> <%=@selected_account.Email%></p>
+              <p class="card" id="user-information-cards"><b>Account Status: </b> <%=@selected_account.AccountStatus%></p>
+              <p class="card" id="user-information-cards"><b>Last Login: </b> <%=@selected_account.LastLoginTime%></p>
+              <p class="card" id="user-information-cards"><b>Account creation date: </b> <%=@selected_account.AccountCreationDate%></p>
+              <div class="password-info">
+                <p class="card" id="password-cards"><b>Password: </b> <%=@selected_account.Password.first(10)%>...</p>
+                <%if !session[:reset_password]%>
+                  <a href="/reset-password?account_type=<%=get_account_type(@selected_account)%>" class="submit-button" id="reset-password"><b>Reset</b></a>
+                <%else%>
+                  <a href="" class="submit-button" id="password-reset"><b>✔</b></a>
+                <%end%>
+              </div>
+          </div>
 
-            <div>
-                <div class="tab">
-                        <a class="tab-button">Activity Logs</a>
-                        <a class="tab-button">History</a>
-                        <a class="tab-button">Orders</a>
-                    </div>
-                <div class="accounts-div">
-                    <div class="card">
-                        <%(1..20).each do |x| %>
-                            <div class="tile-div">
-                                <a class="tile" id="accounts" href="/admin-log-details">Temp txt: Log page</a>
-                            </div>
-                        <%end%>
-                    </div>
-                </div>
-            </div>
-
-        </div>
-
+          <div>
+              <div class="tab">
+                      <a class="tab-button" <%= 'id="selected-button"' if session[:selected_tab] == 'activity_logs'%> href="/admin-user-detail-page/activity-logs?account_type=<%=get_account_type(@selected_account)%>">Activity Logs</a>
+                      <a class="tab-button" <%= 'id="selected-button"' if session[:selected_tab] == 'history'%> href="/admin-user-detail-page/history?account_type=<%=get_account_type(@selected_account)%>">History</a>
+                      <a class="tab-button" <%= 'id="selected-button"' if session[:selected_tab] == 'orders'%> href="/admin-user-detail-page/order-logs?account_type=<%=get_account_type(@selected_account)%>">Orders</a>
+              </div>
+              <div class="accounts-div">
+                  <div class="card">
+                      <%@logs.each do |log| %>
+                          <div class="tile-div">
+                              <a class="tile" id="accounts" href="/admin-log-details"><%=log%></a>
+                          </div>
+                      <%end%>
+                  </div>
+              </div>
+          </div>
     </body>
 </html>

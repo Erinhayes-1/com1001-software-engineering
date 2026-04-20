@@ -14,7 +14,7 @@
           <a class="tab-button" <%= 'id="selected-button"' if session[:selected_tab] == 'deleted'%> href="/admin-dashboard/admin-deleted-accounts">Deleted accounts</a>
         </div>
 
-        <form method="get" action="/admin-dashboard/account-search" class="search-bar-form">
+        <form method="post" action="/admin-dashboard/account-search" class="search-bar-form">
           <input type="text" class="search-bar" name="account_search_field" value="<%= @search_term %>">
           <input type="submit" value="Search" class="submit-button">
         </form>
@@ -23,7 +23,7 @@
           <div>
             <!-- Div to hold filters in the form of checkboxes-->
             <div class="filters">
-              <form method="get" action="/filter-accounts">
+              <form method="post" action="/filter-accounts">
                 <!-- List full of filter options -->
                 <ul class="filter-options">
                   <h2>Filters:</h2>
@@ -70,7 +70,7 @@
               <%end%>
             <%end%>
             
-            <form action="modify-all-selected">
+            <form method="post" action="modify-all-selected">
               <div class="card" id="accounts-div">
                 <%if session[:select_multiple]%>
                   <%if session[:selected_tab] == "open"%>
@@ -90,7 +90,7 @@
                 <%else%>
                   <%@accounts.each do |account|%>
                     <div class="account-div">
-                      <a class="account-button" id="accounts" href="/admin-user-detail-page?account_id=<%=get_id(account)%>&account_type=<%=account_type(account)%>" name="<%=account.Name%>">
+                      <a class="account-button" id="accounts" href="/admin-user-detail-page?account_id=<%=get_id(account)%>&account_type=<%=get_account_type(account)%>" name="<%=account.Name%>">
                       <span class="main-text"> Name: <%=account.Name%></span>
                       <span class="sub-text">Email: <%=account.Email%></span>
                       <span class="sub-text">Creation Date: <%=account.AccountCreationDate%></span>
@@ -100,18 +100,18 @@
                       <%if !session[:select_multiple]%>
                         <%if session[:selected_tab] == "open"%> 
                           <a class="account-button" id="suspend" 
-                          href="/suspend?id=<%=get_id(account)%>&account_type=<%=account_type(account)%>">Suspend</a>
+                          href="/suspend?id=<%=get_id(account)%>&account_type=<%=get_account_type(account)%>">Suspend</a>
                           <a class="account-button" id="delete" 
-                          href="/delete?id=<%=get_id(account)%>&account_type=<%=account_type(account)%>">Delete</a>
+                          href="/delete?id=<%=get_id(account)%>&account_type=<%=get_account_type(account)%>">Delete</a>
                         <%elsif session[:selected_tab] == "suspended"%>
                           <a class="account-button" id="restore" 
-                          href="/reactivate?id=<%=get_id(account)%>&account_type=<%=account_type(account)%>">Reactivate</a>
+                          href="/reactivate?id=<%=get_id(account)%>&account_type=<%=get_account_type(account)%>">Reactivate</a>
                         <%elsif session[:selected_tab] == "deleted"%>
                           <a class="account-button" id="restore" 
-                          href="/reactivate?id=<%=get_id(account)%>&account_type=<%=account_type(account)%>">Restore</a>
+                          href="/reactivate?id=<%=get_id(account)%>&account_type=<%=get_account_type(account)%>">Restore</a>
                         <%end%>
                       <%else%>
-                        <input type="checkbox" id="account-check" value="<%=get_id(account)%>/<%=account_type(account)%>" name="accounts[]" <%= "checked" if session[:all_checked] == true %>>
+                        <input type="checkbox" id="account-check" value="<%=get_id(account)%>/<%=get_account_type(account)%>" name="accounts[]" <%= "checked" if session[:all_checked] == true %>>
                       <%end%>
                     </div>
                   <%end%>
@@ -123,7 +123,7 @@
           <!-- Div to hold sorting dropdown menu -->
           <div class="sort-div">
             <h1> Sort </h1>
-            <form method="get" action="/sort-accounts" class="sort-form">
+            <form method="post" action="/sort-accounts" class="sort-form">
               <select name="sort" class="sort-dropdown" id="sort">
                 <option>Date created (most recent)</option>
                 <option>Date created (least recent)</option>

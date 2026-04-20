@@ -164,6 +164,7 @@ input[type="checkbox"] {
   margin-left: 100px;
   padding-top: 15px;
   padding-bottom: 15px;
+  border-radius: 8px;
 }
 
 #password-cards {
@@ -174,6 +175,7 @@ input[type="checkbox"] {
   margin-left: 100px;
   padding-top: 15px;
   padding-bottom: 15px;
+  border-radius: 8px;
 }
 
 .sort-dropdown {
@@ -286,6 +288,7 @@ a.submit-button {
 #back-button {
   font-size: 50px;
   padding-top: 1px;
+  border-radius: 5px;
 }
 
 #back-button:hover {

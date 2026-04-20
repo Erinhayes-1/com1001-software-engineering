@@ -1,4 +1,3 @@
-# Admin dashboard
 get "/admin-dashboard" do
   session[:reset_password] = false
   if session[:selected_tab] == "open"
@@ -209,25 +208,6 @@ post "/admin-dashboard/modify-all-selected" do
   redirect "/admin-dashboard"
 end
 
-
-# User detail page
-get "/admin-user-detail-page" do
-  if session[:selected_tab] == "activity_logs"
-    redirect "/admin-user-detail-page/activity-logs"
-  elsif session[:selected_tab] == "history"
-    redirect "/admin-user-detail-page/history"
-  elsif session[:selected_tab] == "orders"
-    redirect "/admin-user-detail-page/order-logs"
-  else
-    redirect "/admin-user-detail-page/activity-logs"
-  end
-  @selected_account_id = params.fetch("account_id","")
-  @account_type = params.fetch("account_type","").strip
-  setup_user_detail
-  puts @account_type
-  erb :"admin/admin_user_details"
-end
-
 # Helpers
 def set_checks
   @customer_check = "on"
@@ -241,17 +221,3 @@ def get_accounts
   @accounts += Employee.where(AccountStatus: session[:selected_tab]).all
 end
 
-def setup_user_detail
-  if !@selected_account_id.empty?
-    session[:selected_account_id] = @selected_account_id
-    session[:reset_password] = false
-  end
-
-  @selected_account = get_account(@account_type, session[:selected_account_id])
-  # if @account_type == "customer"
-  #   @selected_account = Customer[session[:selected_account_id]]
-  # elsif account_type == "employee"
-  #   @selected_account = Employee[session[:selected_account_id]]
-  # end
-end
-# Reminder to make the user details controller like the dashboard
