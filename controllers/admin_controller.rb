@@ -92,6 +92,25 @@ get "/create-employee-account" do
   erb :"admin/admin_create_employee_account"
 end
 
+post "/create-employee-account/submit" do
+  account_type = params[:'data-type']
+  username = params[:'data-username']
+  email = params[:'data-email']
+  password = "password"
+
+  DB[:employees].insert(
+    Name: username,
+    Email: email,
+    Password: password,
+    Role: account_type,
+    AccountCreationDate: Date.current,
+    AccountStatus: "open",
+    LastLoginTime: Time.now
+  )
+
+  redirect "/admin-dashboard"
+end
+
 get "/admin-orders" do
   erb :"admin/admin_view_orders"
 end
