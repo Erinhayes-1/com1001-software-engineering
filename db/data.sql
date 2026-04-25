@@ -52,8 +52,8 @@ INSERT INTO Orders VALUES(507,8,'2026-03-17 17:53:34', 28.00, 'To Fulfil','Onlin
 INSERT INTO Orders VALUES(508,9,'2026-03-20 19:41:08', 25.00, 'To Fulfil','Online', NULL); -- 2x Ethiopian Beans
 INSERT INTO Orders VALUES(509,10,'2026-03-23 20:19:53', 15.00, 'Shipped','Online', 60009); -- 1x Arabic Beans
 -- In-Store Only, Non-Refundable, NULL for orders where account has not been made --
-INSERT INTO Orders VALUES(600, 11, '2026-03-14 9:05:32', 3.50,'Completed','In-Store', NULL);  -- 1x Flat white
-INSERT INTO Orders VALUES(601, NULL, '2026-03-14 9:21:41', 3.80,'Completed', 'In-Store', NULL); -- 1x Cappucino
+INSERT INTO Orders VALUES(600, 11, '2026-03-14 09:05:32', 3.50,'Completed','In-Store', NULL);  -- 1x Flat white
+INSERT INTO Orders VALUES(601, NULL, '2026-03-14 09:21:41', 3.80,'Completed', 'In-Store', NULL); -- 1x Cappucino
 INSERT INTO Orders VALUES(602, 12, '2026-03-14 10:45:54', 7.60,'Completed', 'In-Store', NULL); -- 2x Lattes
 INSERT INTO Orders VALUES(603, NULL, '2026-03-14 10:06:35', 2.50,'Completed', 'In-Store', NULL); -- 1x Espresso
 INSERT INTO Orders VALUES(604, 13, '2026-03-14 11:52:07', 3.50,'Completed', 'In-Store', NULL); -- 1x Flat White
@@ -134,12 +134,12 @@ INSERT INTO Payments VALUES(118, 608, 'STR-608', NULL, 'Completed');
 INSERT INTO Payments VALUES(119, 609, 'STR-609', NULL, 'Completed');
 
 -- Refunds data --
--- Format: RefundID, OrderID, CustomerID, ExternalTrackID, RefundAmount, Reason, RefundStatus
-INSERT INTO Refunds VALUES(1, 500, 1, 'RA745752500UK', 12.50, 'Damaged Packaging', 'Pending');
-INSERT INTO Refunds VALUES(2, 501, 2, 'RA745753501UK', 25.00, 'Wrong item sent', 'Pending');
-INSERT INTO Refunds VALUES(3, 504, 5, 'RA745754504UK', 18.25, 'Beans tasted off', 'Pending');
-INSERT INTO Refunds VALUES(4, 506, 7, 'RA745755506UK', 14.00, 'Late delivery: arrived 3 days late', 'Pending');
-INSERT INTO Refunds VALUES(5, 508, 9, 'RA745756508UK', 25.00, 'Ordered by mistake', 'Pending');
+-- Format: RefundID, OrderID, CustomerID, ExternalTrackID, RefundAmount, Reason, RefundStatus, RefundDate
+INSERT INTO Refunds VALUES(1, 500, 1, 'RA745752500UK', 12.50, 'Damaged Packaging', 'Pending', '2026-04-02 09:01:34');
+INSERT INTO Refunds VALUES(2, 501, 2, 'RA745753501UK', 25.00, 'Wrong item sent', 'Pending', '2026-03-25 10:32:51');
+INSERT INTO Refunds VALUES(3, 504, 5, 'RA745754504UK', 18.25, 'Beans tasted off', 'Pending', '2026-03-28 14:12:09');
+INSERT INTO Refunds VALUES(4, 506, 7, 'RA745755506UK', 14.00, 'Late delivery: arrived 3 days late', 'Pending', '2026-03-29 11:42:27');
+INSERT INTO Refunds VALUES(5, 508, 9, 'RA745756508UK', 25.00, 'Ordered by mistake', 'Pending', '2026-03-30 16:20:47');
 
 -- Accessibility settings --
 -- Format: AccessID, CustomerID, FontSize, DarkMode

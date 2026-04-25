@@ -7,6 +7,8 @@ require "securerandom"
 require "date"
 
 class Customer < Sequel::Model
+  set_dataset :Customers
+  
   ENCRYPTION_KEY = OpenSSL::Cipher.new('AES-256-CBC').random_key
 
   ENCRYPTION_KEY = OpenSSL::Cipher.new('AES-256-CBC').random_key
@@ -18,7 +20,6 @@ class Customer < Sequel::Model
     self.AccountStatus = "suspended"
   end
 
-  # Only sets account status to deleted
   def delete_account
     self.AccountStatus = "deleted"
   end
@@ -75,5 +76,9 @@ class Customer < Sequel::Model
     self.AccountStatus = "active"
     self.LastLoginTime = @creation_date
     self.Allergies = @allergies
+  end
+
+  def self.encrypt_password(pass)
+    return BCrypt::Password.create(pass)
   end
 end

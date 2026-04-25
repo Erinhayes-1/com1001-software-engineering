@@ -7,19 +7,19 @@
     </head>
         <body>
             <div class="page" > 
-                <form class="create-account-form" style="display: flex; flex-direction: column; gap: 20px; width: 300px; transform: translateY(-50px);">
+                <form class="create-account-form" style="display: flex; flex-direction: column; gap: 20px; width: 300px; transform: translateY(-50px);" method="post" action="/create-employee-account/submit">
                     <label for="AccountSelection">Account type:</label>
-                    <select name="AccountSelection">
-                        <option value="manager">Manager</option>
-                        <option value="admin">Admin</option>
-                        <option value="barista">Barista</option>
+                    <select name="data-type">
+                        <option value="Manager">Manager</option>
+                        <option value="Admin">Admin</option>
+                        <option value="Barista">Barista</option>
                     </select>
                     
                     <label for="email">Email:</label>
-                    <input type="text" name="email">
+                    <input type="text" name="data-email">
 
                     <label for="username">Username:</label>
-                    <input type="text" name="username">
+                    <input type="text" name="data-username">
 
                     <p> Default Password is 'password' </p>
 

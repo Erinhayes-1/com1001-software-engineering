@@ -1,0 +1,85 @@
+#Acceptance tests for the Refund Requests page
+#This view and logic is shared across all routes:
+# - /barista-dashboard/refund-requests
+# - /outgoing-orders/refund-requests
+# - /customer-search/refund-requests
+#Tests are written against barista dashboard route for efficiency
+
+RSpec.describe "Refund Requests Dashboard" do
+
+    #Tests filter shows matching refunds
+    context "Filtering Accuracy" do
+
+        it "only displays refund requests matching selected filter" do
+            visit "/barista-dashboard/refund-requests"
+            
+            #select filter from the filter dropdown, here use 'Pending'
+            select "Pending", from: "status"
+            #apply filter
+            click_button "Apply Filter"
+
+            #count matching refunds in the db
+            pending_count = DB[:Refunds].where(RefundStatus: "Pending").count
+            #verify table rows match db count
+            expect(page).to have_css("tbody tr", count: pending_count)
+        end
+
+        it "displays all refunds when a filter is cleared" do
+            visit "/barista-dashboard/refund-requests"
+            #clear the filter
+            click_button "Clear"
+
+            #count all refunds in the db
+            all_count = DB[:refunds].count
+            #verify table rows match total count
+            expect(page).to have_css("tbody tr", count: all_count)
+        end
+    end
+
+    context "Refund Status updates correctly" do
+
+        it "updates the RefundStatus in the database when a new status is applied" do
+            visit "/barista-dashboard/refund-requests"
+
+            #find the form for refund ID 2 and change its status
+            find("input[name='refund_id'][value='2']", visible: false).ancestor("form").find("select").select("Approved")
+            #click apply
+            find("input[name='refund_id'][value='2']", visible: false).ancestor("form").find("button").click
+
+            #fetch refund 1 from the db
+            refund = DB[:Refunds].where(RefundID: 2).first
+            #verify status has updated
+            expect(refund[:RefundStatus]).to eq("Approved")
+        end
+    end
+
+    context "14 day expiry rule" do
+
+        it "automatically sets status to Rejected if Refund Request Date is over 14 days from Order Date" do
+            visit "/barista-dashboard/refund-requests"
+
+            #check expired refunds are Rejected in the database and that there is at least 
+            #one that has been automatically rejected
+            expired_refunds = DB[:Refunds].where(RefundStatus: "Rejected").count
+            expect(expired_refunds).to be > 0
+        end 
+
+        it "displays Expired for refunds older than 14 days" do
+            visit "/barista-dashboard/refund-requests"
+
+            #verify expired label appears if any expired refunds exist (there will always be one)
+            if DB[:Refunds].count > 0
+                expect(page).to have_css("td.expired").or have_content("Expired")
+            end
+        end
+    end
+end
+            
+
+
+
+
+
+
+
+

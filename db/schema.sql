@@ -34,7 +34,7 @@ CREATE TABLE Items (
 CREATE TABLE Orders (
   OrderID INTEGER PRIMARY KEY,
   CustomerID INTEGER,
-  Time DATETIME,
+  OrderDate DATETIME,
   TotalCost REAL,
   OrderStatus TEXT,
   OrderType TEXT,
@@ -85,6 +85,7 @@ CREATE TABLE Refunds (
   RefundAmount REAL,
   Reason TEXT,
   RefundStatus TEXT,
+  RefundDate DATETIME,
   FOREIGN KEY (OrderID) REFERENCES Orders(OrderID),
   FOREIGN KEY (CustomerID) REFERENCES Customers(CustomerID)
 );
