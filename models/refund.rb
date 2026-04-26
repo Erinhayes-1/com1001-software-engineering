@@ -3,6 +3,7 @@ require "sequel"
 
 class Refund < Sequel::Model(:Refunds)
     set_primary_key :RefundID
+    unrestrict_primary_key
 
     include Validation
     extend Validation
@@ -14,7 +15,7 @@ class Refund < Sequel::Model(:Refunds)
         # format check
         return false unless str_digits?(refund_id.to_s)
         # database check
-        return false if Refund[id].nil?
+        return false if Refund[refund_id].nil?
 
         true 
     end 
@@ -26,7 +27,7 @@ class Refund < Sequel::Model(:Refunds)
         #.fetch ensures app doesn't crash and .to_s.strip removes unecessary spaces
         # use self.attribute so data is preserved
         # don't include primary keys as they are identity and should not be allowed to change
-        self.OrderID           = params.fetch("Order ID", self.OrderID).to_s.strip
+        self.OrderID           = params.fetch("OrderID", self.OrderID).to_s.strip
         self.CustomerID        = params.fetch("CustomerID", self.CustomerID).to_s.strip
         self.ExternalTrackID   = params.fetch("ExternalTrackID", self.ExternalTrackID).to_s.strip
         self.RefundAmount      = params.fetch("RefundAmount", self.RefundAmount).to_s.strip
