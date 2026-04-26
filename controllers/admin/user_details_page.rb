@@ -15,30 +15,20 @@ get "/admin-user-detail-page" do
 end
 
 get "/admin-user-detail-page/refund-logs" do
-  @logs = {}
-  @logs[:refunds] = []
-  account_type = params.fetch("account_type","").strip
   session[:selected_tab] = "refunds"
-  @selected_account = get_account(account_type, session[:selected_account_id])
-  @logs[:refunds] = Refund.where(CustomerID: session[:selected_account_id]).all
+  @logs = get_logs
   erb :"admin/admin_user_details"
 end
 
 get "/admin-user-detail-page/history" do
-  account_type = params.fetch("account_type","").strip
   session[:selected_tab] = "history"
-  @selected_account = get_account(account_type, session[:selected_account_id])
-  @logs = []
+  @logs = get_logs
   erb :"admin/admin_user_details"
 end
 
 get "/admin-user-detail-page/order-logs" do
-  @logs = {}
-  @logs[:orders] = []
-  account_type = params.fetch("account_type","").strip
   session[:selected_tab] = "orders"
-  @selected_account = get_account(account_type, session[:selected_account_id])
-  @logs[:orders] = Order.where(CustomerID: session[:selected_account_id]).all
+  @logs = get_logs
   erb :"admin/admin_user_details"
 end
 
@@ -64,4 +54,15 @@ def setup_user_detail
     session[:reset_password] = false
   end
 end
-# Reminder to make the user details controller like the dashboard
+
+def get_logs()
+  logs = {}
+  account_type = params.fetch("account_type","").strip
+  @selected_account = get_account(account_type, session[:selected_account_id])
+  if session[:selected_tab] == "orders"
+    logs[:orders] = Order.where(CustomerID: session[:selected_account_id]).all
+  elsif session[:selected_tab] == "refunds"
+    logs[:refunds] = Refund.where(CustomerID: session[:selected_account_id]).all
+  end
+  return logs
+end
