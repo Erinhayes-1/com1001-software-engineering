@@ -3,24 +3,24 @@ get "/admin-user-detail-page" do
   @account_type = params.fetch("account_type","").strip
   setup_user_detail
 
-  if session[:selected_tab] == "activity_logs"
-    redirect "/admin-user-detail-page/activity-logs?account_type=#{@account_type}"
+  if session[:selected_tab] == "refunds"
+    redirect "/admin-user-detail-page/refund-logs?account_type=#{@account_type}"
   elsif session[:selected_tab] == "history"
     redirect "/admin-user-detail-page/history?account_type=#{@account_type}"
   elsif session[:selected_tab] == "orders"
     redirect "/admin-user-detail-page/order-logs?account_type=#{@account_type}"
   else
-    redirect "/admin-user-detail-page/activity-logs?account_type=#{@account_type}"
+    redirect "/admin-user-detail-page/refund-logs?account_type=#{@account_type}"
   end
 end
 
-get "/admin-user-detail-page/activity-logs" do
-  @logs = []
+get "/admin-user-detail-page/refund-logs" do
+  @logs = {}
+  @logs[:refunds] = []
   account_type = params.fetch("account_type","").strip
-  session[:selected_tab] = "activity_logs"
+  session[:selected_tab] = "refunds"
   @selected_account = get_account(account_type, session[:selected_account_id])
-
-
+  @logs[:refunds] = Refund.where(CustomerID: session[:selected_account_id]).all
   erb :"admin/admin_user_details"
 end
 
@@ -29,16 +29,16 @@ get "/admin-user-detail-page/history" do
   session[:selected_tab] = "history"
   @selected_account = get_account(account_type, session[:selected_account_id])
   @logs = []
-  redirect "/admin-user-detail-page?account_type=#{account_type}"
+  erb :"admin/admin_user_details"
 end
 
 get "/admin-user-detail-page/order-logs" do
-  @logs = []
+  @logs = {}
+  @logs[:orders] = []
   account_type = params.fetch("account_type","").strip
   session[:selected_tab] = "orders"
   @selected_account = get_account(account_type, session[:selected_account_id])
-  orders = Order.where(CustomerID: session[:selected_account_id]).all
-  @logs << orders
+  @logs[:orders] = Order.where(CustomerID: session[:selected_account_id]).all
   erb :"admin/admin_user_details"
 end
 

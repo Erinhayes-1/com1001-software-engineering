@@ -264,11 +264,11 @@ a.submit-button {
   background-color: rgb(53, 153, 33);
 }
 
-
-.accounts-heading {
+.heading {
   font-family: Georgia;
   font-size: 50px;
   margin-top: 20px;
+  text-align: center;
 }
 
 .tile#select-multiple {

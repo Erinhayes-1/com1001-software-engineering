@@ -27,22 +27,30 @@
           </div>
 
           <div>
+              <h1 class="heading">Activity Logs</h1>
               <div class="tab">
-                      <a class="tab-button" <%= 'id="selected-button"' if session[:selected_tab] == 'activity_logs'%> href="/admin-user-detail-page/activity-logs?account_type=<%=get_account_type(@selected_account)%>">Activity Logs</a>
-                      <a class="tab-button" <%= 'id="selected-button"' if session[:selected_tab] == 'history'%> href="/admin-user-detail-page/history?account_type=<%=get_account_type(@selected_account)%>">History</a>
-                      <a class="tab-button" <%= 'id="selected-button"' if session[:selected_tab] == 'orders'%> href="/admin-user-detail-page/order-logs?account_type=<%=get_account_type(@selected_account)%>">Orders</a>
+                <a class="tab-button" <%= 'id="selected-button"' if session[:selected_tab] == 'refunds'%> href="/admin-user-detail-page/refund-logs?account_type=<%=get_account_type(@selected_account)%>">Refunds</a>
+                <a class="tab-button" <%= 'id="selected-button"' if session[:selected_tab] == 'history'%> href="/admin-user-detail-page/history?account_type=<%=get_account_type(@selected_account)%>">History</a>
+                <a class="tab-button" <%= 'id="selected-button"' if session[:selected_tab] == 'orders'%> href="/admin-user-detail-page/order-logs?account_type=<%=get_account_type(@selected_account)%>">Orders</a>
               </div>
               <div class="accounts-div">
                   <div class="card">
-                      <%@logs.each do |log| %>
+                    <%if @logs[session[:selected_tab].to_sym].nil?%>
+                      <p>No logs to display</p>
+                    <%else%>
+                      <%@logs.each do |log_key, log_array| %>
                           <div class="tile-div">
-                              <%if log.is_a?(Array)%>
-                                <%log.each do |order| %>
-                                  <a class="tile" id="accounts" href="/admin-log-details"><%="Order: id=#{order.OrderID} Date=#{order.OrderDate.to_date}"%></a>
+                              <%log_array.each do |log| %>
+                                <%if log_key == :orders%>
+                                  <a class="tile" id="accounts" href="/admin-log-details"><%="Order: id=#{log.OrderID} Date=#{log.OrderDate.to_date}"%></a>
+                                <%elsif log_key == :refunds%>
+                                  <a class="tile" id="accounts" href="/admin-log-details"><%="Refund: id=#{log.RefundID}"%></a>
+                                <%elsif log_key == :history%>
                                 <%end%>
                               <%end%>
                           </div>
                       <%end%>
+                    <%end%>
                   </div>
               </div>
           </div>
