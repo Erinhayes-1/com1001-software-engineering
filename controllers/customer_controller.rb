@@ -75,5 +75,28 @@ get "/customer-dashboard/cart" do
   end
 end
 
+# favourite item functionality
+post "/customer-dashboard/favourites/toggle" do
+  item_id = params[:item_id].to_i
+  customer_id = 1 # ONLY TEMPORARY, CONFIRM LOGIN IS SETUP THEN CHANGE DONT FORGET MATTHEW
+
+  favourite = DB[:Favourites]
+    .where(CustomerID: customer_id, ItemID: item_id)
+    .first
+
+  if favourite.nil?
+    DB[:Favourites].insert(
+      CustomerID: customer_id,
+      ItemID: item_id,
+    )
+  else
+    DB[:Favourites]
+    .where(CustomerID: customer_id, ItemID: item_id)
+    .delete
+  end
+
+  redirect "customer-dashboard/in-store-item-menu"
+end
+
 
 
