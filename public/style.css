@@ -163,13 +163,15 @@ body {
 }
 
 .menu-tile {
+    position: relative;
+
     display: grid;
     grid-template-columns: 20% 60% 20%;
     grid-template-rows: 20% 60% 20%;
     height: 200px;
 
     border-radius: 10px;
-    padding: 20;
+    padding: 20px;
     color: #c98a4a;
     background: rgba(255, 248, 240, 0.06);
 }
@@ -221,6 +223,35 @@ body {
     font-weight: 400;
     color: #f4eee8;
     line-height: 1.4;
+}
+
+.fav-button {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: rgba(0, 0, 0, 0.4);
+
+    color: #f4eee8;
+}
+
+.fav-button:hover {
+    transform: scale(1.1);
+    background: rgba(0, 0, 0, 0.6);
+}
+
+/* when added to favourites */
+.fav-button.active {
+    color: #ff6b6b;
+    background: rgba(0, 0, 0, 0.7);
 }
 
 .cappuccino-image {
