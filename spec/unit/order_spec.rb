@@ -5,35 +5,15 @@ RSpec.describe Order do
     before(:each) do
         empty_database
 
-        #insert customer first as of foreign key constraint on orders
-        DB[:Customers].insert(
-            CustomerID: 1,
-            Name: "Test",
-            Email: "test@test.com",
-            Password: "password",
-            AccountStatus: "Active"
-        )
+        #seed a customer and order for each tes
+        customer = add_test_customer_to_db
+        order = add_test_order_to_db(customer_id: customer.CustomerID, order_id: 500,
+             order_type: "In-Store")
+        @order = Order[order.OrderID]
 
-        #test order to use for tests
-        DB[:Orders].insert(
-            OrderID: 500,
-            CustomerID: 1,
-            OrderDate: "2026-04-26",
-            TotalCost: 8.0,
-            OrderStatus: "Pending",
-            OrderType: "In-Store",
-            TrackingID: nil
-        )
-
-        #test items for primary_coffee_type tests
-        DB[:Items].insert(ItemID: 1, ItemDescription: "Frothy Coffee",
-        CoffeeType: "Latte", Price: 3.5)
-        DB[:Items].insert(ItemID: 2, ItemDescription: "Frothy Chocolate Coffee",
-        CoffeeType: "Mocha", Price: 4.2)
-
-        #fetch seeded order to use in all tests
-        @order = Order[500]
-
+        #seed test items for primary_coffee_type tests
+        @latte = add_test_item_to_db(coffee_type: "Latte")
+        @mocha = add_test_item_to_db(coffee_type: "Mocha")
     end
 
 
@@ -98,7 +78,7 @@ RSpec.describe Order do
         it "returns the coffee type for a single item order" do
             
             #add 1 order item linked to latte
-            DB[:OrderItems].insert(OrderID: 500, ItemID: 1, Quantity: 1,
+            DB[:OrderItems].insert(OrderID: @order.OrderID, ItemID: @latte.ItemID, Quantity: 1,
             Price: 3.5)
 
             expect(@order.primary_coffee_type).to eq("Latte")
@@ -109,9 +89,9 @@ RSpec.describe Order do
         item order" do
 
         #add 2 order items linked to different coffee types
-        DB[:OrderItems].insert(OrderID: 500, ItemID: 1, Quantity: 1,
+        DB[:OrderItems].insert(OrderID: @order.OrderID, ItemID: @latte.ItemID, Quantity: 1,
             Price: 3.5)
-        DB[:OrderItems].insert(OrderID: 500, ItemID: 2, Quantity: 1,
+        DB[:OrderItems].insert(OrderID: @order.OrderID, ItemID: @mocha.ItemID, Quantity: 1,
             Price: 4.2)
 
         expect(@order.primary_coffee_type).to eq("Latte , Mocha")
