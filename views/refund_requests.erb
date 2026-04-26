@@ -68,12 +68,12 @@
 
                 <% days_diff = @days_elapsed[refund.RefundID]%>
                 <tr>
-                    <td><%=refund.RefundID %></td>
-                    <td><%=refund.OrderID %></td>
-                    <td><%=refund.CustomerID %></td>
+                    <td>#<%=refund.RefundID %></td>
+                    <td>#<%=refund.OrderID %></td>
+                    <td>#<%=refund.CustomerID %></td>
                     <td><%=refund.ExternalTrackID%></td>
                     <td><%=refund.Reason %></td>
-                    <td><%=refund.RefundAmount %></td>
+                    <td>£<%=refund.RefundAmount %></td>
                     <td>
                     <!-- Status dropdown -->
                     <form method="get" action="">

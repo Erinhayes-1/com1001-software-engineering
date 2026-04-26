@@ -30,10 +30,50 @@
 
     <main class="main-barista-dashboard">
         <div class="content-container">
-            <h3> Welcome, Barista </h3>
-            <p> Select an option from the menu to begin </p>
+            <h2> All In-store Orders </h2>
         </div>
-    </main>
- 
+    <table class="orders-table">
+    <thead>
+    <tr> 
+        <th> Order ID </th>
+        <th> Item ID </th>
+        <th> Coffee Type(s) </th>
+        <th> Payment ID </th>
+        <th> Quantity </th>
+        <th> Order Date </th>
+        <th> Total Cost </th>
+    </tr>
+    </thead>
+    <tbody>
+      <% @instore_orders.each do |order| %>
+        <tr>
+          <td> #<%=order.OrderID %></td>
+          <td>
+            <% order.order_items.each do |orderitem| %>
+              <div>#<%= orderitem.ItemID%></div>
+            <%end%>
+          </td>
+          <td>
+            <%= order.primary_coffee_type %>
+          </td> 
+          <td>
+            #<%= order.payment.PaymentID if order.payment %>
+          </td>
+           <td>
+            <% order.order_items.each do |orderitem| %>
+              <div><%= orderitem.Quantity%>x</div>
+            <%end%>
+          </td>
+          <td>
+            <%=order.OrderDate.strftime("%d/%m/%Y %H: %M")%>
+          </td>
+           <td>
+              £<%=order.TotalCost%>
+          </td>
+        </tr>
+        <%end%>
+     </tbody>
+    </table> 
+  </main>
 </body>
 </html>
