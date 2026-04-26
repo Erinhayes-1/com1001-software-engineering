@@ -14,8 +14,8 @@
               <p class="card" id="user-information-cards"><b>Username: </b> <%=@selected_account.Name%></p>
               <p class="card" id="user-information-cards"><b>Email: </b> <%=@selected_account.Email%></p>
               <p class="card" id="user-information-cards"><b>Account Status: </b> <%=@selected_account.AccountStatus%></p>
-              <p class="card" id="user-information-cards"><b>Last Login: </b> <%=@selected_account.LastLoginTime%></p>
-              <p class="card" id="user-information-cards"><b>Account creation date: </b> <%=@selected_account.AccountCreationDate%></p>
+              <p class="card" id="user-information-cards"><b>Last Login: </b> <%="#{@selected_account.LastLoginTime.to_date} at #{@selected_account.LastLoginTime.strftime("%H:%M")}"%></p>
+              <p class="card" id="user-information-cards"><b>Account creation date: </b> <%=@selected_account.AccountCreationDate.to_date%></p>
               <div class="password-info">
                 <p class="card" id="password-cards"><b>Password: </b> <%=@selected_account.Password.first(10)%>...</p>
                 <%if !session[:reset_password]%>
@@ -36,7 +36,11 @@
                   <div class="card">
                       <%@logs.each do |log| %>
                           <div class="tile-div">
-                              <a class="tile" id="accounts" href="/admin-log-details"><%=log%></a>
+                              <%if log.is_a?(Array)%>
+                                <%log.each do |order| %>
+                                  <a class="tile" id="accounts" href="/admin-log-details"><%="Order: id=#{order.OrderID} Date=#{order.OrderDate.to_date}"%></a>
+                                <%end%>
+                              <%end%>
                           </div>
                       <%end%>
                   </div>

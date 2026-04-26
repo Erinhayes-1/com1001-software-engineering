@@ -20,8 +20,7 @@ get "/admin-user-detail-page/activity-logs" do
   session[:selected_tab] = "activity_logs"
   @selected_account = get_account(account_type, session[:selected_account_id])
 
-  @logs << @selected_account.LastLoginTime
-  @logs << @selected_account.AccountCreationDate
+
   erb :"admin/admin_user_details"
 end
 
@@ -34,11 +33,13 @@ get "/admin-user-detail-page/history" do
 end
 
 get "/admin-user-detail-page/order-logs" do
+  @logs = []
   account_type = params.fetch("account_type","").strip
   session[:selected_tab] = "orders"
   @selected_account = get_account(account_type, session[:selected_account_id])
-  @logs = []
-  redirect "/admin-user-detail-page?account_type=#{account_type}"
+  orders = Order.where(CustomerID: session[:selected_account_id]).all
+  @logs << orders
+  erb :"admin/admin_user_details"
 end
 
 get "/reset-password" do
