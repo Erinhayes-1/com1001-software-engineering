@@ -52,6 +52,7 @@ class Customer < Sequel::Model
     @name = params.fetch("name", "").strip
     @email = params.fetch("email", "").strip
     @password = params.fetch("password", "").strip
+    @allergies = params.fetch("allergies", "").strip
 
     if @invalid_form
       @name_error = "Please enter your name" if @name.empty?
@@ -74,7 +75,7 @@ class Customer < Sequel::Model
     self.AccountCreationDate = @creation_date
     self.AccountStatus = "active"
     self.LastLoginTime = @creation_date
-    self.Allergies = "none"
+    self.Allergies = @allergies
   end
 
   def self.encrypt_password(pass)

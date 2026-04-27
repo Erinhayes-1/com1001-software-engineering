@@ -27,14 +27,13 @@ class Item < Sequel::Model
 
     def validate
         super
-        errors.add("ItemID", "cannot be empty") if !ItemID || ItemID.empty?
-        errors.add("ItemDescription", "cannot be empty") if !ItemDescription || ItemDescription.empty?
-        errors.add("Price", "cannot be empty") if !Price || Price.empty?
-        errors.add("CoffeeType", "cannot be empty") if !CoffeeType || CoffeeType.empty?
-        errors.add("BeanType", "cannot be empty") if !BeanType || BeanType.empty?
-        errors.add("Roastlvl", "cannot be empty") if !Roastlvl || Roastlvl.empty?
-        errors.add("Origin", "cannot be empty") if !Origin || Origin.empty?
-        errors.add("Category", "cannot be empty") if !Category || Category.empty?
+        errors.add("ItemDescription", "cannot be empty") if self.ItemDescription.to_s.strip.empty?
+        errors.add("Price", "cannot be empty") if self.Price.nil?
+        errors.add("CoffeeType", "cannot be empty") if self.CoffeeType.to_s.strip.empty?
+        errors.add("BeanType", "cannot be empty") if self.BeanType.to_s.strip.empty?
+        errors.add("Roastlvl", "cannot be empty") if self.Roastlvl.to_s.strip.empty?
+        errors.add("Origin", "cannot be empty") if self.Origin.to_s.strip.empty?
+        errors.add("Category", "cannot be empty") if self.Category.to_s.strip.empty?
     end
 end
 

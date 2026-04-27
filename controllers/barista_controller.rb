@@ -157,5 +157,7 @@ end
 
 
  get "/barista-dashboard" do
+    @instore_orders = []
+    @instore_orders = Order.all.select {|o| o.OrderType == 'In-Store'}
     erb :barista_dashboard
 end

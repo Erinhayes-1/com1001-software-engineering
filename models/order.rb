@@ -7,7 +7,7 @@ class Order < Sequel::Model
 
   # one order has many orderItems, create new method .order_items to find data
   # key: :OrderID as pascal case used instead of default order_id
-  one_to_many :order_items, class: :OrderItem, key: :OrderID, primary_key: :OrderID
+  one_to_many :order_items, class: :OrderItem, key: :OrderID, eager: :item
   one_to_one :payment, class: :Payment, key: :OrderID, primary_key: :OrderID
   include Validation
   extend Validation
@@ -35,5 +35,16 @@ class Order < Sequel::Model
     self.OrderStatus = params.fetch("OrderStatus", self.OrderStatus).to_s.strip
     self.OrderType = params.fetch("OrderType", self.OrderType).to_s.strip
     self.TrackingID = params.fetch("TrackingID", self.TrackingID)
+  end
+
+  def primary_coffee_type 
+    # needs to go through association chain
+    types = self.order_items.map { |oi| oi.item&.CoffeeType }.compact
+    # only show unique types
+    if types.any?
+      types.join(" , ")
+    else
+      "No items found"
+    end
   end
 end
