@@ -5,8 +5,8 @@ get "/admin-user-detail-page" do
 
   if session[:selected_tab] == "refunds"
     redirect "/admin-user-detail-page/refund-logs?account_type=#{@account_type}"
-  elsif session[:selected_tab] == "history"
-    redirect "/admin-user-detail-page/history?account_type=#{@account_type}"
+  elsif session[:selected_tab] == "payments"
+    redirect "/admin-user-detail-page/payments?account_type=#{@account_type}"
   elsif session[:selected_tab] == "orders"
     redirect "/admin-user-detail-page/order-logs?account_type=#{@account_type}"
   else
@@ -20,8 +20,8 @@ get "/admin-user-detail-page/refund-logs" do
   erb :"admin/admin_user_details"
 end
 
-get "/admin-user-detail-page/history" do
-  session[:selected_tab] = "history"
+get "/admin-user-detail-page/payments" do
+  session[:selected_tab] = "payments"
   @logs = get_logs
   erb :"admin/admin_user_details"
 end
@@ -57,12 +57,21 @@ end
 
 def get_logs()
   logs = {}
+  puts session[:selected_tab]
   account_type = params.fetch("account_type","").strip
   @selected_account = get_account(account_type, session[:selected_account_id])
+  orders = Order.where(CustomerID: session[:selected_account_id]).all
   if session[:selected_tab] == "orders"
-    logs[:orders] = Order.where(CustomerID: session[:selected_account_id]).all
+    logs[:orders] = orders
+    puts "order"
   elsif session[:selected_tab] == "refunds"
     logs[:refunds] = Refund.where(CustomerID: session[:selected_account_id]).all
+    puts "refunds"
+  elsif session[:selected_tab] == "payments"
+    orders.each do |order|
+      id = order.OrderID
+      logs[:payments] = Payment.where(OrderID: id).all
+    end
   end
   return logs
 end

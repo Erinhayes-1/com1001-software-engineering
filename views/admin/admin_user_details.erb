@@ -30,7 +30,7 @@
               <h1 class="heading">Activity Logs</h1>
               <div class="tab">
                 <a class="tab-button" <%= 'id="selected-button"' if session[:selected_tab] == 'refunds'%> href="/admin-user-detail-page/refund-logs?account_type=<%=get_account_type(@selected_account)%>">Refunds</a>
-                <a class="tab-button" <%= 'id="selected-button"' if session[:selected_tab] == 'history'%> href="/admin-user-detail-page/history?account_type=<%=get_account_type(@selected_account)%>">History</a>
+                <a class="tab-button" <%= 'id="selected-button"' if session[:selected_tab] == 'payments'%> href="/admin-user-detail-page/payments?account_type=<%=get_account_type(@selected_account)%>">Payments</a>
                 <a class="tab-button" <%= 'id="selected-button"' if session[:selected_tab] == 'orders'%> href="/admin-user-detail-page/order-logs?account_type=<%=get_account_type(@selected_account)%>">Orders</a>
               </div>
               <div class="accounts-div">
@@ -42,10 +42,11 @@
                           <div class="tile-div">
                               <%log_array.each do |log| %>
                                 <%if log_key == :orders%>
-                                  <a class="tile" id="accounts" href="/admin-log-details"><%="Order: id=#{log.OrderID} Date=#{log.OrderDate.to_date}"%></a>
+                                  <a class="tile" id="accounts" href="/admin-log-details"><%="Order: <id=#{log.OrderID} Date=#{log.OrderDate.to_date}"%></a>
                                 <%elsif log_key == :refunds%>
                                   <a class="tile" id="accounts" href="/admin-log-details"><%="Refund: id=#{log.RefundID}"%></a>
-                                <%elsif log_key == :history%>
+                                <%elsif log_key == :payments%>
+                                  <a class="tile" id="accounts" href="/admin-log-details"><%="Payment: id=#{log.PaymentID}"%></a>
                                 <%end%>
                               <%end%>
                           </div>
