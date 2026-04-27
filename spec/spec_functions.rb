@@ -107,6 +107,7 @@ def add_test_item_to_db(
 end
 
 #FOR ACCEPTANCE
+#refund requests test data
 def refunds_acceptance_tests
   #create a customer
   customer = add_test_customer_to_db
@@ -144,5 +145,26 @@ def refunds_acceptance_tests
     Reason: "Expired",
     RefundStatus: "Pending",
     RefundDate: "2026-03-25"
+  )
+end
+
+#outgoing orders test data
+def orders_acceptance_tests
+  customer = add_test_customer_to_db
+
+  #create OrderID 1 for tests
+  Order.create(
+    OrderID: 1,
+    CustomerID: customer.CustomerID,
+    OrderType: "Online",
+    OrderStatus: "To Fulfil",
+    OrderDate: "2026-03-01",
+    TrackingID: nil
+  )
+  #create a payment for OrderID 1
+  Payment.create(
+    PaymentID: 1,
+    OrderID: 1,
+    PaymentStatus: "Paid"
   )
 end

@@ -2,7 +2,9 @@ require "active_support/all"
 require "sequel"
 
 class Refund < Sequel::Model(:Refunds)
+    # set primary key
     set_primary_key :RefundID
+    # unrestrict to use for testing
     unrestrict_primary_key
 
     include Validation
