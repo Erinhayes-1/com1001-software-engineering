@@ -12,7 +12,7 @@ helpers do
   # ... Add your own helper modules here ...
 
   # Account helper methods for database
-  def account_type(account)
+  def get_account_type(account)
     if account.is_a?(Customer)
       return "customer"
     elsif account.is_a?(Employee)
@@ -27,4 +27,12 @@ helpers do
       return account.EmployeeID
     end
   end
-end  
+
+  def get_account(account_type, id)
+    if account_type == "customer" && Customer.id_exists?(id)
+      return Customer[id]
+    elsif account_type == "employee" && Employee.id_exists?(id)
+      return Employee[id]
+    end
+  end
+end 
