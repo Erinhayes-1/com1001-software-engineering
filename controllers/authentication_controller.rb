@@ -25,3 +25,8 @@ end
 get "/log-in" do
     erb :log_in
 end
+
+post "/log-in" do
+    @customers = Customer.find_by(Email: email)
+
+end
