@@ -42,11 +42,11 @@
                           <div class="tile-div">
                               <%log_array.each do |log| %>
                                 <%if log_key == :orders%>
-                                  <a class="tile" id="accounts" href="/admin-log-details"><%="Order: <id=#{log.OrderID} Date=#{log.OrderDate.to_date}"%></a>
+                                  <a class="tile" id="logs" href="/admin-log-details"><%="<b>Order:</b> id=#{log.OrderID} | Date=#{log.OrderDate.to_date}"%></a>
                                 <%elsif log_key == :refunds%>
-                                  <a class="tile" id="accounts" href="/admin-log-details"><%="Refund: id=#{log.RefundID}"%></a>
+                                  <a class="tile" id="logs" href="/admin-log-details"><%="<b>Refund:</b> id=#{log.RefundID} | Date=#{log.RefundDate.to_date}"%></a>
                                 <%elsif log_key == :payments%>
-                                  <a class="tile" id="accounts" href="/admin-log-details"><%="Payment: id=#{log.PaymentID}"%></a>
+                                  <a class="tile" id="logs" href="/admin-log-details"><%="<b>Payment:</b> id=#{log.PaymentID} | Payment Status=#{log.PaymentStatus}"%></a>
                                 <%end%>
                               <%end%>
                           </div>

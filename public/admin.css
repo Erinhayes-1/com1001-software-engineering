@@ -295,3 +295,11 @@ a.submit-button {
   background-color: bisque;
   color: #525252
 }
+
+#logs {
+  margin-bottom: 30px;
+  color: bisque;
+  padding-top: 10px;
+  padding-bottom: 10px;
+  font-size: 15px;
+}
