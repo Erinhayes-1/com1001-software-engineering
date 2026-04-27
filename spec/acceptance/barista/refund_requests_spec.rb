@@ -7,6 +7,12 @@
 
 RSpec.describe "Refund Requests Dashboard" do
 
+    before(:each) do
+        empty_database
+        #add in test data
+        refunds_acceptance_tests
+    end
+
     #Tests filter shows matching refunds
     context "Filtering Accuracy" do
 
@@ -41,12 +47,15 @@ RSpec.describe "Refund Requests Dashboard" do
         it "updates the RefundStatus in the database when a new status is applied" do
             visit "/barista-dashboard/refund-requests"
 
+            #get refund with ID 2
+            refund = DB[:Refunds].where(RefundID: 2).first
+
             #find the form for refund ID 2 and change its status
             find("input[name='refund_id'][value='2']", visible: false).ancestor("form").find("select").select("Approved")
             #click apply
             find("input[name='refund_id'][value='2']", visible: false).ancestor("form").find("button").click
 
-            #fetch refund 1 from the db
+            #fetch refund 2 from the db
             refund = DB[:Refunds].where(RefundID: 2).first
             #verify status has updated
             expect(refund[:RefundStatus]).to eq("Approved")
