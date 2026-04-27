@@ -27,6 +27,11 @@ get "/log-in" do
 end
 
 post "/log-in" do
-    @customers = Customer.find_by(Email: email)
+    @customers = Customer.where(Email: params.fetch("email", ""))
 
+    puts @customers[0].email
+
+    if @customers
+        puts "customer exists"
+    end
 end
