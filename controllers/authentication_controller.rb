@@ -12,10 +12,6 @@ post "/sign-up" do
         @customer = Customer.new
 
         @customer.signup(params)
-        puts @customer.CustomerID
-        puts @customer.AccountCreationDate
-        puts @customer.LastLoginTime
-
         @customer.save
 
 
@@ -28,4 +24,14 @@ end
 
 get "/log-in" do
     erb :log_in
+end
+
+post "/log-in" do
+    @customers = Customer.where(Email: params.fetch("email", ""))
+
+    puts @customers[0].email
+
+    if @customers
+        puts "customer exists"
+    end
 end

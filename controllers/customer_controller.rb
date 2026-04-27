@@ -15,7 +15,7 @@ end
 # cart functionality
 post "/customer-dashboard/cart/add" do
   item_id = params[:item_id].to_i #take out item id from the post, convert to int
-  customer_id = 1 #temp until log in is set up
+  customer_id = 1 #TEMPORTARY MATTHEW DONT MISS IT, CHANGE WHGEN LOGIN IS SETUP
 
   # Check if anything is currently in cart:
   cart = DB[:Orders]
@@ -26,7 +26,7 @@ post "/customer-dashboard/cart/add" do
   if cart.nil?
     cart_id = DB[:Orders].insert(
       CustomerID: customer_id,
-      Time: Time.now,
+      OrderDate: Time.now,
       TotalCost: 0,
       OrderStatus: "Cart",
       OrderType: "Instore"
@@ -46,7 +46,7 @@ post "/customer-dashboard/cart/add" do
     Price: item[:Price]
   )
 
-  redirect "/customer-dashboard/in-store-item-menu"
+  redirect "/proxy/4567/customer-dashboard/in-store-item-menu"
     
 end
 
@@ -73,6 +73,29 @@ get "/customer-dashboard/cart" do
 
     erb :shopping_cart
   end
+end
+
+# favourite item functionality
+post "/customer-dashboard/favourites/toggle" do
+  item_id = params[:item_id].to_i
+  customer_id = 1 # ONLY TEMPORARY, CONFIRM LOGIN IS SETUP THEN CHANGE DONT FORGET MATTHEW
+
+  favourite = DB[:Favourites]
+    .where(CustomerID: customer_id, ItemID: item_id)
+    .first
+
+  if favourite.nil?
+    DB[:Favourites].insert(
+      CustomerID: customer_id,
+      ItemID: item_id
+    )
+  else
+    DB[:Favourites]
+    .where(CustomerID: customer_id, ItemID: item_id)
+    .delete
+  end
+
+  redirect "/proxy/4567/customer-dashboard/in-store-item-menu"
 end
 
 

@@ -4,21 +4,15 @@
   </head>
   <body>
     <div>
+      <form method="post" action="/log-in">
+        <label>Email</label>
+        <input type="text" name="email" value="<%= h @email %>">
 
-      <%# User log in form %>
-      <form method="post">
-        <p>Email</p>
-        <input type="text" value="<%= h @user.email>"></input>
+        <label>Password</label>
+        <input type="text" name="password" >
 
-        <p>Password</p>
-        <input type="text"></input>
-
-        <input type="submit" value="log in"></input>
+        <input type="submit" name="submit" value="log in">
       </form>
-      
-      <% if @error %> 
-        <% @error %>
-      <% end %>
 
     </div>
   </body>

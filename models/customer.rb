@@ -78,6 +78,12 @@ class Customer < Sequel::Model
     self.Allergies = @allergies
   end
 
+  def login(params)
+    @email = params.fetch("email", "").strip
+    @password = params.fetch("password", "").strip
+  end
+
+
   def self.encrypt_password(pass)
     return BCrypt::Password.create(pass)
   end
