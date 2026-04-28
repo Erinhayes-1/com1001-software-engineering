@@ -365,6 +365,13 @@ body {
     color: #1a140f;
 }
 
+.cart-empty {
+    text-align: center;
+    color: #c98a4a;
+    font-size: 18px;
+    opacity: 0.8;
+}
+
 /* tabs */
 .tab {
     display: flex;

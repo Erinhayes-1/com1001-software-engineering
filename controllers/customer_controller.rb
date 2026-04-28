@@ -91,6 +91,7 @@ get "/customer-dashboard/cart" do
       .where(OrderID: cart[:OrderID])
       .select(
         Sequel[:OrderItems][:ItemID],
+        :CoffeeType,
         :ItemDescription,
         Sequel[:OrderItems][:Price],
         :Quantity
