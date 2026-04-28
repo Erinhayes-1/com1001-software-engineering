@@ -351,6 +351,20 @@ body {
     font-weight: 800;
 }
 
+.remove-cart-button {
+    border: 1px solid #c98a4a;
+    border-radius: 8px;
+    padding: 6px 10px;
+
+    background: transparent;
+    color: #c98a4a;
+}
+
+.remove-cart-button:hover {
+    background: #c98a4a;
+    color: #1a140f;
+}
+
 /* tabs */
 .tab {
     display: flex;

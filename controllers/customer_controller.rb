@@ -89,7 +89,12 @@ get "/customer-dashboard/cart" do
     @cart_items = DB[:OrderItems]
       .join(:Items, ItemID: :ItemID)
       .where(OrderID: cart[:OrderID])
-      .select(:ItemDescription, Sequel[:OrderItems][:Price], :Quantity)
+      .select(
+        Sequel[:OrderItems][:ItemID],
+        :ItemDescription,
+        Sequel[:OrderItems][:Price],
+        :Quantity
+      )
       .all
 
     @total_cost = @cart_items.sum do |item|
@@ -122,6 +127,31 @@ post "/customer-dashboard/favourites/toggle" do
 
   redirect params[:return_to]
 end
+
+# remove item from cart
+post "/customer-dashboard/cart/remove" do
+
+  puts "route hit"
+
+  item_id = params[:item_id].to_i
+  customer_id = 1
+
+  cart = DB[:Orders]
+    .where(CustomerID: customer_id, OrderStatus: "Cart")
+    .first
+
+   unless cart.nil?
+    DB[:OrderItems]
+      .where(
+        Sequel[:OrderItems][:OrderID] => cart[:OrderID],
+        Sequel[:OrderItems][:ItemID] => item_id
+        )
+      .delete
+   end
+   
+   redirect "/proxy/4567/customer-dashboard/cart"
+end
+
 
 
 
