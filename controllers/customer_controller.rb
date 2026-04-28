@@ -15,6 +15,12 @@ get "/customer-dashboard/in-store-item-menu" do
 end
 
 get "/customer-dashboard/beans-menu" do
+  customer_id = 1
+
+  @favourite_item_ids = DB[:Favourites]
+  .where(CustomerID: customer_id)
+  .select_map(:ItemID)
+  
   erb :beans_menu
 end
 

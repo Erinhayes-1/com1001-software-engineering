@@ -31,7 +31,12 @@
                                 
                                 <form method="post" action="/proxy/4567/customer-dashboard/favourites/toggle">
                                     <input type="hidden" name="item_id" value="101">
-                                        <button class="fav-button" type="submit"> ♥ </button>
+                                        <button class="fav-button <%= 'active' if @favourite_item_ids.include?(101) %>"
+                                        type="submit"> 
+
+                                        ♥ 
+                                        
+                                        </button>
                                 </form>
 
                                 <div class="menu-tile-name">Ethiopian Yirgacheffe 250g</div>
@@ -51,7 +56,12 @@
                                 
                                 <form method="post" action="/proxy/4567/customer-dashboard/favourites/toggle">
                                     <input type="hidden" name="item_id" value="102">
-                                        <button class="fav-button" type="submit"> ♥ </button>
+                                        <button class="fav-button <%= 'active' if @favourite_item_ids.include?(102) %>"
+                                        type="submit"> 
+
+                                        ♥ 
+                                        
+                                        </button>
                                 </form>
 
                                 <div class="menu-tile-name">Arabic Madina Reserva 250g</div>
@@ -71,7 +81,12 @@
                                 
                                 <form method="post" action="/proxy/4567/customer-dashboard/favourites/toggle">
                                     <input type="hidden" name="item_id" value="103">
-                                        <button class="fav-button" type="submit"> ♥ </button>
+                                        <button class="fav-button <%= 'active' if @favourite_item_ids.include?(103) %>"
+                                        type="submit"> 
+
+                                        ♥ 
+                                        
+                                        </button>
                                 </form>
 
                                 <div class="menu-tile-name">Sumatran Gayo Mountain 250g</div>
@@ -91,7 +106,12 @@
                                 
                                 <form method="post" action="/proxy/4567/customer-dashboard/favourites/toggle">
                                     <input type="hidden" name="item_id" value="104">
-                                        <button class="fav-button" type="submit"> ♥ </button>
+                                        <button class="fav-button <%= 'active' if @favourite_item_ids.include?(104) %>"
+                                        type="submit"> 
+
+                                        ♥ 
+                                        
+                                        </button>
                                 </form>
 
                                 <div class="menu-tile-name">Brazilian Sul de Minas 250g</div>
