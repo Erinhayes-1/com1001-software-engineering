@@ -27,11 +27,13 @@ get "/log-in" do
 end
 
 post "/log-in" do
-    @customers = Customer.where(Email: params.fetch("email", ""))
+    @customer = Customer.where(Email: params.fetch("email", "")).first
 
-    puts @customers.first
+    @password_correct = @customer.encrypt_password(params.fetch("password", "").strip)
 
-    if @customers
-        puts "customer exists"
+
+    if @customer
+        session["logged_in"] = true
+        redirect "/customer-dashboard"
     end
 end
