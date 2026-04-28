@@ -50,13 +50,26 @@ post "/customer-dashboard/cart/add" do
   # Find the item selected
   item = DB[:Items].where(ItemID: item_id).first
 
-  # Add item to cart
-  DB[:OrderItems].insert(
-    OrderID: cart_id,
-    ItemID: item_id,
-    Quantity: 1,
-    Price: item[:Price]
-  )
+  # define exisiting cart
+  existing_cart_item = DB[:OrderItems]
+    .where(OrderID: cart_id, ItemID: item_id)
+    .first
+
+  # Add items to cart
+  if existing_cart_item.nil?
+    DB[:OrderItems].insert(
+      OrderID: cart_id,
+      ItemID: item_id,
+      Quantity: 1,
+      Price: item[:Price]
+    )
+  else
+    DB[:OrderItems]
+    .where(OrderID: cart_id, ItemID: item_id)
+    .update(
+      Quantity: existing_cart_item[:Quantity] + 1
+    )
+  end
 
   redirect params[:return_to]
     
