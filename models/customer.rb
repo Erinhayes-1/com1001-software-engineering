@@ -86,6 +86,7 @@ class Customer < Sequel::Model
   end
 
   def authenticate(password_attempt)
-    BCrypt::Password.new(Password) == password_attempt
+    puts self.Password
+    BCrypt::Password.new(self.Password) == password_attempt
   end
 end

@@ -23,17 +23,19 @@ post "/sign-up" do
 end
 
 get "/log-in" do
+    puts session[:username]
     erb :log_in
 end
 
 post "/log-in" do
     @customer = Customer.where(Email: params.fetch("email", "")).first
+    puts @customer
 
-    @password_correct = @customer.encrypt_password(params.fetch("password", "").strip)
-
-
-    if @customer
+    if @customer && @customer.authenticate(params.fetch("password", ""))
+        puts "successfully logged in"
         session["logged_in"] = true
         redirect "/customer-dashboard"
+    else
+        puts "auth error"
     end
 end
