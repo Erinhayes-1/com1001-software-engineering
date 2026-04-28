@@ -10,31 +10,41 @@
             <div class="shell">
                 <div class="cart-list">
 
-                    <% @cart_items.each do |item| %>
-                        
-                        <div class="menu-tile small">
+                    <% if @cart_items.empty? %>
 
-                            <div class="menu-tile-name">
-                                <%= item[:ItemDescription] %>
-                            </div>
+                        <div class="cart-empty">
+                            Your cart is empty
+                        </div>
 
-                            <div class="menu-tile-description">
-                                Quantity: <%= item[:Quantity] %> | £<%= item[:Price] %>
-                            </div>
+                    <% else %>
 
-                            <form method="post" action="/proxy/4567/customer-dashboard/cart/remove">
-                                <input type="hidden" name="item_id" value="<%= item[:ItemID] %>">
-                                <button class="remove-cart-button" type="submit">Remove</button>
-                            </form>
+                        <% @cart_items.each do |item| %>
+                            
+                            <div class="menu-tile small">
 
-                        </div>    
+                                <div class="menu-tile-name">
+                                    <%= item[:ItemDescription] %>
+                                </div>
 
-                    <% end %>
-                </div>
+                                <div class="menu-tile-description">
+                                    Quantity: <%= item[:Quantity] %> | £<%= item[:Price] %>
+                                </div>
 
-                <div class="cart-total">
-                    Total: £<%= @total_cost.round(2) %>
-                </div>
+                                <form method="post" action="/proxy/4567/customer-dashboard/cart/remove">
+                                    <input type="hidden" name="item_id" value="<%= item[:ItemID] %>">
+                                    <button class="remove-cart-button" type="submit">Remove</button>
+                                </form>
+
+                            </div>    
+
+                        <% end %>
+                    </div>
+
+                    <div class="cart-total">
+                        Total: £<%= @total_cost.round(2) %>
+                    </div>
+
+                <% end %>
 
                 <a href="/proxy/4567/customer-dashboard/in-store-item-menu" class="tab-button">
                     Back
