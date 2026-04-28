@@ -279,14 +279,24 @@ body {
         url("images/mocha.png");
 }
 
-.housebeans-image {
+.ethiopian-image {
     background-image: linear-gradient(rgba(15, 12, 10, 0.62), rgba(15, 12, 10, 0.62)),
-        url("images/housebeans.jpg");
+        url("images/ethiopian.png");
 }
 
-.colombian-image {
+.arabic-image {
     background-image: linear-gradient(rgba(15, 12, 10, 0.62), rgba(15, 12, 10, 0.62)),
-        url("images/colombian.jpg");
+        url("images/arabic.png");
+}
+
+.sumatran-image {
+    background-image: linear-gradient(rgba(15, 12, 10, 0.62), rgba(15, 12, 10, 0.62)),
+        url("images/sumatran.png");
+}
+
+.brazillian-image {
+    background-image: linear-gradient(rgba(15, 12, 10, 0.62), rgba(15, 12, 10, 0.62)),
+        url("images/brazillian.png");
 }
 
 .add-to-cart-button {
