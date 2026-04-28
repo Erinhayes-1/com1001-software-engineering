@@ -29,7 +29,7 @@ end
 post "/log-in" do
     @customers = Customer.where(Email: params.fetch("email", ""))
 
-    puts @customers[0].email
+    puts @customers.first
 
     if @customers
         puts "customer exists"
