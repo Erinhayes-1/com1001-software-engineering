@@ -9,7 +9,6 @@
 
     TO DO:
 
-     - CHANGE ITEM TILES TO LINE UP WITH TABLE
      - MAKE FAVOURITE CHANGE COLOUR OF LABEL
      - MAKE SURE LOGIC ON FAVOURITE AND ADD TO CART IS SOUND
 
@@ -41,7 +40,12 @@
 
                                 <form method="post" action="/proxy/4567/customer-dashboard/favourites/toggle">
                                     <input type="hidden" name="item_id" value="201">
-                                        <button class="fav-button" type="submit"> ♥ </button>
+                                        <button class="fav-button <%= 'active' if @favourite_item_ids.include?(201) %>"
+                                        type="submit"> 
+
+                                        ♥ 
+                                        
+                                        </button>
                                 </form>
 
                                 <div class="menu-tile-name">Flat White</div>
@@ -61,7 +65,12 @@
                                 
                                 <form method="post" action="/proxy/4567/customer-dashboard/favourites/toggle">
                                     <input type="hidden" name="item_id" value="202">
-                                        <button class="fav-button" type="submit"> ♥ </button>
+                                        <button class="fav-button <%= 'active' if @favourite_item_ids.include?(202) %>"
+                                        type="submit"> 
+
+                                        ♥ 
+                                        
+                                        </button>
                                 </form>
 
                                 <div class="menu-tile-name">Cappucino</div>
@@ -81,7 +90,12 @@
                                 
                                 <form method="post" action="/proxy/4567/customer-dashboard/favourites/toggle">
                                     <input type="hidden" name="item_id" value="203">
-                                        <button class="fav-button" type="submit"> ♥ </button>
+                                        <button class="fav-button <%= 'active' if @favourite_item_ids.include?(203) %>"
+                                        type="submit"> 
+
+                                        ♥ 
+                                        
+                                        </button>
                                 </form>
 
                                 <div class="menu-tile-name">Latte</div>
@@ -101,7 +115,12 @@
                                 
                                 <form method="post" action="/proxy/4567/customer-dashboard/favourites/toggle">
                                     <input type="hidden" name="item_id" value="204">
-                                        <button class="fav-button" type="submit"> ♥ </button>
+                                        <button class="fav-button <%= 'active' if @favourite_item_ids.include?(204) %>"
+                                        type="submit"> 
+
+                                        ♥ 
+                                        
+                                        </button>
                                 </form>
 
                                 <div class="menu-tile-name">Espresso</div>
@@ -121,7 +140,12 @@
                                 
                                 <form method="post" action="/proxy/4567/customer-dashboard/favourites/toggle">
                                     <input type="hidden" name="item_id" value="205">
-                                        <button class="fav-button" type="submit"> ♥ </button>
+                                        <button class="fav-button <%= 'active' if @favourite_item_ids.include?(205) %>"
+                                        type="submit"> 
+
+                                        ♥ 
+                                        
+                                        </button>
                                 </form>
 
                                 <div class="menu-tile-name"> Mocha </div>

@@ -5,6 +5,12 @@ get "/customer-dashboard" do
 end
 
 get "/customer-dashboard/in-store-item-menu" do
+  customer_id = 1
+
+  @favourite_item_ids = DB[:Favourites]
+  .where(CustomerID: customer_id)
+  .select_map(:ItemID)
+
   erb :in_store_items_menu
 end
 

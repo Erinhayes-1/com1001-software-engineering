@@ -250,8 +250,8 @@ body {
 
 /* when added to favourites */
 .fav-button.active {
-    color: #ff6b6b;
-    background: rgba(0, 0, 0, 0.7);
+    color: #c98a4a;
+    background: white(0, 0, 0, 0.7);
 }
 
 .cappuccino-image {
