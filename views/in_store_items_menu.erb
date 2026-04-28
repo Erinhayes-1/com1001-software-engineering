@@ -5,6 +5,17 @@
         <title> In-Store Items Menu  </title>
     </head>
 
+    <% %> 
+
+    TO DO:
+
+     - CHANGE ITEM TILES TO LINE UP WITH TABLE
+     - MAKE FAVOURITE CHANGE COLOUR OF LABEL
+     - MAKE SURE LOGIC ON FAVOURITE AND ADD TO CART IS SOUND
+
+     <% %>
+
+
     <body> 
         <div class="page">
             <div class="shell">
@@ -23,126 +34,103 @@
                             <div class="menu-tile">
                                 <div class="add-to-cart-button">
                                     <form method="post" action="/proxy/4567/customer-dashboard/cart/add">
-                                        <input type="hidden" name="item_id" value="101"> 
+                                        <input type="hidden" name="item_id" value="201"> 
                                         <button type="submit"> Add to cart </button>
                                     </form>
                                 </div>
 
                                 <form method="post" action="/proxy/4567/customer-dashboard/favourites/toggle">
-                                    <input type="hidden" name="item_id" value="101">
-                                        <button class="fav-button" type="submit"> ♥ </button>
-                                </form>
-
-                                <div class="menu-tile-name">Cappuccino</div>
-                                <div class="menu-image cappuccino-image"></div>
-                                <div class="menu-tile-description">
-                                    Espresso with steamed milk and a thick foam layer
-                                </div>
-                            </div>
-
-                            <div class="menu-tile">
-                                <div class="add-to-cart-button">
-                                    <form method="post" action="/proxy/4567/customer-dashboard/cart/add">
-                                        <input type="hidden" name="item_id" value="2">
-                                        <button type="submit"> Add to cart </button>
-                                    </form>
-                                </div>
-                                
-                                <form method="post" action="/proxy/4567/customer-dashboard/favourites/toggle">
-                                    <input type="hidden" name="item_id" value="2">
-                                        <button class="fav-button" type="submit"> ♥ </button>
-                                </form>
-
-                                <div class="menu-tile-name">Iced Caramel Latte</div>
-                                <a href="#" class="menu-image icl-image"></a>
-                                <div class="menu-tile-description">
-                                    Cold espresso with milk, ice and caramel syrup
-                                </div>
-                            </div>
-
-                            <div class="menu-tile">
-                                <div class="add-to-cart-button">
-                                    <form method="post" action="/proxy/4567/customer-dashboard/cart/add">
-                                        <input type="hidden" name="item_id" value="3">
-                                        <button type="submit"> Add to cart </button>
-                                    </form>
-                                </div>
-                                
-                                <form method="post" action="/proxy/4567/customer-dashboard/favourites/toggle">
-                                    <input type="hidden" name="item_id" value="3">
+                                    <input type="hidden" name="item_id" value="201">
                                         <button class="fav-button" type="submit"> ♥ </button>
                                 </form>
 
                                 <div class="menu-tile-name">Flat White</div>
-                                <a href="#" class="menu-image flat-white-image"></a>
+                                <div class="menu-image flat-white-image"></div>
                                 <div class="menu-tile-description">
-                                    Smooth espresso with velvety steamed milk
+                                    Coffee and steamed milk
                                 </div>
                             </div>
 
                             <div class="menu-tile">
                                 <div class="add-to-cart-button">
                                     <form method="post" action="/proxy/4567/customer-dashboard/cart/add">
-                                        <input type="hidden" name="item_id" value="4">
+                                        <input type="hidden" name="item_id" value="202">
                                         <button type="submit"> Add to cart </button>
                                     </form>
                                 </div>
                                 
                                 <form method="post" action="/proxy/4567/customer-dashboard/favourites/toggle">
-                                    <input type="hidden" name="item_id" value="4">
+                                    <input type="hidden" name="item_id" value="202">
                                         <button class="fav-button" type="submit"> ♥ </button>
                                 </form>
 
-                                <div class="menu-tile-name">Butter Croissant</div>
-                                <a href="#" class="menu-image croissant-image"></a>
+                                <div class="menu-tile-name">Cappucino</div>
+                                <a href="#" class="menu-image cappuccino-image"></a>
                                 <div class="menu-tile-description">
-                                    Flaky, buttery French pastry baked fresh
+                                    Coffee, steamed milk and intensley frothy
                                 </div>
                             </div>
 
                             <div class="menu-tile">
                                 <div class="add-to-cart-button">
                                     <form method="post" action="/proxy/4567/customer-dashboard/cart/add">
-                                        <input type="hidden" name="item_id" value="5">
+                                        <input type="hidden" name="item_id" value="203">
                                         <button type="submit"> Add to cart </button>
                                     </form>
                                 </div>
                                 
                                 <form method="post" action="/proxy/4567/customer-dashboard/favourites/toggle">
-                                    <input type="hidden" name="item_id" value="5">
+                                    <input type="hidden" name="item_id" value="203">
                                         <button class="fav-button" type="submit"> ♥ </button>
                                 </form>
 
-                                <div class="menu-tile-name">Blueberry Muffin</div>
-                                <a href="#" class="menu-image muffin-image"></a>
+                                <div class="menu-tile-name">Latte</div>
+                                <a href="#" class="menu-image latte-image"></a>
                                 <div class="menu-tile-description">
-                                    Soft muffin filled with sweet blueberries
+                                    Coffee, steamed milk and a small layer of foam
                                 </div>
                             </div>
 
                             <div class="menu-tile">
                                 <div class="add-to-cart-button">
                                     <form method="post" action="/proxy/4567/customer-dashboard/cart/add">
-                                        <input type="hidden" name="item_id" value="6">
+                                        <input type="hidden" name="item_id" value="204">
                                         <button type="submit"> Add to cart </button>
                                     </form>
                                 </div>
                                 
                                 <form method="post" action="/proxy/4567/customer-dashboard/favourites/toggle">
-                                    <input type="hidden" name="item_id" value="6">
+                                    <input type="hidden" name="item_id" value="204">
                                         <button class="fav-button" type="submit"> ♥ </button>
                                 </form>
 
-                                <div class="menu-tile-name">Chocolate Brownie</div>
-                                <a href="#" class="menu-image brownie-image"></a>
+                                <div class="menu-tile-name">Espresso</div>
+                                <a href="#" class="menu-image espresso-image"></a>
                                 <div class="menu-tile-description">
-                                    Rich, fudgy chocolate square with a crisp top
+                                    Double-shot of coffee
                                 </div>
                             </div>
 
-                            
+                            <div class="menu-tile">
+                                <div class="add-to-cart-button">
+                                    <form method="post" action="/proxy/4567/customer-dashboard/cart/add">
+                                        <input type="hidden" name="item_id" value="205">
+                                        <button type="submit"> Add to cart </button>
+                                    </form>
+                                </div>
+                                
+                                <form method="post" action="/proxy/4567/customer-dashboard/favourites/toggle">
+                                    <input type="hidden" name="item_id" value="205">
+                                        <button class="fav-button" type="submit"> ♥ </button>
+                                </form>
 
-                            
+                                <div class="menu-tile-name"> Mocha </div>
+                                <a href="#" class="menu-image mocha-image"></a>
+                                <div class="menu-tile-description">
+                                    Chocolate Latte
+                                </div>
+                            </div>
+
                         </div>
                     </div>
                     

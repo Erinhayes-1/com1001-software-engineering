@@ -259,9 +259,9 @@ body {
         url("images/cappuccino.jpg");
 }
 
-.icl-image {
+.latte-image {
     background-image: linear-gradient(rgba(15, 12, 10, 0.62), rgba(15, 12, 10, 0.62)),
-        url("images/icl.jpg");
+        url("images/latte.png");
 }
 
 .flat-white-image {
@@ -269,19 +269,14 @@ body {
         url("images/flatwhite.jpg");
 }
 
-.croissant-image {
+.espresso-image {
     background-image: linear-gradient(rgba(15, 12, 10, 0.62), rgba(15, 12, 10, 0.62)),
-        url("images/croissant.jpg");
+        url("images/espresso.png");
 }
 
-.muffin-image {
+.mocha-image {
     background-image: linear-gradient(rgba(15, 12, 10, 0.62), rgba(15, 12, 10, 0.62)),
-        url("images/muffin.jpg");
-}
-
-.brownie-image {
-    background-image: linear-gradient(rgba(15, 12, 10, 0.62), rgba(15, 12, 10, 0.62)),
-        url("images/brownie.jpg");
+        url("images/mocha.png");
 }
 
 .housebeans-image {
