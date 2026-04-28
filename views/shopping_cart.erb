@@ -8,28 +8,33 @@
     <body>
         <div class="page">
             <div class="shell">
-                <div class="card">
-                    <div class="brand">Shopping Cart</div>
-                    <div class="subtitle">Items currently in your cart.</div>
+                <div class="cart-list">
 
-                    <% if @cart_items.empty? %>
-                        <p>Cart is empty</p>
-                    <% else %>
-                        <% @cart_items.each do |item| %>
-                            <p>
-                                <%= item[:ItemDescription] %> |
-                                £<%= item[:Price] %> |
-                                Qty: <%= item[:Quantity] %>
-                            </p>
-                        <% end %>
+                    <% @cart_items.each do |item| %>
+                        
+                        <div class="menu-tile small">
+
+                            <div class="menu-tile-name">
+                                <%= item[:ItemDescription] %>
+                            </div>
+
+                            <div class="menu-tile-description">
+                                Quantity: <%= item[:Quantity] %> | £<%= item[:Price] %>
+                            </div>
+
+                        </div>    
+
                     <% end %>
+                </div>
 
-                    <p> Total: £<%= @total_cost %> </p>
+                <div class="cart-total">
+                    Total: £<%= @total_cost.round(2) %>
+                </div>
 
-                    <a href="in-store-item-menu">Back</a>
+                <a href="/proxy/4567/customer-dashboard/in-store-item-menu" class="tab-button">
+                    Back
+                </a>
 
-
-                </div>  
             </div>  
         </div>
     </body>
