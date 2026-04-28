@@ -20,7 +20,7 @@ get "/customer-dashboard/beans-menu" do
   @favourite_item_ids = DB[:Favourites]
   .where(CustomerID: customer_id)
   .select_map(:ItemID)
-  
+
   erb :beans_menu
 end
 
@@ -58,7 +58,7 @@ post "/customer-dashboard/cart/add" do
     Price: item[:Price]
   )
 
-  redirect "/proxy/4567/customer-dashboard/in-store-item-menu"
+  redirect params[:return_to]
     
 end
 
@@ -107,7 +107,7 @@ post "/customer-dashboard/favourites/toggle" do
     .delete
   end
 
-  redirect "/proxy/4567/customer-dashboard/in-store-item-menu"
+  redirect params[:return_to]
 end
 
 
