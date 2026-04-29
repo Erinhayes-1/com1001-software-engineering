@@ -153,6 +153,22 @@ post "/customer-dashboard/cart/remove" do
    redirect "/proxy/4567/customer-dashboard/cart"
 end
 
+# checkout page
+get "/customer-dashboard/checkout" do
+  customer_id = 1 # TEMP UNTIL LOGIN
+
+  cart = DB[:Orders]
+    .where(CustomerID: customer_id, OrderStatus: "Cart")
+    .first
+
+  if cart.nil?
+    redirect "/proxy/4567/customer-dashboard/cart"
+  end
+
+  erb :checkout
+end
+
+
 
 
 
