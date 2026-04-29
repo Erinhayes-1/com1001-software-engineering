@@ -1,11 +1,6 @@
 get "/sign-up" do
-    puts current_user
-    puts session
-
     if current_user
         redirect "/customer-dashboard"
-    else
-        puts "no current user"
     end
 
     erb :sign_up
@@ -32,11 +27,10 @@ post "/sign-up" do
 end
 
 get "/log-in" do
-    if session
-        puts session
+    if current_user
+        redirect "customer-dashboard"
     end
-
-
+    
     erb :log_in
 end
 
@@ -51,5 +45,7 @@ post "/log-in" do
         redirect "/customer-dashboard"
     else
         puts "auth error"
+        @error = "Invalid email or password"
+        erb :login
     end
 end
