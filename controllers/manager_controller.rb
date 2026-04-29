@@ -51,3 +51,5 @@ end
 get "/manager-dashboard/manager-customer-search/manager-customer-loyalties" do
     erb :manager_customer_loyalties
 end
+
+
