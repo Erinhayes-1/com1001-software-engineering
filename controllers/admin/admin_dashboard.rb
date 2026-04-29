@@ -239,4 +239,3 @@ def get_accounts
   @accounts = Customer.where(AccountStatus: session[:selected_tab]).all
   @accounts += Employee.where(AccountStatus: session[:selected_tab]).all
 end
-

@@ -20,9 +20,9 @@ def add_test_customer_to_db(
   name: "Test",
   email: "test@test.com",
   password: "password",
-  status: "Active",
-  creation_date: Date.now,
-  last_login: Date.now,
+  status: "open",
+  creation_date: Date.current,
+  last_login: Date.current,
   id: 1
 )
 
@@ -45,10 +45,10 @@ def add_test_employee_to_db(
   name: "Test",
   email: "test@test.com",
   password: "password",
-  status: "Active",
+  status: "open",
   role: "Admin",
-  creation_date: Date.now,
-  last_login: Date.now,
+  creation_date: Date.current,
+  last_login: Date.current,
   id: 1
 )
 
