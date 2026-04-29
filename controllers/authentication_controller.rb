@@ -1,4 +1,13 @@
 get "/sign-up" do
+    puts current_user
+    puts session
+
+    if current_user
+        redirect "/customer-dashboard"
+    else
+        puts "no current user"
+    end
+
     erb :sign_up
 end
 
