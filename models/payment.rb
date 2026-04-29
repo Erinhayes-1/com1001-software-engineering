@@ -1,10 +1,13 @@
 require "active_support/all"
 
 class Payment < Sequel::Model
+    
     # define primary key
     set_primary_key :PaymentID
     #define the link between orders 
     many_to_one :order, class: :Order, key: :OrderID
+    #unrestrict primary key for testing
+    unrestrict_primary_key
 
     include Validation
     extend Validation

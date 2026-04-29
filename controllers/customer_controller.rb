@@ -5,10 +5,22 @@ get "/customer-dashboard" do
 end
 
 get "/customer-dashboard/in-store-item-menu" do
+  customer_id = 1
+
+  @favourite_item_ids = DB[:Favourites]
+  .where(CustomerID: customer_id)
+  .select_map(:ItemID)
+
   erb :in_store_items_menu
 end
 
 get "/customer-dashboard/beans-menu" do
+  customer_id = 1
+
+  @favourite_item_ids = DB[:Favourites]
+  .where(CustomerID: customer_id)
+  .select_map(:ItemID)
+
   erb :beans_menu
 end
 
@@ -38,15 +50,28 @@ post "/customer-dashboard/cart/add" do
   # Find the item selected
   item = DB[:Items].where(ItemID: item_id).first
 
-  # Add item to cart
-  DB[:OrderItems].insert(
-    OrderID: cart_id,
-    ItemID: item_id,
-    Quantity: 1,
-    Price: item[:Price]
-  )
+  # define exisiting cart
+  existing_cart_item = DB[:OrderItems]
+    .where(OrderID: cart_id, ItemID: item_id)
+    .first
 
-  redirect "/proxy/4567/customer-dashboard/in-store-item-menu"
+  # Add items to cart
+  if existing_cart_item.nil?
+    DB[:OrderItems].insert(
+      OrderID: cart_id,
+      ItemID: item_id,
+      Quantity: 1,
+      Price: item[:Price]
+    )
+  else
+    DB[:OrderItems]
+    .where(OrderID: cart_id, ItemID: item_id)
+    .update(
+      Quantity: existing_cart_item[:Quantity] + 1
+    )
+  end
+
+  redirect params[:return_to]
     
 end
 
@@ -64,7 +89,13 @@ get "/customer-dashboard/cart" do
     @cart_items = DB[:OrderItems]
       .join(:Items, ItemID: :ItemID)
       .where(OrderID: cart[:OrderID])
-      .select(:ItemDescription, Sequel[:OrderItems][:Price], :Quantity)
+      .select(
+        Sequel[:OrderItems][:ItemID],
+        :CoffeeType,
+        :ItemDescription,
+        Sequel[:OrderItems][:Price],
+        :Quantity
+      )
       .all
 
     @total_cost = @cart_items.sum do |item|
@@ -95,8 +126,33 @@ post "/customer-dashboard/favourites/toggle" do
     .delete
   end
 
-  redirect "/proxy/4567/customer-dashboard/in-store-item-menu"
+  redirect params[:return_to]
 end
+
+# remove item from cart
+post "/customer-dashboard/cart/remove" do
+
+  puts "route hit"
+
+  item_id = params[:item_id].to_i
+  customer_id = 1
+
+  cart = DB[:Orders]
+    .where(CustomerID: customer_id, OrderStatus: "Cart")
+    .first
+
+   unless cart.nil?
+    DB[:OrderItems]
+      .where(
+        Sequel[:OrderItems][:OrderID] => cart[:OrderID],
+        Sequel[:OrderItems][:ItemID] => item_id
+        )
+      .delete
+   end
+   
+   redirect "/proxy/4567/customer-dashboard/cart"
+end
+
 
 
 

@@ -164,6 +164,7 @@ input[type="checkbox"] {
   margin-left: 100px;
   padding-top: 15px;
   padding-bottom: 15px;
+  border-radius: 8px;
 }
 
 #password-cards {
@@ -174,6 +175,7 @@ input[type="checkbox"] {
   margin-left: 100px;
   padding-top: 15px;
   padding-bottom: 15px;
+  border-radius: 8px;
 }
 
 .sort-dropdown {
@@ -262,11 +264,11 @@ a.submit-button {
   background-color: rgb(53, 153, 33);
 }
 
-
-.accounts-heading {
+.heading {
   font-family: Georgia;
   font-size: 50px;
   margin-top: 20px;
+  text-align: center;
 }
 
 .tile#select-multiple {
@@ -286,9 +288,18 @@ a.submit-button {
 #back-button {
   font-size: 50px;
   padding-top: 1px;
+  border-radius: 5px;
 }
 
 #back-button:hover {
   background-color: bisque;
   color: #525252
+}
+
+#logs {
+  margin-bottom: 30px;
+  color: bisque;
+  padding-top: 10px;
+  padding-bottom: 10px;
+  font-size: 15px;
 }

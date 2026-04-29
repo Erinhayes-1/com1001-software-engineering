@@ -15,6 +15,7 @@ def empty_database()
   Customer.dataset.delete
 end
 
+#FOR MODELS
 def add_test_customer_to_db(
   name: "Test",
   email: "test@test.com",
@@ -105,3 +106,65 @@ def add_test_item_to_db(
   item
 end
 
+#FOR ACCEPTANCE
+#refund requests test data
+def refunds_acceptance_tests
+  #create a customer
+  customer = add_test_customer_to_db
+  
+  #create an order with a known date to work out if refund is expired
+  order = add_test_order_to_db(customer_id: customer.CustomerID, order_id: 500, 
+    order_date: "2026-03-01")
+
+  #create refunds 1 2 and 3 to use in different acceptanc tests
+  Refund.create(
+    RefundID: 1,
+    OrderID: order.OrderID,
+    CustomerID: customer.CustomerID,
+    RefundAmount: 5.0,
+    Reason: "Normal 1",
+    RefundStatus: "Pending",
+    RefundDate: "2026-03-06"
+  )
+
+  Refund.create(
+    RefundID: 2,
+    OrderID: order.OrderID,
+    CustomerID: customer.CustomerID,
+    RefundAmount: 8.0,
+    Reason: "Normal 2",
+    RefundStatus: "Pending",
+    RefundDate: "2026-03-06"
+  )
+
+  Refund.create(
+    RefundID: 3,
+    OrderID: order.OrderID,
+    CustomerID: customer.CustomerID,
+    RefundAmount: 7.0,
+    Reason: "Expired",
+    RefundStatus: "Pending",
+    RefundDate: "2026-03-25"
+  )
+end
+
+#outgoing orders test data
+def orders_acceptance_tests
+  customer = add_test_customer_to_db
+
+  #create OrderID 1 for tests
+  Order.create(
+    OrderID: 1,
+    CustomerID: customer.CustomerID,
+    OrderType: "Online",
+    OrderStatus: "To Fulfil",
+    OrderDate: "2026-03-01",
+    TrackingID: nil
+  )
+  #create a payment for OrderID 1
+  Payment.create(
+    PaymentID: 1,
+    OrderID: 1,
+    PaymentStatus: "Paid"
+  )
+end

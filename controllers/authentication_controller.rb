@@ -23,7 +23,11 @@ post "/sign-up" do
 end
 
 get "/log-in" do
-    puts session[:username]
+    if session
+        puts session
+    end
+
+
     erb :log_in
 end
 
@@ -32,8 +36,9 @@ post "/log-in" do
     puts @customer
 
     if @customer && @customer.authenticate(params.fetch("password", ""))
-        puts "successfully logged in"
+        puts @customer.CustomerID
         session["logged_in"] = true
+        session[:customer_id] = @customer.CustomerID
         redirect "/customer-dashboard"
     else
         puts "auth error"

@@ -38,22 +38,22 @@ def handle_outgoing_orders
     else
         @online_orders = Order.all.select { |o| o.OrderType == 'Online'}
     end
-    erb :outgoing_orders
+    erb :"barista/outgoing_orders"
 end
 
 get "/barista-dashboard/outgoing-orders" do
    handle_outgoing_orders
-   erb :outgoing_orders
+   erb :"barista/outgoing_orders" 
 end
 
 get "/customer-search/outgoing-orders" do
     handle_outgoing_orders
-    erb :outgoing_orders
+    erb :"barista/outgoing_orders"
 end
 
 get "/refund-requests/outgoing-orders" do
     handle_outgoing_orders
-    erb :outgoing_orders
+    erb :"barista/outgoing_orders"
 end
 
 
@@ -110,41 +110,41 @@ def handle_refund_requests
         end
     end
 
-    erb :refund_requests
+    erb :"barista/refund_requests"
 end
 
 get "/outgoing-orders/refund-requests" do
     handle_refund_requests
-    erb :refund_requests
+    erb :"barista/refund_requests"
 end
 
 get "/barista-dashboard/refund-requests" do
     handle_refund_requests
-    erb :refund_requests
+    erb :"barista/refund_requests"
 end
 
 get "/customer-search/refund-requests" do
   handle_refund_requests
-  erb :refund_requests
+  erb :"barista/refund_requests"
 end
 
 
 #ALL ROUTES - CUSTOMER SEARCH
 # Helper method
 def handle_customer_search 
-    erb :barista_customer_search
+    erb :"barista/barista_customer_search"
 end
 
 get "/barista-dashboard/customer-search" do
-    erb :barista_customer_search
+    erb :"barista/barista_customer_search"
 end
 
 get "/refund-requests/customer-search" do
-    erb :barista_customer_search
+    erb :"barista/barista_customer_search"
 end
 
 get "/outgoing-orders/customer-search" do
-    erb :barista_customer_search
+    erb :"barista/barista_customer_search"
 end
 
 
@@ -159,5 +159,5 @@ end
  get "/barista-dashboard" do
     @instore_orders = []
     @instore_orders = Order.all.select {|o| o.OrderType == 'In-Store'}
-    erb :barista_dashboard
+    erb :"barista/barista_dashboard"
 end
