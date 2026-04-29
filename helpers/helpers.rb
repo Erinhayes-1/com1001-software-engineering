@@ -40,4 +40,8 @@ helpers do
   def current_user
     @current_user ||= Customer.where(CustomerID: session[:customer_id]) if session[:customer_id]
   end
+
+  def log_out
+    puts "logging out"
+  end
 end 

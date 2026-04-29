@@ -15,5 +15,11 @@
 
       <button type="submit" name="button">Create account</button>
     </form>
+
+    <% if @error %>
+      <p>
+        <%= @error %>
+      </p>
+    <% end %>
   </body>
 </html>

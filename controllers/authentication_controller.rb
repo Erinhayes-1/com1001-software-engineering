@@ -7,7 +7,6 @@ get "/sign-up" do
 end
 
 post "/sign-up" do
-
     # Check if the user has an account already
     @customers = Customer.where(Email: params.fetch("email", ""))
     
@@ -17,7 +16,6 @@ post "/sign-up" do
 
         @customer.signup(params)
         @customer.save
-
 
         # Redirect user to their dashboard
         redirect '/customer-dashboard'
@@ -48,4 +46,9 @@ post "/log-in" do
         @error = "Invalid email or password"
         erb :login
     end
+end
+
+post "/log-out" do
+    session.clear
+    redirect '/'
 end
