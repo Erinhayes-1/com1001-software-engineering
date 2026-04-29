@@ -27,7 +27,7 @@ RSpec.describe "Check if accounts are correctly displayed on admin dashboard" do
                              last_login: date
                              )
       visit "/admin-dashboard"
-      expect(page).to have_content "Name: bob"
+      expect(page).to have_link "Name: bob"
       expect(page).to have_content "Email: bob@mail.com"
       expect(page).to have_content "Creation Date: #{date}"
       expect(page).to have_content "Most Recent Activity: #{date}"
@@ -46,7 +46,7 @@ RSpec.describe "Check if accounts are correctly displayed on admin dashboard" do
                              last_login: date
                              )
       visit "/admin-dashboard/admin-open-accounts"
-      expect(page).to have_content "Name: test"
+      expect(page).to have_link "Name: test"
       expect(page).to have_content "Email: test@mail.com"
       expect(page).to have_content "Creation Date: #{date}"
       expect(page).to have_content "Most Recent Activity: #{date}"
@@ -65,7 +65,7 @@ RSpec.describe "Check if accounts are correctly displayed on admin dashboard" do
                              last_login: date
                              )
       visit "/admin-dashboard/admin-suspended-accounts"
-      expect(page).to have_content "Name: test"
+      expect(page).to have_link "Name: test"
       expect(page).to have_content "Email: test@mail.com"
       expect(page).to have_content "Creation Date: #{date}"
       expect(page).to have_content "Most Recent Activity: #{date}"
@@ -83,7 +83,7 @@ RSpec.describe "Check if accounts are correctly displayed on admin dashboard" do
                              last_login: date
                              )
       visit "/admin-dashboard/admin-suspended-accounts"
-      expect(page).to have_content "Name: test"
+      expect(page).to have_link "Name: test"
       expect(page).to have_content "Email: test@mail.com"
       expect(page).to have_content "Creation Date: #{date}"
       expect(page).to have_content "Most Recent Activity: #{date}"
@@ -102,7 +102,7 @@ RSpec.describe "Check if accounts are correctly displayed on admin dashboard" do
                              last_login: date
                              )
       visit "/admin-dashboard/admin-deleted-accounts"
-      expect(page).to have_content "Name: test"
+      expect(page).to have_link "Name: test"
       expect(page).to have_content "Email: test@mail.com"
       expect(page).to have_content "Creation Date: #{date}"
       expect(page).to have_content "Most Recent Activity: #{date}"
@@ -120,7 +120,7 @@ RSpec.describe "Check if accounts are correctly displayed on admin dashboard" do
                              last_login: date
                              )
       visit "/admin-dashboard/admin-deleted-accounts"
-      expect(page).to have_content "Name: test"
+      expect(page).to have_link "Name: test"
       expect(page).to have_content "Email: test@mail.com"
       expect(page).to have_content "Creation Date: #{date}"
       expect(page).to have_content "Most Recent Activity: #{date}"
