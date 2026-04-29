@@ -20,19 +20,52 @@ def add_test_customer_to_db(
   name: "Test",
   email: "test@test.com",
   password: "password",
-  status: "Active"
+  status: "open",
+  creation_date: Date.current,
+  last_login: Date.current,
+  id: 1
 )
 
   #create an empty customer object
   customer = Customer.new
+  customer.CustomerID = id
   customer.Name = name
   customer.Email = email
   customer.Password = password
   customer.AccountStatus = status
+  customer.AccountCreationDate = creation_date
+  customer.LastLoginTime = last_login
   #add it to test db
   customer.save_changes
   #return 
   customer
+end
+
+def add_test_employee_to_db(
+  name: "Test",
+  email: "test@test.com",
+  password: "password",
+  status: "open",
+  role: "Admin",
+  creation_date: Date.current,
+  last_login: Date.current,
+  id: 1
+)
+
+  #create an empty employee object
+  employee = Employee.new
+  employee.EmployeeID = id
+  employee.Name = name
+  employee.Email = email
+  employee.Password = password
+  employee.AccountStatus = status
+  employee.Role = role
+  employee.AccountCreationDate = creation_date
+  employee.LastLoginTime = last_login
+  #add it to test db
+  employee.save_changes
+  #return 
+  employee
 end
 
 def add_test_order_to_db(

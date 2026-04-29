@@ -35,7 +35,7 @@
               </div>
               <div class="accounts-div">
                   <div class="card">
-                    <%if @logs[session[:selected_tab].to_sym].nil?%>
+                    <%if @logs[session[:selected_tab].to_sym].nil? || @logs[session[:selected_tab].to_sym].empty?%>
                       <p>No logs to display</p>
                     <%else%>
                       <%@logs.each do |log_key, log_array| %>

@@ -1,14 +1,52 @@
-RSpec.describe "Search for a player on admin dashboard" do
-  context "when no accounts are in database" do
+RSpec.describe "Check if accounts are correctly displayed on admin dashboard when searched" do
+  context "When nothing is input into search bar" do
+    it "shows all accounts" do
+      date = Date.current
+      add_test_customer_to_db(name:"bob",
+                        email: "bob@mail.com",
+                        password: "pass",
+                        status: "open",
+                        creation_date: date,
+                        last_login: date
+                        )
+      visit "/admin-dashboard/admin-open-accounts"
+      fill_in "account_search_field", with: ""
+      click_on "Search"
+      expect(page).to have_link "bob"
+    end
+  end
+  
+  context "When a letter input in search bar is not in the name of an account" do
     it "shows no accounts" do
-      empty_database
-      visit "/admin-dashboard"
-      puts page.html
+      date = Date.current
+      add_test_customer_to_db(name:"bob",
+                        email: "bob@mail.com",
+                        password: "pass",
+                        status: "open",
+                        creation_date: date,
+                        last_login: date
+                        )
+      visit "/admin-dashboard/admin-open-accounts"
+      fill_in "account_search_field", with: "x"
+      click_on "Search"
       expect(page).to have_content "No matching accounts"
     end
   end
 
-#   context "When there are players in the database" do
-#     it "shows a list of all the players and details" do
-#       visit "/admin-dashboard"
+  context "When a letter input in search bar is in the name of an account" do
+    it "shows accounts with that letter" do
+      date = Date.current
+      add_test_customer_to_db(name:"bob",
+                        email: "bob@mail.com",
+                        password: "pass",
+                        status: "open",
+                        creation_date: date,
+                        last_login: date
+                        )
+      visit "/admin-dashboard/admin-open-accounts"
+      fill_in "account_search_field", with: "o"
+      click_on "Search"
+      expect(page).to have_link "bob"
+    end
+  end
 end
