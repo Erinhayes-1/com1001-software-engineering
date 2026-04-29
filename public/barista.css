@@ -227,3 +227,30 @@ body {
     font-weight: bold;
 }
 
+/* main barista dashboard cards */
+.dashboard-cards {
+    display: flex;
+    gap: 1.2rem;
+    margin-bottom: 2rem;
+}
+
+.dashboard-card {
+    flex: 1;
+    background: var(--milk);
+    border: 3px solid var(--caramel);
+    border-radius: 10px;
+    padding: 1.2rem 1.5rem;
+}
+
+.card-label {
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    color: var(--roast);
+    margin-bottom: 0.5rem;
+}
+
+.card-value {
+    font-family: Georgia, 'Times New Roman', serif;
+    color: var(--espresso);
+}
