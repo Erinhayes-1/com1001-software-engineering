@@ -12,7 +12,6 @@ get "/manager-dashboard/manager-menu" do
              end
 
     erb :manager_menu_view
-    erb :manager_menu_view
 end
 
 get "/manager-dashboard/manager-stock-page" do
@@ -52,4 +51,10 @@ get "/manager-dashboard/manager-customer-search/manager-customer-loyalties" do
     erb :manager_customer_loyalties
 end
 
+get "/edit" do
+    item_id = params[:id].to_i
+    @Item = Item.where(ItemID: item_id).first
 
+    erb :manager_edit_item_view
+
+end
