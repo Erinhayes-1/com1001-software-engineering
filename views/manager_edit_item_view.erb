@@ -1,0 +1,19 @@
+<% if @Item.nil? %>
+    <p class="error"><strong>Uknown Item</strong></p>
+<% else %>
+    <% unless @Item.errors.size.zero? %>
+      <p><strong class = "error">Please correct the errors below:</strong></p>
+    <% end %>
+
+    <form method = "post">
+        <input type="hidden" name = "ItemID" value="<%= @Item.ItemID %>" />
+        <%= erb :"common/item_form" %>
+    </form>
+
+    <div class="warning">
+      <p><strong>Warning! Deleting a record cannot be undone.</strong></p>
+
+    </div>
+
+<% end %>
+
