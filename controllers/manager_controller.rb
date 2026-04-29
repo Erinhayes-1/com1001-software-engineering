@@ -58,3 +58,19 @@ get "/edit" do
     erb :manager_edit_item_view
 
 end
+
+post "/edit" do
+    @Item = Item.where(ItemID: params[:ItemID]).first
+    @Item.update(
+        ItemDescription: params[:ItemDescription],
+        Price: params[:Price],
+        CoffeeType: params[:CoffeeType],
+        BeanType: params[:BeanType],
+        Roastlvl: params[:Roastlvl],
+        Origin: params[:Origin],
+        Category: params[:Category]
+    )
+
+    redirect "/manager-dashboard/manager-menu"
+
+end
