@@ -3,10 +3,12 @@
     <head>
         <link rel="stylesheet" href="style.css">
         <link rel="stylesheet" href="admin_style.css">
+        <link rel="stylesheet" href="../admin.css">
         <title> View Orders </title>
     </head>
     <body>
         <div class="page" > 
+            <a href="/admin-dashboard" class="submit-button" id="back-button" style="position: absolute; top: 20px; left: 20px; height: 50px;">←</a>
             <form method="get" action="/admin-dashboard/order-search" class="search-bar-form">
                 <input type="text" class="search-bar" name="order_id_field" placeholder="Enter Order ID" value="<%= @search_term %>">
                 <input type="submit" value="Search" class="submit-button">
