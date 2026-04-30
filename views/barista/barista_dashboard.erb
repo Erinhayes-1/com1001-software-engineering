@@ -54,6 +54,7 @@
             <th> Item ID </th>
             <th> Coffee Type(s) </th>
             <th> Payment ID </th>
+            <th> Payment Method </th>
             <th> Quantity </th>
             <th> Order Date </th>
            <th> Total Cost </th>
@@ -73,6 +74,9 @@
           </td> 
           <td>
             #<%= order.payment.PaymentID if order.payment %>
+          </td>
+          <td>
+            <%= order.payment.PaymentMethod if order.payment %>
           </td>
            <td>
             <% order.order_items.each do |orderitem| %>

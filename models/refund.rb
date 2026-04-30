@@ -4,6 +4,8 @@ require "sequel"
 class Refund < Sequel::Model(:Refunds)
     # set primary key
     set_primary_key :RefundID
+    #add links to other tables
+    many_to_one :order, class: :Order, key: :OrderID
     # unrestrict to use for testing
     unrestrict_primary_key
 
