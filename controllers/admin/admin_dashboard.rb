@@ -60,9 +60,9 @@ get '/admin-dashboard/order-search' do
   @search_term = search_term
 
   if search_term && !search_term.empty?
-    @results = Order.where(OrderID: search_term).all 
+    @results = Order.where(OrderID: search_term)
   else
-    @results = []
+    @results = Order.all
   end
 
   erb :'admin/admin_view_orders'
@@ -80,7 +80,7 @@ post "/create-employee-account/submit" do
   account_type = params[:'data-type']
   username = params[:'data-username']
   email = params[:'data-email']
-  password = BCrypt::Password.create("password")
+  password = BCrypt::Password("password")
 
   DB[:employees].insert(
     Name: username,

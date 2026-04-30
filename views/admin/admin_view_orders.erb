@@ -26,12 +26,12 @@
                     </tr>
                     <% @results.each do |order| %>
                         <tr>
-                            <td><%= order['OrderID'] %></td>
-                            <td><%= order['CustomerID'] %></td>
-                            <td><%= order['Time'] %></td>
-                            <td><%= order['TotalCost'] %></td>
-                            <td><%= order['OrderStatus'] %></td>
-                            <td><%= order['OrderType'] %></td>
+                            <td><%= order.OrderID %></td>
+                            <td><%= order.CustomerID %></td>
+                            <td><%= order.OrderDate %></td>
+                            <td><%= order.TotalCost %></td>
+                            <td><%= order.OrderStatus %></td>
+                            <td><%= order.OrderType %></td>
                         </tr>
                     <% end %>
                 </table>
