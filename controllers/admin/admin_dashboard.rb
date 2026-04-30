@@ -85,7 +85,7 @@ post "/create-employee-account/submit" do
     Email: email,
     Password: password,
     Role: account_type,
-    AccountCreationDate: Date.current,
+    AccountCreationDate: Time.now,
     AccountStatus: "open",
     LastLoginTime: Time.now
   )
