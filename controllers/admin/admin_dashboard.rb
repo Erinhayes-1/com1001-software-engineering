@@ -1,3 +1,5 @@
+require 'bcrypt'
+
 get "/admin-dashboard" do
   session[:reset_password] = false
   if session[:selected_tab] == "open"
@@ -78,7 +80,7 @@ post "/create-employee-account/submit" do
   account_type = params[:'data-type']
   username = params[:'data-username']
   email = params[:'data-email']
-  password = "password"
+  password = BCrypt::Password.create("password")
 
   DB[:employees].insert(
     Name: username,
