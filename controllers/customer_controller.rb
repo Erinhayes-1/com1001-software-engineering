@@ -28,6 +28,8 @@ end
 post "/customer-dashboard/cart/add" do
   item_id = params[:item_id].to_i #take out item id from the post, convert to int
   customer_id = 1 #TEMPORTARY MATTHEW DONT MISS IT, CHANGE WHGEN LOGIN IS SETUP
+  milk_type = params[:milk_type]
+  size = params[:size]
 
   # Check if anything is currently in cart:
   cart = DB[:Orders]
@@ -52,7 +54,12 @@ post "/customer-dashboard/cart/add" do
 
   # define exisiting cart
   existing_cart_item = DB[:OrderItems]
-    .where(OrderID: cart_id, ItemID: item_id)
+    .where(
+      OrderID: cart_id, 
+      ItemID: item_id,
+      MilkType: milk_type,
+      Size: size
+    )
     .first
 
   # Add items to cart
@@ -61,13 +68,17 @@ post "/customer-dashboard/cart/add" do
       OrderID: cart_id,
       ItemID: item_id,
       Quantity: 1,
-      Price: item[:Price]
+      Price: item[:Price],
+      MilkType: milk_type,
+      Size: size
     )
   else
     DB[:OrderItems]
     .where(OrderID: cart_id, ItemID: item_id)
     .update(
-      Quantity: existing_cart_item[:Quantity] + 1
+      Quantity: existing_cart_item[:Quantity] + 1,
+      MilkType: milk_type,
+      Size: size
     )
   end
 
@@ -94,7 +105,9 @@ get "/customer-dashboard/cart" do
         :CoffeeType,
         :ItemDescription,
         Sequel[:OrderItems][:Price],
-        :Quantity
+        :Quantity,
+        :MilkType,
+        :Size
       )
       .all
 

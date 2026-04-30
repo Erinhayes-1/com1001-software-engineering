@@ -1,5 +1,17 @@
 /* page layout*/
 
+select {
+    width: 100%;
+    margin-top: 6px;
+
+    padding: 6px;
+    border-radius: 6px;
+    border: 1px solid #c98a4a;
+
+    background: rgba(0, 0, 0, 0.4);
+    color: #f4eee8;
+}
+
 body {
     margin: 0;
     font-family: system-ui;
@@ -168,7 +180,7 @@ body {
     display: grid;
     grid-template-columns: 20% 60% 20%;
     grid-template-rows: 20% 60% 20%;
-    height: 200px;
+    height: 360px;
 
     border-radius: 10px;
     padding: 20px;
@@ -220,7 +232,7 @@ body {
     grid-row: 3 / 4;
 
     display: flex;
-    align-items: center;
+    align-items: top;
     justify-content: center;
     text-align: center; 
 
@@ -313,6 +325,26 @@ body {
     justify-content: flex-start;
     padding-left: 2px;
     padding-bottom: 2px;
+}
+
+.add-to-cart-button form{
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.add-to-cart-button select {
+    width: 75px;
+    height: 32px;
+
+    padding: 4px;
+    border-radius: 8px;
+    border: 1px solid #c98a4a;
+
+    background: rgba(15, 12, 10, 0.75);
+    color: #f4eee8;
+
+    font-size: 12px;
 }
 
 .add-to-cart-button button {
