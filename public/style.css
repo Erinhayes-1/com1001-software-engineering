@@ -372,6 +372,24 @@ body {
     opacity: 0.8;
 }
 
+.pay-button {
+    display: block;
+    margin: 20px auto;
+
+    padding: 10px 20px;
+    border-radius: 8px;
+    border: 2px solid #c98a4a;
+
+    background: transparent;
+    color: #c98a4a;
+    font-weight: 700;
+}
+
+.pay-button:hover {
+    background: #c98a4a;
+    color: #1a140f;
+}
+
 /* tabs */
 .tab {
     display: flex;
