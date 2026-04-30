@@ -74,6 +74,7 @@ CREATE TABLE Payments (
   StoreOrderNumb TEXT,
   ShippingID INTEGER,
   PaymentStatus TEXT,
+  PaymentMethod TEXT,
   FOREIGN KEY (OrderID) REFERENCES Orders(OrderID)
 );
 

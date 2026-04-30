@@ -68,6 +68,7 @@
                     <th> Date Ordered</th>
                     <th> Total Cost </th>
                     <th> Payment Status </th>
+                    <th> Payment Method </th>
                     <th> Order Status </th>
                     <th> Tracking ID </th>
                 </tr>
@@ -99,6 +100,8 @@
                     <td>
                       <%= order.payment.PaymentStatus if order.payment %>
                     </td>
+                    <td>
+                      <%= order.payment.PaymentMethod if order.payment %>
                     <td>
                     <!-- Drop down list of all Order Status values for each order -->
                     <form method="get" action="">
