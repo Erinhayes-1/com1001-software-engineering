@@ -310,3 +310,8 @@ a.submit-button {
   padding-bottom: 10px;
   font-size: 15px;
 }
+
+.button-div {
+  padding-left: 10px;
+  padding-right: 10px;
+}

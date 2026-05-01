@@ -69,6 +69,7 @@ get '/admin-dashboard/order-search' do
 end
 
 get "/admin-log-details" do
+  
   erb :"admin/admin_log_details"
 end
 
