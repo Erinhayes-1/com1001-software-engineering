@@ -114,4 +114,17 @@ RSpec.describe "Check if accounts are correctly displayed on admin dashboard whe
       expect(page).to have_no_link "Name: manager1"
     end
   end
+
+  context "Check if clear filter button works" do 
+    it "should select all filters when pressed" do
+      visit "/admin-dashboard/admin-open-accounts"
+      uncheck "customer_check"
+      click_on "Clear Filters"
+
+      expect(page).to have_checked_field "customer_check"
+      expect(page).to have_checked_field "barista_check"
+      expect(page).to have_checked_field "admin_check"
+      expect(page).to have_checked_field "manager_check"
+    end
+  end
 end
