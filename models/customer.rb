@@ -73,7 +73,7 @@ class Customer < Sequel::Model
     self.Email = @email
     self.Password = @encrypted_password
     self.AccountCreationDate = @creation_date
-    self.AccountStatus = "active"
+    self.AccountStatus = "open"
     self.LastLoginTime = @creation_date
     self.Allergies = @allergies
   end

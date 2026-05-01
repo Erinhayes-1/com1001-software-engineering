@@ -57,16 +57,13 @@ end
 
 def get_logs()
   logs = {}
-  puts session[:selected_tab]
   account_type = params.fetch("account_type","").strip
   @selected_account = get_account(account_type, session[:selected_account_id])
   orders = Order.where(CustomerID: session[:selected_account_id]).all
   if session[:selected_tab] == "orders"
     logs[:orders] = orders
-    puts "order"
   elsif session[:selected_tab] == "refunds"
     logs[:refunds] = Refund.where(CustomerID: session[:selected_account_id]).all
-    puts "refunds"
   elsif session[:selected_tab] == "payments"
     orders.each do |order|
       id = order.OrderID
