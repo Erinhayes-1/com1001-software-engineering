@@ -129,9 +129,6 @@ post "/filter-accounts" do
     erb :"admin/admin_dashboard"
 end
 
-# post "sort-accounts" do
-# end
-
 get "/suspend" do
   id = params.fetch("id","").strip
   account_type = params.fetch("account_type","").strip
