@@ -172,12 +172,12 @@ input[type="checkbox"] {
   padding-top: 15px;
   padding-bottom: 15px;
   border-radius: 8px;
-  background-color: bisque;
+  background-color: burlywood;
   color: black;
 }
 
 #user-information-cards:hover {
-  background-color: rgb(238, 228, 214);
+  background: rgba(222, 161, 91, 0.856);
 }
 
 #password-cards {
@@ -189,12 +189,28 @@ input[type="checkbox"] {
   padding-top: 15px;
   padding-bottom: 15px;
   border-radius: 8px;
-  background-color: bisque;
+  background-color: burlywood;
   color: black;
 }
 
 #password-cards:hover {
-  background-color: rgb(238, 228, 214);
+  background: rgba(222, 161, 91, 0.856);
+}
+
+#log-info-cards {
+  width: 250px;
+  font-size: 17px;
+  padding-top: 15px;
+  padding-bottom: 15px;
+  margin-top: 5px;
+  margin-bottom: 5px;
+  border-radius: 8px;
+  background-color: burlywood;
+  color: black;
+}
+
+#log-info-cards:hover {
+  background: rgba(222, 161, 91, 0.856);
 }
 
 .sort-dropdown {
@@ -333,20 +349,4 @@ a.submit-button {
   flex-direction: column;
   justify-content: center;
   align-items: center;
-}
-
-#log-info-cards {
-  width: 250px;
-  font-size: 17px;
-  padding-top: 15px;
-  padding-bottom: 15px;
-  margin-top: 5px;
-  margin-bottom: 5px;
-  border-radius: 8px;
-  background-color: bisque;
-  color: black;
-}
-
-#log-info-cards:hover {
-  background-color: rgb(238, 228, 214);
 }
