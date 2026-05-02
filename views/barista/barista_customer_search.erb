@@ -32,8 +32,10 @@
 
     <main class="main-barista-dashboard">
     <div class="welcome-container">
-      <h2> Welcome, Barista </h2>
+      <h2> Customer Loyalty Search</h2>
+      <p> Search by name or loyalty number to manage stamps </p>
     </div>
+
        <div class="search-page-wrapper">
         <div class="search-container">
               <form class ="customer-search-form" method="get" action="/process-customer-search">
@@ -44,15 +46,41 @@
                  class="customer-search-input"
                  name="customer_text_field"
                  placeholder="Enter customer name or loyalty number.."
+                 value="<%= @search_term %>"
               />
 
-              <input
-                type="submit"
-                class="customer-search-button"
-                value="Search"
-              >
+              <input type="submit" class="customer-search-button" value="Search">
             </form>
          </div>  
+
+         <table class="orders-table">
+            <thead>
+              <tr>
+                  <th> Customer ID </th>
+                  <th> Customer Name </th>
+                  <th> Email Address </th>
+                  <th> Last Order </th>
+                  <th> Allergies </th>
+                  <th> Stamps </th>
+              </tr>
+            </thead>
+            <tbody>
+                <% if @customers && @customers.empty? %>
+                  <tr><td colspan="6">No customers found</td></tr>
+                <% elsif @customers %>
+                  <% @customers.each do |customer| %>
+                    <tr class="<%= 'reward-ready' if customer[:stamps].to_i >= 9 %>">
+                        <td><%= customer[:id] %></td>
+                        <td><%= customer[:name] %></td>
+                        <td><%= customer[:email] %></td>
+                        <td><%= customer[:last_order] ? customer[:last_order].strftime("%d/%m/%y") 
+                              : "None" %></td>
+                        <td><strong><%= customer[:stamps] %> /9</strong>
+                            <% if customer%>
+                        
+            </tbody>
+        </table>
+
      </div>
     </main> 
  </body>

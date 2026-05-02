@@ -132,6 +132,26 @@ end
 #ALL ROUTES - CUSTOMER SEARCH
 # Helper method
 def handle_customer_search 
+    @search_term = params[:customer_text_field]
+
+    #fetch data from db
+    #use join to get most recent order date for each customer
+    query = Customer.left_join(:orders, customer_id: :id)
+                    .select_all(:customers__id, :customers__name, :customers__email,
+                    :customers__allergies, :customers__stamps)
+                    .select_append{max(:order_date).as(:last_order)}
+                    .group(customers__id)
+    
+    @customers = if @search_term.nil? || @search_term.strip.empty?
+                    #show all if no search
+                    query.all
+                else
+                    #search by name or loyalty number
+                    query.where(Sequel.ilike(:name, "%#{@search_term}%"))
+                         .or(loyalty_number: @search_term)
+                         .all
+                end
+
     erb :"barista/barista_customer_search"
 end
 
