@@ -1,9 +1,20 @@
 <html>
-    <head>
-      <link rel="stylesheet" href="../style.css">
-      <link rel="stylesheet" href="../admin.css">
-      <title> Admin Dashboard </title>
-    </head>
-    <body>
-      <a href="/admin-user-detail-page?account_id=" class="submit-button" id="back-button">←</a>
-    </body>
+  <head>
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="../admin.css">
+    <title> Log Details </title>
+  </head>
+  <body>
+    <a href="/admin-user-detail-page?account_id=" class="submit-button" id="back-button">←</a>
+    <h1 class="heading"> Refund (id = <%=@log.RefundID%>) </h1>
+    <div class="log-info-div">
+      <p class="card" id="log-info-cards"><b>Refund amount: </b>£<%=@log.RefundAmount%></p>
+      <p class="card" id="log-info-cards"><b>Refund status: </b><%=@log.RefundStatus%></p>
+      <p class="card" id="log-info-cards"><b>Refund date: </b><%=@log.RefundDate.to_date%></p>
+      <p class="card" id="log-info-cards"><b>Customer id: </b><%=@log.CustomerID%></p>
+      <p class="card" id="log-info-cards"><b>Order id: </b><%=@log.OrderID%></p>
+      <p class="card" id="log-info-cards"><b>External tracking id: </b><%=@log.ExternalTrackID%></p>
+      <p class="card" id="log-info-cards"><b>Reason: </b><%=@log.Reason%></p>
+    </div>
+  </body>
+</html>

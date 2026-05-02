@@ -4,16 +4,11 @@ RSpec.describe "Check if accounts are correctly displayed on admin dashboard whe
       date = Date.current
       add_test_customer_to_db(name:"customer1")
       add_test_employee_to_db(name:"admin1",
-                        role: "Admin"
-                        )
+                        role: "Admin")
       add_test_employee_to_db(name:"manager1",
-                        role: "Manager",
-                        id: 2
-                        )
+                        role: "Manager",)
       add_test_employee_to_db(name:"barista1",
-                        role: "Barista",
-                        id: 3
-                        )
+                        role: "Barista")
       visit "/admin-dashboard/admin-open-accounts"
       uncheck "customer_check"
       uncheck "manager_check"
@@ -31,16 +26,11 @@ RSpec.describe "Check if accounts are correctly displayed on admin dashboard whe
       add_test_customer_to_db(name:"customer1")
       add_test_employee_to_db(name:"admin1",
                         status: "open",
-                        role: "Admin"
-                        )
+                        role: "Admin")
       add_test_employee_to_db(name:"manager1",
-                        role: "Manager",
-                        id: 2
-                        )
+                        role: "Manager",)
       add_test_employee_to_db(name:"barista1",
-                        role: "Barista",
-                        id: 3
-                        )
+                        role: "Barista",)
       visit "/admin-dashboard/admin-open-accounts"
       check "customer_check"
       check "manager_check"
@@ -61,16 +51,11 @@ RSpec.describe "Check if accounts are correctly displayed on admin dashboard whe
       add_test_customer_to_db(name:"customer1")
       add_test_employee_to_db(name:"admin1",
                         status: "open",
-                        role: "Admin"
-                        )
+                        role: "Admin")
       add_test_employee_to_db(name:"manager1",
-                        role: "Manager",
-                        id: 2
-                        )
+                        role: "Manager",)
       add_test_employee_to_db(name:"barista1",
-                        role: "Barista",
-                        id: 3
-                        )
+                        role: "Barista",)
       visit "/admin-dashboard/admin-open-accounts"
       check "customer_check"
       uncheck "manager_check"
@@ -91,16 +76,11 @@ RSpec.describe "Check if accounts are correctly displayed on admin dashboard whe
       add_test_customer_to_db(name:"customer1")
       add_test_employee_to_db(name:"admin1",
                         status: "open",
-                        role: "Admin"
-                        )
+                        role: "Admin")
       add_test_employee_to_db(name:"manager1",
-                        role: "Manager",
-                        id: 2
-                        )
+                        role: "Manager",)
       add_test_employee_to_db(name:"barista1",
-                        role: "Barista",
-                        id: 3
-                        )
+                        role: "Barista",)
       visit "/admin-dashboard/admin-open-accounts"
       uncheck "customer_check"
       uncheck "manager_check"
