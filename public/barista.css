@@ -49,9 +49,13 @@ body {
     padding: 0 2rem;
     height: 40px;
     text-decoration: none;
-    color: #c47f2e;
+    color: var(--caramel);
     font-style: inherit;
 
+}
+
+.brand:hover {
+    background: rgba(197, 154, 106, 0.2);
 }
 
 .nav-right {
@@ -93,6 +97,7 @@ body {
 .content-container {
     max-width: 1150px;
     margin: 0 auto;
+    align-items: center;
 }
 
 .content-container h2 {
@@ -146,6 +151,7 @@ body {
     border: none;
     border-radius: 7px;
     cursor: pointer;
+    text-decoration: none;
 }
 
 .clear-filter-btn:hover {
@@ -253,4 +259,33 @@ body {
 .card-value {
     font-family: Georgia, 'Times New Roman', serif;
     color: var(--espresso);
+}
+
+/* customer search page */
+.search-page-wrapper {
+    margin-top: 2rem;
+    margin-bottom: 2rem;
+}
+
+.search-text {
+    font-weight: 600;
+}
+
+.customer-search-button {
+    padding: 0.45rem 1.1rem;
+    background: var(--espresso);
+    color: var(--cream);
+    font-size: 0.85rem;
+    font-weight: 600;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+}
+
+.customer-search-bar {
+    background: var(--steam);
+    width: 300px;
+    border-radius: 2px;
+    border-color: var(--caramel);
+
 }
