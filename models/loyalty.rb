@@ -1,8 +1,8 @@
 require "active_support/all"
 
-Class Loyalty < Sequel::Model
+class Loyalty < Sequel::Model(:Loyalty)
     #set primary key
-    set_primary_key :LoyaltyID
+    set_primary_key :CustomerID
     # define link between loyalty and associated customer
     many_to_one :customer, class: :Customer, key: :CustomerID
 
@@ -28,8 +28,9 @@ Class Loyalty < Sequel::Model
         #.fetch ensures app doesn't crash and .to_s.strip removes unecessary spaces
         # use self.attribute so data is preserved
         # don't include primary keys as they are identity and should not be allowed to change
-        self.CustomerID = params.fetch("CustomerID", self.CustomerID)
+        self.LoyaltyID = params.fetch("LoyaltyID", self.LoyaltyID)
         self.Discount = params.fetch("Discount", self.Discount)
         self.StampCount = params.fetch("StampCount", self.StampCount)
     end
+end
     

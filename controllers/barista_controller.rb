@@ -15,15 +15,15 @@ def handle_outgoing_orders
         order_id = params[:order_id].to_i
 
     #check if it already has an ID to prevent double-generation on refresh
-        existing_order = DB[:Orders].where(OrderID: order_id).first
+        existing_order = Order.where(OrderID: order_id).first
          if existing_order && existing_order[:TrackingID].nil?
             loop do
                 @random_tracking = rand(60009...61000)
-                break unless DB[:Orders].where(TrackingID: @random_tracking).first
+                break unless Order.where(TrackingID: @random_tracking).first
             end
     
             # update the database
-            DB[:Orders].where(OrderID: order_id).update(
+            Order.where(OrderID: order_id).update(
                 TrackingID: @random_tracking,
                 OrderStatus: 'Ready to Ship'
             )
@@ -84,7 +84,7 @@ def handle_refund_requests
     # 14 day validation loop
     @all_refunds.each do |r|
         # get the associated order
-        order = DB[:Orders].where(OrderID: r.OrderID).first
+        order = Order.where(OrderID: r.OrderID).first
         # prevent controller from crashing if refund points to an order that doesn't exist
         next unless order
 
@@ -136,34 +136,69 @@ def handle_customer_search
 
     #fetch data from db
     #use join to get most recent order date for each customer
-    query = Customer.left_join(:orders, customer_id: :id)
-                    .select_all(:customers__id, :customers__name, :customers__email,
-                    :customers__allergies, :customers__stamps)
-                    .select_append{max(:order_date).as(:last_order)}
-                    .group(customers__id)
-    
+    query = Customer.left_join(:Orders, CustomerID: :CustomerID)
+                    .left_join(:Loyalty, CustomerID: :CustomerID)
+                    .select(
+                        Sequel[:Customers][:CustomerID],
+                        Sequel[:Customers][:Name],
+                        Sequel[:Customers][:Email],
+                        Sequel[:Customers][:Allergies],
+                        Sequel[:Loyalty][:StampCount],
+                        Sequel[:Loyalty][:LoyaltyID],
+                        Sequel[:Loyalty][:Discount],
+                        Sequel.function(:max, Sequel[:Orders][:OrderDate]).as(:last_order)
+                        )
+                    .group(Sequel[:Customers][:CustomerID])
+                  
     @customers = if @search_term.nil? || @search_term.strip.empty?
                     #show all if no search
                     query.all
                 else
                     #search by name or loyalty number
-                    query.where(Sequel.ilike(:name, "%#{@search_term}%"))
-                         .or(loyalty_number: @search_term)
+                    query.where(Sequel.ilike(Sequel[:Customers][:Name], "%#{@search_term}%"))
+                         .or(Sequel[:Loyalty][:LoyaltyID] => @search_term)
                          .all
                 end
+    #handle add stamp logic
+     if params[:add_stamp_trigger] == "true" && params[:customer_id]
+        add_stamp(params[:customer_id].to_i)
+     end
 
     erb :"barista/barista_customer_search"
 end
 
+def add_stamp(customer_id)
+    loyalty = Loyalty[customer_id]
+    #if there is no loyalty for a customer, create one with 1 stamp
+    @loyalty_number = rand(10000010...20000000) 
+    if loyalty.nil? 
+        Loyalty.create(LoyaltyID: @loyalty_number, CustomerID: customer_id,
+        StampCount: 1, Discount: 0.0 )
+        return
+    end
+    #add one stamp 
+    loyalty.StampCount += 1
+    #if 10 stamps reached, reset and add 5.00 to balance
+    if loyalty.StampCount >= 10
+        loyalty.StampCount = 0
+        loyalty.Discount += 5.00
+    end
+    loyalty.save_changes
+end
+
+
 get "/barista-dashboard/customer-search" do
+    handle_customer_search
     erb :"barista/barista_customer_search"
 end
 
 get "/refund-requests/customer-search" do
+    handle_customer_search
     erb :"barista/barista_customer_search"
 end
 
 get "/outgoing-orders/customer-search" do
+    handle_customer_search
     erb :"barista/barista_customer_search"
 end
 
