@@ -15,7 +15,7 @@
         </div>
 
         <form method="post" action="/admin-dashboard/account-search" class="search-bar-form">
-          <input type="text" class="search-bar" name="account_search_field" value="<%= h @search_term %>">
+          <input type="text" class="search-bar" name="account_search_field" placeholder="Enter account name" value="<%= h @search_term %>">
           <input type="submit" value="Search" class="submit-button">
         </form>
 

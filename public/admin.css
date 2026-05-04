@@ -257,13 +257,19 @@ input[type="checkbox"] {
   border-radius: 12px;
   margin-right: 5px;
   height: 30px;
-  font-size: 30px;
+  width: 300px;
+  font-size: 20px;
   background: rgba(232, 209, 179, 0.856);
   border: none;
 }
 
 .search-bar:hover {
   background: rgba(222, 161, 91, 0.856);
+  color: aliceblue;
+}
+
+.search-bar:hover::placeholder {
+  color: rgb(230, 229, 229);
 }
 
 .submit-button {
