@@ -31,26 +31,26 @@
         </nav>
 
     <main class="main-barista-dashboard">
-    <div class="welcome-container">
+    <div class="content-container">
       <h2> Customer Loyalty Search</h2>
       <p> Search by name or loyalty number to manage stamps </p>
-    </div>
 
        <div class="search-page-wrapper">
         <div class="search-container">
               <form class ="customer-search-form" method="get" action="">
-              <label for="cust-search">Search for a customer:</label>
+              <label class="search-text" for="cust-search">Search for a customer:</label>
               <input
                  type="text"
+                 class="customer-search-bar"
                  id="customer-text_field"
-                 class="customer-search-input"
                  name="customer_text_field"
-                 placeholder="Enter customer name or loyalty number.."
+                 placeholder="Enter customer name or loyalty number..."
                  value="<%= @search_term %>"
               />
               <input type="submit" class="customer-search-button" value="Search">
-              <a href="?">Clear</a>
+              <a href="?" class="clear-filter-btn">Clear</a>
             </form>
+            </div>
          </div>  
 
          <table class="orders-table">
