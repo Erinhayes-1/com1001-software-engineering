@@ -22,13 +22,11 @@ def add_test_customer_to_db(
   password: "password",
   status: "open",
   creation_date: Date.current,
-  last_login: Date.current,
-  id: 1
+  last_login: Date.current
 )
 
   #create an empty customer object
   customer = Customer.new
-  customer.CustomerID = id
   customer.Name = name
   customer.Email = email
   customer.Password = password
@@ -48,13 +46,11 @@ def add_test_employee_to_db(
   status: "open",
   role: "Admin",
   creation_date: Date.current,
-  last_login: Date.current,
-  id: 1
+  last_login: Date.current
 )
 
   #create an empty employee object
   employee = Employee.new
-  employee.EmployeeID = id
   employee.Name = name
   employee.Email = email
   employee.Password = password

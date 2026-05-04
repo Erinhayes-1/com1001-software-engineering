@@ -68,10 +68,6 @@ get '/admin-dashboard/order-search' do
   erb :'admin/admin_view_orders'
 end
 
-get "/admin-log-details" do
-  erb :"admin/admin_log_details"
-end
-
 get "/create-employee-account" do
   erb :"admin/admin_create_employee_account"
 end
