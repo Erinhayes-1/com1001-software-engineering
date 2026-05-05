@@ -91,6 +91,11 @@
                       <span class="sub-text">Email: <%=account.Email%></span>
                       <span class="sub-text">Creation Date: <%=account.AccountCreationDate%></span>
                       <span class="sub-text">Most Recent Activity: <%=account.LastLoginTime%></span>
+                      <%if get_account_type(account) == "customer"%>
+                        <span class="sub-text">Account type: Customer</span>
+                      <%elsif get_account_type(account) == "employee"%>
+                        <span class="sub-text">Account type: <%=account.Role%></span>
+                      <%end%>
                       </a>
 
                       <%if !session[:select_multiple]%>
@@ -107,7 +112,7 @@
                           href="/reactivate?id=<%=get_id(account)%>&account_type=<%=get_account_type(account)%>">Restore</a>
                         <%end%>
                       <%else%>
-                        <input type="checkbox" id="account-check" value="<%=get_id(account)%>/<%=get_account_type(account)%>" name="accounts[]" <%= "checked" if session[:all_checked] == true %>>
+                        <input type="checkbox" class="account-check" id="<%=get_account_type(account)%><%=get_id(account)%>" value="<%=get_id(account)%>/<%=get_account_type(account)%>" name="accounts[]" <%= "checked" if session[:all_checked] == true %>>
                       <%end%>
                     </div>
                   <%end%>

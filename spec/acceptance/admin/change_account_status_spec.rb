@@ -1,4 +1,5 @@
-RSpec.describe "Checks if buttons too change account status (delete/suspend/reactivate) work correctly" do
+RSpec.describe "Checks if buttons to change account status (delete/suspend/reactivate) work correctly" do
+  
   context "When suspend button is pressed on open accounts tab for customer" do
     it "Account status should be set to suspended and the account should be moved to suspended tab" do
       # Create account and make sure it is setup properly
