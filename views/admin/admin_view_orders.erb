@@ -3,7 +3,8 @@
     <head>
         <link rel="stylesheet" href="style.css">
         <link rel="stylesheet" href="admin_style.css">
-        <link rel="stylesheet" href="../admin.css">
+        <link rel="stylesheet" href="../barista.css">
+        <link rel="stylesheet" href="../admin.css"> 
         <title> View Orders </title>
     </head>
     <body>
@@ -15,7 +16,7 @@
              </form>
              <% if @results && !@results.empty? %>
                 <h2>Search Results:</h2>
-                <table>
+                <table class="orders-table">
                     <tr>
                         <th>Order ID</th>
                         <th>Customer ID</th>
@@ -43,7 +44,7 @@
                                 </td>
                                 <td><%= order.OrderType %></td>
                                 <input type="hidden" name="order_id_data" value="<%= order.OrderID %>">
-                                <td><button type="submit">Update</button></td>
+                                <td><button class="apply-btn" type="submit">Update</button></td>
                             </form>
                         </tr>
                     <% end %>
