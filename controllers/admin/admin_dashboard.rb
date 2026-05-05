@@ -91,6 +91,16 @@ post "/create-employee-account/submit" do
   redirect "/admin-dashboard"
 end
 
+post "/admin/orders/update" do
+  total_cost = params[:'TotalCostData']
+  order_status = params[:'OrderStatusData']
+  order_ID = params[:'order_id_data']
+
+  Order[order_ID].update(TotalCost: total_cost, OrderStatus: order_status)
+  
+  redirect "/admin-dashboard/order-search"
+end 
+
 get "/admin-orders" do
   erb :"admin/admin_view_orders"
 end
