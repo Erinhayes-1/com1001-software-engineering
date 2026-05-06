@@ -108,7 +108,7 @@ INSERT INTO Loyalty VALUES (10000008, 8, 0.00, 9);
 INSERT INTO Loyalty VALUES (10000009, 9, 0.00, 8);
 
 -- payments data --
--- Format: OrderID, StoreOrderNumb, ShippingID, PaymentStatus)
+-- Format: OrderID, StoreOrderNumb, ShippingID, PaymentStatus, PaymentMethod)
 -- Online -- 
 INSERT INTO Payments VALUES (100, 500, 'ONL-500', 7001, 'Paid','Card');
 INSERT INTO Payments VALUES (101, 501, 'ONL-501', 7002, 'Paid','Card');

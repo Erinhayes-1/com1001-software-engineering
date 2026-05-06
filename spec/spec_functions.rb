@@ -18,6 +18,7 @@ end
 
 #FOR MODELS
 def add_test_customer_to_db(
+  id: nil,
   name: "Test",
   email: "test@test.com",
   password: "password",
@@ -28,12 +29,14 @@ def add_test_customer_to_db(
 
   #create an empty customer object
   customer = Customer.new
+  customer.CustomerID = id if id
   customer.Name = name
   customer.Email = email
   customer.Password = password
   customer.AccountStatus = status
   customer.AccountCreationDate = creation_date
   customer.LastLoginTime = last_login
+
   #add it to test db
   customer.save_changes
   #return 
@@ -145,6 +148,15 @@ def refunds_acceptance_tests
   #create an order with a known date to work out if refund is expired
   order = add_test_order_to_db(customer_id: customer.CustomerID, order_id: 500, 
     order_date: "2026-03-01")
+
+  Payment.create(
+    PaymentID: 1,
+    OrderID: order.OrderID,
+    StoreOrderNumb: nil,
+    ShippingID: nil,
+    PaymentStatus: "Paid",
+    PaymentMethod: "Card"
+  )
 
   #create refunds 1 2 and 3 to use in different acceptanc tests
   Refund.create(
