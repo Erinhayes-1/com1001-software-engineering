@@ -1,36 +1,48 @@
-enable :sessions
-
 # ALL ROUTES - REFUND REQUESTS
 # helper method for refund requests
 def handle_refund_requests
-    # handle status update from dropdown
-    # ensures it updates db
-    if params[:refund_id] && !params[:refund_id].empty? && params[:manual_update] == "true"
-        DB[:Refunds]
+    update_refund_status
+    filtering_refunds
+    calculate_days_elapsed
+     
+    erb :"barista/refund_requests"
+end
+
+#handle status update from dropdown
+#ensures it updates db
+def update_refund_status
+    return unless params[:refund_id] &&
+                  !params[:refund_id].empty? &&
+                  params[:manual_update] == "true"
+
+    DB[:Refunds]
             .where(RefundID: params[:refund_id].to_i)
             .update(RefundStatus: params[:refund_status])
-    end
+end
 
-    # filtering logic
-    # if status filter selected, only show matching refunds
+#filtering logic
+#if status filter selected, only show matching refunds
+def filtering_refunds 
      if params[:status] && !params[:status].empty?
          @all_refunds = Refund.all.select { |r| r.RefundStatus == params[:status]}
     else
         @all_refunds = Refund.all
     end
+end
 
-    # days elapsed between order date and refund request date
+#calculates the number of days between order date and refund request date
+def calculate_days_elapsed
     #hash needed to store the days difference for each refund
     @days_elapsed = {}
 
-    # 14 day validation loop
+    #14 day validation loop
     @all_refunds.each do |r|
-        # get the associated order
+        #get the associated order
         order = Order.where(OrderID: r.OrderID).first
-        # prevent controller from crashing if refund points to an order that doesn't exist
+        #prevent controller from crashing if refund points to an order that doesn't exist
         next unless order
 
-        # convert dates to objects to calc difference
+        #convert dates to objects to calc difference
         begin
             order_date = DateTime.parse(order[:OrderDate].to_s)
             refund_date = DateTime.parse(r[:RefundDate].to_s)
@@ -38,34 +50,31 @@ def handle_refund_requests
             next #skip if date is invalid
         end
 
-        # calc difference
+        #calc difference
         days_diff = (refund_date - order_date).to_i
 
-        # store
+        #store
         @days_elapsed[r.RefundID] = days_diff
 
-        # if refund request is older than 14 days from order date, automatically set status 
-        # to rejected
+        #if refund request is older than 14 days from order date, automatically set status 
+        #to rejected
         if days_diff > 14 && r.RefundStatus != "Rejected"
             DB[:Refunds].where(RefundID: r.RefundID)
                         .update(RefundStatus: "Rejected")
         end
     end
-
-    erb :"barista/refund_requests"
 end
 
+
+#paths
 get "/outgoing-orders/refund-requests" do
     handle_refund_requests
-    erb :"barista/refund_requests"
 end
 
 get "/barista-dashboard/refund-requests" do
     handle_refund_requests
-    erb :"barista/refund_requests"
 end
 
 get "/customer-search/refund-requests" do
   handle_refund_requests
-  erb :"barista/refund_requests"
 end
