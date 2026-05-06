@@ -101,6 +101,7 @@
                       <%= order.payment.PaymentMethod if order.payment %>
                     </td>
                     <!-- Drop down list of all Order Status values for each order -->
+                    <td>
                     <form method="get" action="">
                       <input type="hidden" name="order_id" value="<%= order.OrderID %>">
                       <input type="hidden" name="order_status_list" value="<%= params[:order_status_list] %>">

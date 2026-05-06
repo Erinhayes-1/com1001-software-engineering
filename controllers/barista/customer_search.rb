@@ -74,7 +74,7 @@ end
 
 #output still the same nevertheless the capitalisation and spacing
 def normalise_search_term 
-    if @customers.any? && search_term && !@search_term.strip.empty?
+    if @customers.any? && @search_term && !@search_term.strip.empty?
         match = @customers.find { |c| c[:Name] && c[:Name].downcase.include?(@search_term.downcase)}
         @search_term = match[:Name] if match
     end
