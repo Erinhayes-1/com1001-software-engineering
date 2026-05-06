@@ -3,6 +3,7 @@ require "active_support/all"
 class Loyalty < Sequel::Model(:Loyalty)
     #set primary key
     set_primary_key :CustomerID
+    unrestrict_primary_key
     # define link between loyalty and associated customer
     many_to_one :customer, class: :Customer, key: :CustomerID
 

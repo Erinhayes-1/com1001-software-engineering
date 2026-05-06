@@ -2,9 +2,10 @@ def spec_before
   empty_database
 end
 
+#empty database before each test
 def empty_database()
   DB[:Accessibility].delete
-  DB[:Loyalty].delete
+  Loyalty.dataset.delete
   OrderItem.dataset.delete
   Refund.dataset.delete
   Payment.dataset.delete
@@ -200,4 +201,30 @@ def orders_acceptance_tests
     OrderID: 1,
     PaymentStatus: "Paid"
   )
+end
+
+def search_acceptance_tests 
+  
+  #for normal increment (+1 stamp)
+  a = add_test_customer_to_db(id: 1, name: "Alice", email: "a@test.com")
+  Loyalty.create(
+    LoyaltyID: 12345678,
+    CustomerID: a.CustomerID,
+    StampCount: 3,
+    Discount: 0.0
+  )
+
+  #for when 10 stamps is reached and 5.0 is added to balance
+  b = add_test_customer_to_db(id: 2, name: "Bob", email: "b@test.com")
+  Loyalty.create(
+    LoyaltyID: 19876543,
+    CustomerID: b.CustomerID,
+    StampCount: 9,
+    Discount: 0.0
+  )
+
+  #customer has no loyalty account
+  c = add_test_customer_to_db(id: 3, name: "Carly", email: "c@test.com")
+
+  { alice: a, bob: b, carly: c}
 end
