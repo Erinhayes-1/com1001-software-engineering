@@ -1,9 +1,12 @@
 get "/sign-up" do
+    if current_user
+        redirect "/customer-dashboard"
+    end
+
     erb :sign_up
 end
 
 post "/sign-up" do
-
     # Check if the user has an account already
     @customers = Customer.where(Email: params.fetch("email", ""))
     
@@ -14,7 +17,6 @@ post "/sign-up" do
         @customer.signup(params)
         @customer.save
 
-
         # Redirect user to their dashboard
         redirect '/customer-dashboard'
     else 
@@ -23,15 +25,36 @@ post "/sign-up" do
 end
 
 get "/log-in" do
+
+    # If user is an employee, redirect them to their dashboard
+    redirect_user
+
+
+
+    # if current_user
+    #     redirect "customer-dashboard"
+    # end
+    
     erb :log_in
 end
 
 post "/log-in" do
-    @customers = Customer.where(Email: params.fetch("email", ""))
+    @customer = Customer.where(Email: params.fetch("email", "")).first
+    puts @customer
 
-    puts @customers[0].email
-
-    if @customers
-        puts "customer exists"
+    if @customer && @customer.authenticate(params.fetch("password", ""))
+        puts @customer.CustomerID
+        session["logged_in"] = true
+        session[:customer_id] = @customer.CustomerID
+        redirect "/customer-dashboard"
+    else
+        puts "auth error"
+        @error = "Invalid email or password"
+        erb :login
     end
+end
+
+post "/log-out" do
+    session.clear
+    redirect '/'
 end

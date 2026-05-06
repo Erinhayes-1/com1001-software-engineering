@@ -35,4 +35,24 @@ helpers do
       return Employee[id]
     end
   end
+
+  # Auth helper
+  def current_user
+    @current_user ||= Customer.where(CustomerID: session[:customer_id]) if session[:customer_id]
+  end
+
+  def log_out
+    puts "logging out"
+  end
+
+  def redirect_user
+
+    
+    puts session[:customer_id]
+
+    # @customer = Customer.first(email: email)
+
+    # puts @customer
+  end
+
 end 

@@ -15,7 +15,7 @@
         </div>
 
         <form method="post" action="/admin-dashboard/account-search" class="search-bar-form">
-          <input type="text" class="search-bar" name="account_search_field" value="<%= h @search_term %>">
+          <input type="text" class="search-bar" name="account_search_field" placeholder="Enter account name" value="<%= h @search_term %>">
           <input type="submit" value="Search" class="submit-button">
         </form>
 
@@ -51,10 +51,6 @@
                 <a class="tile" id="filter-buttons" href="/admin-dashboard">Clear Filters</a>
               </form>
             </div>
-
-            <a href="/create-employee-account" class="tile"> Create Employee Account </a>
-            <br>
-            <a href="/admin-orders" class="tile"> View Orders </a>
           </div>
 
           <div class="accounts-div">
@@ -95,6 +91,11 @@
                       <span class="sub-text">Email: <%=account.Email%></span>
                       <span class="sub-text">Creation Date: <%=account.AccountCreationDate%></span>
                       <span class="sub-text">Most Recent Activity: <%=account.LastLoginTime%></span>
+                      <%if get_account_type(account) == "customer"%>
+                        <span class="sub-text">Account type: Customer</span>
+                      <%elsif get_account_type(account) == "employee"%>
+                        <span class="sub-text">Account type: <%=account.Role%></span>
+                      <%end%>
                       </a>
 
                       <%if !session[:select_multiple]%>
@@ -111,7 +112,7 @@
                           href="/reactivate?id=<%=get_id(account)%>&account_type=<%=get_account_type(account)%>">Restore</a>
                         <%end%>
                       <%else%>
-                        <input type="checkbox" id="account-check" value="<%=get_id(account)%>/<%=get_account_type(account)%>" name="accounts[]" <%= "checked" if session[:all_checked] == true %>>
+                        <input type="checkbox" class="account-check" id="<%=get_account_type(account)%><%=get_id(account)%>" value="<%=get_id(account)%>/<%=get_account_type(account)%>" name="accounts[]" <%= "checked" if session[:all_checked] == true %>>
                       <%end%>
                     </div>
                   <%end%>
@@ -120,20 +121,10 @@
             </form>
           </div>
           
-          <!-- Div to hold sorting dropdown menu -->
-          <div class="sort-div">
-            <h1> Sort </h1>
-            <form method="post" action="/sort-accounts" class="sort-form">
-              <select name="sort" class="sort-dropdown" id="sort">
-                <option>Date created (most recent)</option>
-                <option>Date created (least recent)</option>
-                <option>Alphabetical A-Z</option>
-                <option>Alphabetical Z-A</option>
-                <option>Most Recent Login</option>
-                <option>Least Recent Login</option>
-              </select>
-              <input type="Submit" value="Sort" class="submit-button">
-            </form>
+          <div class="button-div">
+            <a href="/create-employee-account" class="tile"> Create Employee Account </a>
+            <br>
+            <a href="/admin-orders" class="tile"> View Orders </a>
           </div>  
         </div>
   

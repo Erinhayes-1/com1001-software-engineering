@@ -15,8 +15,6 @@ class Customer < Sequel::Model
   
   ENCRYPTION_KEY = OpenSSL::Cipher.new('AES-256-CBC').random_key
 
-  ENCRYPTION_KEY = OpenSSL::Cipher.new('AES-256-CBC').random_key
-
   include Validation
   extend Validation
 
@@ -83,12 +81,15 @@ class Customer < Sequel::Model
   end
 
   def login(params)
-    @email = params.fetch("email", "").strip
+    @email = pfunctionsarams.fetch("email", "").strip
     @password = params.fetch("password", "").strip
   end
 
-
   def self.encrypt_password(pass)
     return BCrypt::Password.create(pass)
+  end
+
+  def authenticate(password_attempt)
+    BCrypt::Password.new(self.Password) == password_attempt
   end
 end
