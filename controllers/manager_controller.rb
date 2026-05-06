@@ -12,7 +12,6 @@ get "/manager-dashboard/manager-menu" do
              end
 
     erb :manager_menu_view
-    erb :manager_menu_view
 end
 
 get "/manager-dashboard/manager-stock-page" do
@@ -50,4 +49,28 @@ end
 
 get "/manager-dashboard/manager-customer-search/manager-customer-loyalties" do
     erb :manager_customer_loyalties
+end
+
+get "/edit" do
+    item_id = params[:id].to_i
+    @Item = Item.where(ItemID: item_id).first
+
+    erb :manager_edit_item_view
+
+end
+
+post "/edit" do
+    @Item = Item.where(ItemID: params[:ItemID]).first
+    @Item.update(
+        ItemDescription: params[:ItemDescription],
+        Price: params[:Price],
+        CoffeeType: params[:CoffeeType],
+        BeanType: params[:BeanType],
+        Roastlvl: params[:Roastlvl],
+        Origin: params[:Origin],
+        Category: params[:Category]
+    )
+
+    redirect "/manager-dashboard/manager-menu"
+
 end

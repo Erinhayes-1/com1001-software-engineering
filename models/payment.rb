@@ -34,6 +34,7 @@ class Payment < Sequel::Model
         self.StoreOrderNumb = params.fetch("OrderNumber", self.StoreOrderNumb)
         self.ShippingID = params.fetch("ShippingID", self.ShippingID).to_i
         self.PaymentStatus = params.fetch("PaymentStatus", self.PaymentStatus).to_s.strip
+        self.PaymentMethod = params.fetch("PaymentMethod", self.PaymentMethod).to_s.strip
     end
 end
 

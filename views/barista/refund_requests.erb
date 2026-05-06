@@ -59,8 +59,9 @@
                     <th> Tracking ID </th>
                     <th> Reason </th>
                     <th> Refund Amount </th>
+                    <th> Payment Method </th>
                     <th> Status </th>
-                    <th> Time Elapsed <th>
+                    <th> Time Elapsed </th>
                 </tr>
               </thead>
               <tbody>
@@ -74,6 +75,7 @@
                     <td><%=refund.ExternalTrackID%></td>
                     <td><%=refund.Reason %></td>
                     <td>£<%=refund.RefundAmount %></td>
+                    <td><%=refund.order.payment.PaymentMethod%></td>
                     <td>
                     <!-- Status dropdown -->
                     <form method="get" action="">

@@ -25,9 +25,15 @@ post "/sign-up" do
 end
 
 get "/log-in" do
-    if current_user
-        redirect "customer-dashboard"
-    end
+
+    # If user is an employee, redirect them to their dashboard
+    redirect_user
+
+
+
+    # if current_user
+    #     redirect "customer-dashboard"
+    # end
     
     erb :log_in
 end

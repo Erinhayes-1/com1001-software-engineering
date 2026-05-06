@@ -7,6 +7,10 @@ require "securerandom"
 require "date"
 
 class Customer < Sequel::Model
+  #set primary key
+  set_primary_key :CustomerID
+  #a customer has ONE loyalty account
+  one_to_one :loyalty, class: :Loyalty, key: :CustomerID
   set_dataset :Customers
   
   ENCRYPTION_KEY = OpenSSL::Cipher.new('AES-256-CBC').random_key
@@ -71,7 +75,7 @@ class Customer < Sequel::Model
     self.Email = @email
     self.Password = @encrypted_password
     self.AccountCreationDate = @creation_date
-    self.AccountStatus = "active"
+    self.AccountStatus = "open"
     self.LastLoginTime = @creation_date
     self.Allergies = @allergies
   end

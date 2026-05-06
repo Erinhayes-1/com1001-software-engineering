@@ -4,13 +4,13 @@ get "/admin-user-detail-page" do
   setup_user_detail
 
   if session[:selected_tab] == "refunds"
-    redirect "/admin-user-detail-page/refund-logs?account_type=#{@account_type}"
+    redirect "/admin-user-detail-page/refund-logs?account_type=#{session[:account_type]}"
   elsif session[:selected_tab] == "payments"
-    redirect "/admin-user-detail-page/payments?account_type=#{@account_type}"
+    redirect "/admin-user-detail-page/payments?account_type=#{session[:account_type]}"
   elsif session[:selected_tab] == "orders"
-    redirect "/admin-user-detail-page/order-logs?account_type=#{@account_type}"
+    redirect "/admin-user-detail-page/order-logs?account_type=#{session[:account_type]}"
   else
-    redirect "/admin-user-detail-page/refund-logs?account_type=#{@account_type}"
+    redirect "/admin-user-detail-page/refund-logs?account_type=#{session[:account_type]}"
   end
 end
 
@@ -33,10 +33,9 @@ get "/admin-user-detail-page/order-logs" do
 end
 
 get "/reset-password" do
-  account_type = params.fetch("account_type","")
-  if account_type == "customer"
+  if session[:account_type] == "customer"
     selected_account = Customer[session[:selected_account_id]]
-  elsif account_type == "employee"
+  elsif session[:account_type] == "employee"
     selected_account = Employee[session[:selected_account_id]]
   end
   session[:reset_password] = true
@@ -44,7 +43,7 @@ get "/reset-password" do
     selected_account.Password = Customer.encrypt_password("Password")
     selected_account.save_changes
   end
-  redirect "/admin-user-detail-page?account_type=#{account_type}"
+  redirect "/admin-user-detail-page?account_type=#{session[:account_type]}"
 end
 
 # Helpers
@@ -53,20 +52,19 @@ def setup_user_detail
     session[:selected_account_id] = @selected_account_id
     session[:reset_password] = false
   end
+  if !@account_type.empty?
+    session[:account_type] = @account_type
+  end
 end
 
 def get_logs()
   logs = {}
-  puts session[:selected_tab]
-  account_type = params.fetch("account_type","").strip
-  @selected_account = get_account(account_type, session[:selected_account_id])
+  @selected_account = get_account(session[:account_type], session[:selected_account_id])
   orders = Order.where(CustomerID: session[:selected_account_id]).all
   if session[:selected_tab] == "orders"
     logs[:orders] = orders
-    puts "order"
   elsif session[:selected_tab] == "refunds"
     logs[:refunds] = Refund.where(CustomerID: session[:selected_account_id]).all
-    puts "refunds"
   elsif session[:selected_tab] == "payments"
     orders.each do |order|
       id = order.OrderID

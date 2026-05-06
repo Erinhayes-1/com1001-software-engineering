@@ -44,4 +44,15 @@ helpers do
   def log_out
     puts "logging out"
   end
+
+  def redirect_user
+
+    
+    puts session[:customer_id]
+
+    # @customer = Customer.first(email: email)
+
+    # puts @customer
+  end
+
 end 

@@ -8,7 +8,6 @@
     </head>
 
    <body>
-   
       <nav id="nav-bar">
         <div class="nav">
           <header class ="brand">
@@ -28,24 +27,41 @@
           </div>
         </div> </div> </nav>
 
-    <main class="main-barista-dashboard">
+      <main class="main-barista-dashboard">
         <div class="content-container">
-            <h2> All In-store Orders </h2>
-        </div>
-    <table class="orders-table">
-    <thead>
-    <tr> 
-        <th> Order ID </th>
-        <th> Item ID </th>
-        <th> Coffee Type(s) </th>
-        <th> Payment ID </th>
-        <th> Quantity </th>
-        <th> Order Date </th>
-        <th> Total Cost </th>
-    </tr>
-    </thead>
-    <tbody>
-      <% @instore_orders.each do |order| %>
+
+          <div class="dashboard-cards">
+            <div class="dashboard-card">
+              <div class="card-label">Total Revenue</div>
+              <div class="card-value">£<%= @instore_orders.sum(&:TotalCost).round(2)%></div>
+            </div>
+            <div class="dashboard-card">
+              <div class="card-label"> Pending Refunds</div>
+              <div class="card-value"><%= @refund_requests.count%></div>
+            </div>
+            <div class="dashboard-card">
+              <div class="card-label"> Orders To Fulfil</div>
+              <div class="card-value"><%= @outgoing_orders.count%></div>
+            </div>
+          </div>
+        
+        <h2> All In-store Orders (<%=@instore_orders.count%>) </h2>
+  
+        <table class="orders-table">
+        <thead>
+          <tr> 
+            <th> Order ID </th>
+            <th> Item ID </th>
+            <th> Coffee Type(s) </th>
+            <th> Payment ID </th>
+            <th> Payment Method </th>
+            <th> Quantity </th>
+            <th> Order Date </th>
+           <th> Total Cost </th>
+          </tr>
+        </thead>
+        <tbody>
+        <% @instore_orders.each do |order| %>
         <tr>
           <td> #<%=order.OrderID %></td>
           <td>
@@ -59,6 +75,9 @@
           <td>
             #<%= order.payment.PaymentID if order.payment %>
           </td>
+          <td>
+            <%= order.payment.PaymentMethod if order.payment %>
+          </td>
            <td>
             <% order.order_items.each do |orderitem| %>
               <div><%= orderitem.Quantity%>x</div>
@@ -67,13 +86,14 @@
           <td>
             <%=order.OrderDate.strftime("%d/%m/%Y %H: %M")%>
           </td>
-           <td>
+          <td>
               £<%=order.TotalCost%>
           </td>
         </tr>
         <%end%>
-     </tbody>
-    </table> 
-  </main>
-</body>
+        </tbody>
+        </table> 
+        </div>
+      </main>
+    </body>
 </html>

@@ -3,6 +3,7 @@
 source "https://rubygems.org"
 
 # gem "rails"
+gem 'bcrypt'
 
 group :test do
     gem 'rspec'

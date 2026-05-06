@@ -31,28 +31,75 @@
         </nav>
 
     <main class="main-barista-dashboard">
-    <div class="welcome-container">
-      <h2> Welcome, Barista </h2>
-    </div>
+    <div class="content-container">
+      <h2> Customer Loyalty Search</h2>
+      <p> Search by name or loyalty number to manage stamps </p>
+
        <div class="search-page-wrapper">
         <div class="search-container">
-              <form class ="customer-search-form" method="get" action="/process-customer-search">
-              <label for="cust-search">Search for a customer:</label>
+              <form class ="customer-search-form" method="get" action="">
+              <label class="search-text" for="cust-search">Search for a customer:</label>
               <input
                  type="text"
-                 id="cust-search"
-                 class="customer-search-input"
+                 class="customer-search-bar"
+                 id="customer-text_field"
                  name="customer_text_field"
-                 placeholder="Enter customer name or loyalty number.."
+                 placeholder="Enter customer name or loyalty number..."
+                 value="<%= @search_term %>"
               />
-
-              <input
-                type="submit"
-                class="customer-search-button"
-                value="Search"
-              >
+              <input type="submit" class="customer-search-button" value="Search">
+              <a href="?" class="clear-filter-btn">Clear</a>
             </form>
+            </div>
          </div>  
+
+         <table class="orders-table">
+            <thead>
+              <tr>
+                  <th> Customer ID </th>
+                  <th> Loyalty No </th>
+                  <th> Customer Name </th>
+                  <th> Email Address </th>
+                  <th> Last Order </th>
+                  <th> Allergies </th>
+                  <th> Account Balance </th>
+                  <th> Stamp Count </th>
+                  <th> Add Stamp </th> 
+              </tr>
+            </thead>
+            <tbody>
+                <% if @customers && @customers.empty? %>
+                  <tr><td colspan="6">No customers found</td></tr>
+                <% elsif @customers %>
+                  <% @customers.each do |customer| %>
+                    <tr class="<%= 'reward-ready' if customer[:StampCount].to_i >= 9 %>">
+                        <td>#<%= customer[:CustomerID] %></td>
+                        <td>#<%= customer[:LoyaltyID] %></td>
+                        <td><%= customer[:Name] %></td>
+                        <td><%= customer[:Email] %></td>
+                        <td>
+                          <% if customer[:last_order] %>
+                              <%= DateTime.parse(customer[:last_order]).strftime("%d/%m/%Y") %>
+                          <%else%>
+                              None
+                          <%end%>
+                        </td>
+                        <td><%= customer[:Allergies] %></td>
+                        <td>£<%= customer[:Discount] %></td>
+                        <td><strong><%= customer[:StampCount] %> /10</strong></td>
+                        <td>  
+                            <form method="get" action="">
+                              <input type="hidden" name="customer_id" value="<%= customer[:CustomerID]%>">
+                              <input type="hidden" name="add_stamp_trigger" value="true">
+                              <button type="submit" class="apply-btn">Add Stamp</button>
+                            </form>
+                        </td>  
+                    </tr> 
+                  <%end%>
+                <%end%>
+            </tbody>
+        </table>
+
      </div>
     </main> 
  </body>

@@ -112,9 +112,16 @@ input[type="checkbox"] {
 #filter-buttons {
   margin-bottom: 10px;
   margin-left: 40px;
+  padding-left: 20px;
+  padding-right: 20px;
   height: 30px;
   font-size: 20px;
 }
+
+#filter-buttons:hover {
+  cursor: default;
+}
+
 
 .user-info {
   margin-top: 20px;
@@ -165,6 +172,12 @@ input[type="checkbox"] {
   padding-top: 15px;
   padding-bottom: 15px;
   border-radius: 8px;
+  background-color: burlywood;
+  color: black;
+}
+
+#user-information-cards:hover {
+  background: rgba(222, 161, 91, 0.856);
 }
 
 #password-cards {
@@ -176,6 +189,28 @@ input[type="checkbox"] {
   padding-top: 15px;
   padding-bottom: 15px;
   border-radius: 8px;
+  background-color: burlywood;
+  color: black;
+}
+
+#password-cards:hover {
+  background: rgba(222, 161, 91, 0.856);
+}
+
+#log-info-cards {
+  width: 250px;
+  font-size: 17px;
+  padding-top: 15px;
+  padding-bottom: 15px;
+  margin-top: 5px;
+  margin-bottom: 5px;
+  border-radius: 8px;
+  background-color: burlywood;
+  color: black;
+}
+
+#log-info-cards:hover {
+  background: rgba(222, 161, 91, 0.856);
 }
 
 .sort-dropdown {
@@ -222,13 +257,19 @@ input[type="checkbox"] {
   border-radius: 12px;
   margin-right: 5px;
   height: 30px;
-  font-size: 30px;
+  width: 300px;
+  font-size: 20px;
   background: rgba(232, 209, 179, 0.856);
   border: none;
 }
 
 .search-bar:hover {
   background: rgba(222, 161, 91, 0.856);
+  color: aliceblue;
+}
+
+.search-bar:hover::placeholder {
+  color: rgb(230, 229, 229);
 }
 
 .submit-button {
@@ -302,4 +343,16 @@ a.submit-button {
   padding-top: 10px;
   padding-bottom: 10px;
   font-size: 15px;
+}
+
+.button-div {
+  padding-left: 10px;
+  padding-right: 10px;
+}
+
+.log-info-div {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
 }
