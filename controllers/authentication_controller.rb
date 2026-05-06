@@ -27,7 +27,7 @@ end
 get "/log-in" do
 
     # If user is an employee, redirect them to their dashboard
-    redirect_user
+    # redirect_user
 
 
 
@@ -39,10 +39,14 @@ get "/log-in" do
 end
 
 post "/log-in" do
+
+    #Find user type of account
+    @user_type = get_user_type(params.fetch("email", ""))
+
     @customer = Customer.where(Email: params.fetch("email", "")).first
     puts @customer
 
-    if @customer && @customer.authenticate(params.fetch("password", ""))
+    if @user_type == "customer" && @customer && @customer.authenticate(params.fetch("password", ""))
         puts @customer.CustomerID
         session["logged_in"] = true
         session[:customer_id] = @customer.CustomerID
@@ -50,7 +54,7 @@ post "/log-in" do
     else
         puts "auth error"
         @error = "Invalid email or password"
-        erb :login
+        erb :log_in
     end
 end
 
