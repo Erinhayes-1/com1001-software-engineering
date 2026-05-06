@@ -52,16 +52,16 @@ INSERT INTO Orders VALUES(507,8,'2026-03-17 17:53:34', 28.00, 'To Fulfil','Onlin
 INSERT INTO Orders VALUES(508,9,'2026-03-20 19:41:08', 25.00, 'To Fulfil','Online', NULL); -- 2x Ethiopian Beans
 INSERT INTO Orders VALUES(509,10,'2026-03-23 20:19:53', 15.00, 'Shipped','Online', 60009); -- 1x Arabic Beans
 -- In-Store Only, Non-Refundable, NULL for orders where account has not been made --
-INSERT INTO Orders VALUES(600, 11, '2026-03-14 09:05:32', 3.50,'Completed','In-Store', NULL);  -- 1x Flat white
-INSERT INTO Orders VALUES(601, NULL, '2026-03-14 09:21:41', 3.80,'Completed', 'In-Store', NULL); -- 1x Cappucino
-INSERT INTO Orders VALUES(602, 12, '2026-03-14 10:45:54', 7.60,'Completed', 'In-Store', NULL); -- 2x Lattes
-INSERT INTO Orders VALUES(603, NULL, '2026-03-14 10:06:35', 2.50,'Completed', 'In-Store', NULL); -- 1x Espresso
-INSERT INTO Orders VALUES(604, 13, '2026-03-14 11:52:07', 3.50,'Completed', 'In-Store', NULL); -- 1x Flat White
-INSERT INTO Orders VALUES(605, 14, '2026-03-14 12:15:47', 4.20,'Completed', 'In-Store', NULL); -- 1x Mocha
-INSERT INTO Orders VALUES(606, NULL, '2026-03-14 13:22:18', 3.80,'Completed', 'In-Store', NULL); -- 1x Cappucino
-INSERT INTO Orders VALUES(607, NULL, '2026-03-14 14:12:37', 11.40,'Completed', 'In-Store', NULL); -- 3x Cappucinos
-INSERT INTO Orders VALUES(608, 15, '2026-03-14 15:55:52', 10.10,'Completed', 'In-Store', NULL); -- 2x Lattes + 1x Mocha
-INSERT INTO Orders VALUES(609, 16, '2026-03-14 16:02:22', 12.60,'Completed', 'In-Store', NULL); -- 3x Mochas
+INSERT INTO Orders VALUES(600, 11, datetime('now','-14 minutes'), 3.50,'Completed','In-Store', NULL);  -- 1x Flat white
+INSERT INTO Orders VALUES(601, NULL, datetime('now','+20 minutes'), 3.80,'Completed', 'In-Store', NULL); -- 1x Cappucino
+INSERT INTO Orders VALUES(602, 12, datetime('now','+34 minutes'), 7.60,'Completed', 'In-Store', NULL); -- 2x Lattes
+INSERT INTO Orders VALUES(603, NULL, datetime('now','+3 minutes'), 2.50,'Completed', 'In-Store', NULL); -- 1x Espresso
+INSERT INTO Orders VALUES(604, 13, datetime('now','+1 minutes'), 3.50,'Completed', 'In-Store', NULL); -- 1x Flat White
+INSERT INTO Orders VALUES(605, 14, datetime('now','+1 hour'), 4.20,'Completed', 'In-Store', NULL); -- 1x Mocha
+INSERT INTO Orders VALUES(606, NULL, datetime('now','+1 hour','+12 minutes'), 3.80,'Completed', 'In-Store', NULL); -- 1x Cappucino
+INSERT INTO Orders VALUES(607, NULL, datetime('now','+2 hours', '+30 minutes'), 11.40,'Completed', 'In-Store', NULL); -- 3x Cappucinos
+INSERT INTO Orders VALUES(608, 15, datetime('now','+3 hours'), 10.10,'Completed', 'In-Store', NULL); -- 2x Lattes + 1x Mocha
+INSERT INTO Orders VALUES(609, 16, datetime('now','+3 hours', '+5 minutes'), 12.60,'Completed', 'In-Store', NULL); -- 3x Mochas
 
 -- OrderItems --
 -- Format: OrderID, ItemID, Quantity, Price --
