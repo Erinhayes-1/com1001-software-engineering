@@ -1,6 +1,5 @@
 RSpec.describe "Checks if activity logs are correctly displayed on the user detail page" do
 
-  # Add customer and employee and 
   before(:each) do
     @customer = add_test_customer_to_db(name:"customer1")
     @employee = add_test_employee_to_db(name:"employee1")
