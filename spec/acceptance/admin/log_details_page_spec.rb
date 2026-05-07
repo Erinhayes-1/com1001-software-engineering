@@ -6,6 +6,7 @@ RSpec.describe "Checks if log information correctly shows on logs details page" 
     visit "/admin-dashboard"
     click_link "customer1"
   end
+  
   context "When a payment is clicked on from user detail page" do
     it "It displays the correct payment info" do
       payment = add_test_payment_to_db(order_id: @order.OrderID)
