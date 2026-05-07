@@ -40,7 +40,7 @@ get "/reset-password" do
   end
   session[:reset_password] = true
   if selected_account && selected_account.valid?
-    selected_account.Password = Customer.encrypt_password("Password")
+    selected_account.Password = Customer.encrypt_password("password")
     selected_account.save_changes
   end
   redirect "/admin-user-detail-page?account_type=#{session[:account_type]}"
