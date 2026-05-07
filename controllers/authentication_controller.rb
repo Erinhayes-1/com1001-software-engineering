@@ -64,9 +64,21 @@ post "/log-in" do
             ## Authenticate employee
 
             puts @employee
-            @role = @employee[:role]
+            @role = @employee.Role
 
             puts @role
+
+            case @role
+            when "Admin"
+                redirect "/admin-dashboard/admin-open-accounts"
+            when "Manager"
+                redirect "/manager-dashboard"
+            when "Barista"
+                redirect "/barista-dashboard"
+            else
+                puts "Error, role is not correct"
+            end
+
         rescue => e
             puts e.message
         end
