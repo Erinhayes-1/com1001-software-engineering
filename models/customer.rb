@@ -81,7 +81,7 @@ class Customer < Sequel::Model
   end
 
   def login(params)
-    @email = pfunctionsarams.fetch("email", "").strip
+    @email = params.fetch("email", "").strip
     @password = params.fetch("password", "").strip
   end
 
