@@ -114,6 +114,27 @@ def add_test_refund_to_db(
   refund
 end
 
+def add_test_payment_to_db(
+  order_id: ,
+  store_order_numb: "ONL-500",
+  shipping_id: 7001,
+  payment_status: "Paid",
+  payment_method: "Card"
+)
+
+  #create an empty payment object
+  payment = Payment.new
+  payment.OrderID = order_id
+  payment.StoreOrderNumb = store_order_numb
+  payment.PaymentStatus = payment_status
+  payment.ShippingID = shipping_id
+  payment.PaymentMethod = payment_method
+  #add to test db
+  payment.save_changes
+  #return
+  payment
+end
+
 def add_test_item_to_db(
   item_description: "Test Coffee",
   price: 3.5,
