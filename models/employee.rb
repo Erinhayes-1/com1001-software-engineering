@@ -23,6 +23,4 @@ class Employee < Sequel::Model
     return false if Employee[id].nil?
     true
   end
-
-  
 end

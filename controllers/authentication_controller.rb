@@ -41,7 +41,8 @@ post "/log-in" do
 
     #Find user type of account
     @user_type = get_user_type(params.fetch("email", ""))
-    @customer = Customer.where(Email: params.fetch("email", "")).first
+
+    puts @user_type
 
     if @user_type == "customer"
 
@@ -59,9 +60,15 @@ post "/log-in" do
     elsif @user_type == "employee"
 
         begin 
-            
-        rescue
+            @employee = Employee.where(Email: params.fetch("email", "")).first
+            ## Authenticate employee
 
+            puts @employee
+            @role = @employee[:role]
+
+            puts @role
+        rescue => e
+            puts e.message
         end
     end
 

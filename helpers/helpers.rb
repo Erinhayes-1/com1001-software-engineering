@@ -45,16 +45,6 @@ helpers do
     puts "logging out"
   end
 
-  def redirect_user
-
-
-    # puts session[:customer_id]
-
-    # @customer = Customer.first(email: email)
-
-    # puts @customer
-  end
-
   def get_user_type(email)
     @is_customer = (Customer.where(email: email).first != nil)
     @is_employee = (Employee.where(email: email).first != nil)
