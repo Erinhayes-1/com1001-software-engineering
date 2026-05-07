@@ -74,7 +74,8 @@ def add_test_order_to_db(
   order_date: "2026-04-01",
   total_cost: 8.0,
   order_status: "Pending",
-  order_type: "Online"
+  order_type: "Online",
+  tracking_id: 1
 )
 
   #create an empty order object
@@ -85,6 +86,7 @@ def add_test_order_to_db(
   order.TotalCost = total_cost
   order.OrderStatus = order_status
   order.OrderType = order_type
+  order.TrackingID = tracking_id
   #add it to test db
   order.save_changes
   #return
@@ -97,7 +99,8 @@ def add_test_refund_to_db(
   refund_amount: 8.0,
   reason: "Reason",
   refund_status: "Pending",
-  refund_date: "2026-04-24"
+  refund_date: "2026-04-24",
+  tracking_id: 1
 )
 
   #create an empty refund object
@@ -108,6 +111,7 @@ def add_test_refund_to_db(
   refund.Reason = reason
   refund.RefundStatus = refund_status
   refund.RefundDate = refund_date
+  refund.ExternalTrackID = tracking_id
   #add to test db
   refund.save_changes
   #return
