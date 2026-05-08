@@ -8,7 +8,7 @@ class Item < Sequel::Model
 
     def self.ItemID_exists?(item_id)
         return false if item_id.nil?
-        return false unless str_digits?(item_id)
+        return false unless str_digits?(item_id.to_s)
         return false if Item[item_id].nil?
 
         true
