@@ -36,6 +36,7 @@ class Customer < Sequel::Model
     return false if Customer[id].nil?
     true
   end
+  
   def Customer
     puts Email_exists?("test")
   end
