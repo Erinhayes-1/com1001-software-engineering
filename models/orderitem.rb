@@ -16,8 +16,8 @@ class OrderItem < Sequel::Model(:OrderItems)
         # if either is missing, whole record is invalid
         return false if order_id.nil? || item_id.nil?
         #format checks, continue if they are digits
-        return false unless str_digits(order_id.to_s)
-        return false unless str_digits(item_id.to_s)
+        return false unless str_digits?(order_id.to_s)
+        return false unless str_digits?(item_id.to_s)
         # database check
         return false if OrderItem[order_id.to_i, item_id.to_i].nil?
 
