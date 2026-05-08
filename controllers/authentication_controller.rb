@@ -33,8 +33,6 @@ post "/log-in" do
     #Find user type of account
     @user_type = get_user_type(params.fetch("email", ""))
 
-    puts params.fetch("email", "")
-
     if @user_type == "customer"
 
         begin 
@@ -51,11 +49,9 @@ post "/log-in" do
             session["logged_in"] = true
             session[:customer_id] = @customer.CustomerID
 
-            puts "redirecting user"
             redirect "/customer-dashboard"
         rescue
             @error = "Invalid email or password"
-            puts @error
         end
     elsif @user_type == "employee"
 
@@ -63,10 +59,7 @@ post "/log-in" do
             @employee = Employee.where(Email: params.fetch("email", "")).first
             ## Authenticate employee
 
-            puts @employee
             @role = @employee.Role
-
-            puts @role
 
             case @role
             when "Admin"
