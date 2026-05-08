@@ -1,3 +1,5 @@
+require "bcrypt"
+
 def spec_before
   empty_database
 end
@@ -29,7 +31,7 @@ def add_test_customer_to_db(
   customer = Customer.new
   customer.Name = name
   customer.Email = email
-  customer.Password = password
+  customer.Password = BCrypt::Password.create(password)
   customer.AccountStatus = status
   customer.AccountCreationDate = creation_date
   customer.LastLoginTime = last_login
