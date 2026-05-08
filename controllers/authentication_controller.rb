@@ -25,15 +25,6 @@ post "/sign-up" do
 end
 
 get "/log-in" do
-
-    # If user is an employee, redirect them to their dashboard
-    # redirect_user
-
-
-    # if current_user
-    #     redirect "customer-dashboard"
-    # end
-    
     erb :log_in
 end
 
@@ -49,6 +40,13 @@ post "/log-in" do
         begin 
             @customer = Customer.where(Email: params.fetch("email", "")).first
             @customer.authenticate(params.fetch("password", ""))
+            
+            # Handle deleted/suspended accounts
+            if @customer.AccountStatus == "deleted"
+                raise "Your account has been deleted"
+            elsif @customer.AccountStatus == "suspended"
+                raise "Your account has been suspended"
+            end
 
             session["logged_in"] = true
             session[:customer_id] = @customer.CustomerID
