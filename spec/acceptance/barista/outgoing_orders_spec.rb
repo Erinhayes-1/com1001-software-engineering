@@ -130,5 +130,29 @@ RSpec.describe "Outgoing Orders Dashboard" do
             expect(page).to have_content "notified"
         end
     end
+
+    context "shared routes" do
+        it "generates a tracking ID from the refund-requests route" do
+            pending "No eligible orders found" unless test_order_id
+
+            #trigger label generation
+            visit "/refund-requests/outgoing-orders?generate_label_trigger=true&order_id=#{test_order_id}"
+
+            updated = DB[:Orders].where(OrderID: test_order_id).first 
+            #verify the tracking ID is between specified range
+            expect(updated[:TrackingID]).to be_between(60009,61000)
+        end
+
+         it "generates a tracking ID from the customer-search route" do
+            pending "No eligible orders found" unless test_order_id
+
+            #trigger label generation
+            visit "/customer-search/outgoing-orders?generate_label_trigger=true&order_id=#{test_order_id}"
+
+            updated = DB[:Orders].where(OrderID: test_order_id).first 
+            #verify the tracking ID is between specified range
+            expect(updated[:TrackingID]).to be_between(60009,61000)
+        end
+    end
 end
 

@@ -4,9 +4,10 @@ def spec_before
   empty_database
 end
 
+#empty database before each test
 def empty_database()
   DB[:Accessibility].delete
-  DB[:Loyalty].delete
+  Loyalty.dataset.delete
   OrderItem.dataset.delete
   Refund.dataset.delete
   Payment.dataset.delete
@@ -19,6 +20,7 @@ end
 
 #FOR MODELS
 def add_test_customer_to_db(
+  id: nil,
   name: "Test",
   email: "test@test.com",
   password: "password",
@@ -29,12 +31,14 @@ def add_test_customer_to_db(
 
   #create an empty customer object
   customer = Customer.new
+  customer.CustomerID = id if id
   customer.Name = name
   customer.Email = email
   customer.Password = BCrypt::Password.create(password)
   customer.AccountStatus = status
   customer.AccountCreationDate = creation_date
   customer.LastLoginTime = last_login
+
   #add it to test db
   customer.save_changes
   #return 
@@ -72,7 +76,8 @@ def add_test_order_to_db(
   order_date: "2026-04-01",
   total_cost: 8.0,
   order_status: "Pending",
-  order_type: "Online"
+  order_type: "Online",
+  tracking_id: 1
 )
 
   #create an empty order object
@@ -83,6 +88,7 @@ def add_test_order_to_db(
   order.TotalCost = total_cost
   order.OrderStatus = order_status
   order.OrderType = order_type
+  order.TrackingID = tracking_id
   #add it to test db
   order.save_changes
   #return
@@ -95,7 +101,8 @@ def add_test_refund_to_db(
   refund_amount: 8.0,
   reason: "Reason",
   refund_status: "Pending",
-  refund_date: "2026-04-24"
+  refund_date: "2026-04-24",
+  tracking_id: 1
 )
 
   #create an empty refund object
@@ -106,10 +113,32 @@ def add_test_refund_to_db(
   refund.Reason = reason
   refund.RefundStatus = refund_status
   refund.RefundDate = refund_date
+  refund.ExternalTrackID = tracking_id
   #add to test db
   refund.save_changes
   #return
   refund
+end
+
+def add_test_payment_to_db(
+  order_id: ,
+  store_order_numb: "ONL-500",
+  shipping_id: 7001,
+  payment_status: "Paid",
+  payment_method: "Card"
+)
+
+  #create an empty payment object
+  payment = Payment.new
+  payment.OrderID = order_id
+  payment.StoreOrderNumb = store_order_numb
+  payment.PaymentStatus = payment_status
+  payment.ShippingID = shipping_id
+  payment.PaymentMethod = payment_method
+  #add to test db
+  payment.save_changes
+  #return
+  payment
 end
 
 def add_test_item_to_db(
@@ -146,6 +175,15 @@ def refunds_acceptance_tests
   #create an order with a known date to work out if refund is expired
   order = add_test_order_to_db(customer_id: customer.CustomerID, order_id: 500, 
     order_date: "2026-03-01")
+
+  Payment.create(
+    PaymentID: 1,
+    OrderID: order.OrderID,
+    StoreOrderNumb: nil,
+    ShippingID: nil,
+    PaymentStatus: "Paid",
+    PaymentMethod: "Card"
+  )
 
   #create refunds 1 2 and 3 to use in different acceptanc tests
   Refund.create(
@@ -198,4 +236,30 @@ def orders_acceptance_tests
     OrderID: 1,
     PaymentStatus: "Paid"
   )
+end
+
+def search_acceptance_tests 
+  
+  #for normal increment (+1 stamp)
+  a = add_test_customer_to_db(id: 1, name: "Alice", email: "a@test.com")
+  Loyalty.create(
+    LoyaltyID: 12345678,
+    CustomerID: a.CustomerID,
+    StampCount: 3,
+    Discount: 0.0
+  )
+
+  #for when 10 stamps is reached and 5.0 is added to balance
+  b = add_test_customer_to_db(id: 2, name: "Bob", email: "b@test.com")
+  Loyalty.create(
+    LoyaltyID: 19876543,
+    CustomerID: b.CustomerID,
+    StampCount: 9,
+    Discount: 0.0
+  )
+
+  #customer has no loyalty account
+  c = add_test_customer_to_db(id: 3, name: "Carly", email: "c@test.com")
+
+  { alice: a, bob: b, carly: c}
 end

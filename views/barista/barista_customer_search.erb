@@ -72,6 +72,7 @@
                   <tr><td colspan="6">No customers found</td></tr>
                 <% elsif @customers %>
                   <% @customers.each do |customer| %>
+                    <% next unless customer[:LoyaltyID] %>
                     <tr class="<%= 'reward-ready' if customer[:StampCount].to_i >= 9 %>">
                         <td>#<%= customer[:CustomerID] %></td>
                         <td>#<%= customer[:LoyaltyID] %></td>
@@ -91,10 +92,11 @@
                             <form method="get" action="">
                               <input type="hidden" name="customer_id" value="<%= customer[:CustomerID]%>">
                               <input type="hidden" name="add_stamp_trigger" value="true">
+                              <input type="hidden" name="customer_text_field" value="<%= @search_term%>">
                               <button type="submit" class="apply-btn">Add Stamp</button>
                             </form>
                         </td>  
-                    </tr> 
+                      </tr> 
                   <%end%>
                 <%end%>
             </tbody>
