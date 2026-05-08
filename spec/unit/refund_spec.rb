@@ -20,25 +20,31 @@ RSpec.describe Refund do
   # Test validation
   describe "Testing RefundID_exists method" do
 
-    context "When refund_id input ID exists" do
+    context "When refund_id input exists (valid)" do
       it "returns true" do
         expect(Refund.RefundID_exists?(@refund.RefundID)).to eq(true)
       end
     end
 
-    context "When a refund_id input ID does not exist" do
+   context "When refund_id input is an empty string (invalid)" do
+      it "returns false" do
+        expect(Refund.RefundID_exists?("")).to eq(false)
+      end
+    end
+
+    context "When a refund_id input does not exist (invalid)" do
       it "returns false" do
         expect(Refund.RefundID_exists?(1234567)).to eq(false)
       end
     end
 
-    context "When an input is a string" do
+    context "When an input is a string (invalid)" do
       it "returns false" do
         expect(Refund.RefundID_exists?("test")).to eq(false)
       end
     end
 
-    context "When an input is nil" do
+    context "When an input is nil (invalid)" do
       it "returns false" do
         expect(Refund.RefundID_exists?(nil)).to eq(false)
       end
@@ -104,5 +110,11 @@ RSpec.describe Refund do
       end
     end
 
+    context "When input is empty" do
+      it "returns false" do
+        expect(@refund.load("")).to eq(false)
+      end
+    end
+    
   end
 end

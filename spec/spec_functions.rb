@@ -166,6 +166,24 @@ def add_test_item_to_db(
   item
 end
 
+def add_test_order_item_to_db(
+  quantity: 1,
+  price: 10.0,
+  order_id: 1,
+  item_id: 1
+)
+  #create an empty item object
+  order_item = OrderItem.new
+  order_item.OrderID = order_id
+  order_item.ItemID = item_id
+  order_item.Quantity = quantity
+  order_item.Price = price
+  #add to test db
+  order_item.save_changes
+  #return
+  order_item
+end
+
 #FOR ACCEPTANCE
 #refund requests test data
 def refunds_acceptance_tests
