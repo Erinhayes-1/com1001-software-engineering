@@ -15,14 +15,14 @@ class Item < Sequel::Model
     end
 
     def load(params)
-        self.ItemID = params.fetch("ItemID", "")
-        self.ItemDescription = params.fetch("ItemDescription", "").strip
-        self.Price = params.fetch("Price", "")
-        self.CoffeeType = params.fetch("CoffeeType", "").strip
-        self.BeanType = params.fetch("BeanType", "").strip
-        self.Roastlvl = params.fetch("Roastlvl", "").strip
-        self.Origin = params.fetch("Origin", "").strip
-        self.Category = params.fetch("Category", "").strip
+        return false if params.nil? || params.empty?
+        self.ItemDescription = params.fetch("ItemDescription", self.ItemDescription).strip
+        self.Price = params.fetch("Price", self.Price)
+        self.CoffeeType = params.fetch("CoffeeType", self.CoffeeType).strip
+        self.BeanType = params.fetch("BeanType", self.BeanType).strip
+        self.Roastlvl = params.fetch("Roastlvl", self.Roastlvl).strip
+        self.Origin = params.fetch("Origin", self.Origin).strip
+        self.Category = params.fetch("Category", self.Category).strip
     end
 
     def validate
