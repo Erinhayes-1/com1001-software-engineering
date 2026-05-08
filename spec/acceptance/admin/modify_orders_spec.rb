@@ -17,10 +17,28 @@ RSpec.describe "Check if view orders works and allows for correct modification o
       expect(page).to have_content "#{@order2.CustomerID}"
       expect(page).to have_content "#{@order1.OrderDate}"
       expect(page).to have_content "#{@order2.OrderDate}"
-      # expect(page).to have_field "#{@order1.TotalCost}"
-      # expect(page).to have_field "#{@order2.TotalCost}"
+      expect(page).to have_field("TotalCostData", with: @order1.TotalCost)
+      expect(page).to have_field("TotalCostData", with: @order2.TotalCost)
       # expect(page).to have_select("OrderStatusData", selected: @order1.OrderStatus)
       # expect(page).to have_select("OrderStatusData", selected: @order2.OrderStatus)
+    end
+  end
+
+  context "When a number input in search bar is not in the orderID of an order" do
+    it "Shows correct error message for no orders" do
+      search_contents = "52"
+      fill_in "order_id_field", with: search_contents
+      click_on "Search"
+      expect(page).to have_content "No orders found with ID #{search_contents}"
+    end
+  end
+
+  context "When a number input in search bar is the orderID of an order" do
+    it "Shows the order" do
+      search_contents = "1"
+      fill_in "order_id_field", with: search_contents
+      click_on "Search"
+      expect(page).to have_content "#{@order1.OrderID}"
     end
   end
 end
