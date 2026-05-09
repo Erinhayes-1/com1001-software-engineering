@@ -143,9 +143,9 @@ def add_test_order_to_db(
 end
 
 def add_test_refund_to_db(
-  refund_id: ,
-  order_id: ,
-  customer_id: ,
+  refund_id: nil,
+  order_id:,
+  customer_id:,
   refund_amount: 8.0,
   reason: "Reason",
   refund_status: "Pending",
@@ -170,8 +170,8 @@ def add_test_refund_to_db(
 end
 
 def add_test_payment_to_db(
-  payment_id: ,
-  order_id: ,
+  payment_id:,
+  order_id:,
   store_order_numb: "ONL-500",
   shipping_id: 7001,
   payment_status: "Paid",
@@ -180,7 +180,7 @@ def add_test_payment_to_db(
 
   #create an empty payment object
   payment = Payment.new
-  paymeny.PaymentID = payment_id
+  payment.PaymentID = payment_id
   payment.OrderID = order_id
   payment.StoreOrderNumb = store_order_numb
   payment.PaymentStatus = payment_status
