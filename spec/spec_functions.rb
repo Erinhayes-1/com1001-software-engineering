@@ -44,6 +44,7 @@ def add_test_customer_to_db(
 end
 
 def add_test_employee_to_db(
+  id: nil,
   name: "Test",
   email: "test@test.com",
   password: "password",
@@ -55,6 +56,7 @@ def add_test_employee_to_db(
 
   #create an empty employee object
   employee = Employee.new
+  employee.EmployeeID = id if id
   employee.Name = name
   employee.Email = email
   employee.Password = password
@@ -66,6 +68,52 @@ def add_test_employee_to_db(
   employee.save_changes
   #return 
   employee
+end
+
+def add_test_loyalty_to_db(
+  id: nil,
+  customer_id: ,
+  discount: 0.00,
+  stamp_count: 0
+)
+
+  #create an empty loyalty object
+  loyalty = Loyalty.new
+  loyalty.LoyaltyID = id if id
+  loyalty.CustomerID = customer_id
+  loyalty.Discount = discount
+  loyalty.StampCount = stamp_count
+  #add it to test db
+  loyalty.save_changes
+  #return
+  loyalty
+end
+
+def add_test_item_to_db(
+  id: nil,
+  item_description: "Test Coffee",
+  price: 3.5,
+  coffee_type: "Latte",
+  bean_type: "House Blend",
+  roastlvl: "Medium",
+  origin: "Brazil",
+  category: "Drink"
+)
+
+  #create an empty item object
+  item = Item.new
+  item.ItemID = id if id
+  item.ItemDescription = item_description
+  item.Price = price
+  item.CoffeeType = coffee_type
+  item.BeanType = bean_type
+  item.Roastlvl = roastlvl
+  item.Origin = origin
+  item.Category = category
+  #add to test db
+  item.save_changes
+  #return
+  item
 end
 
 def add_test_order_to_db(
@@ -114,30 +162,7 @@ def add_test_refund_to_db(
   refund
 end
 
-def add_test_item_to_db(
-  item_description: "Test Coffee",
-  price: 3.5,
-  coffee_type: "Latte",
-  bean_type: "House Blend",
-  roastlvl: "Medium",
-  origin: "Brazil",
-  category: "Drink"
-)
 
-  #create an empty item object
-  item = Item.new
-  item.ItemDescription = item_description
-  item.Price = price
-  item.CoffeeType = coffee_type
-  item.BeanType = bean_type
-  item.Roastlvl = roastlvl
-  item.Origin = origin
-  item.Category = category
-  #add to test db
-  item.save_changes
-  #return
-  item
-end
 
 #FOR ACCEPTANCE
 #refund requests test data
