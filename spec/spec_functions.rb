@@ -1,3 +1,5 @@
+require "bcrypt"
+
 def spec_before
   empty_database
 end
@@ -32,7 +34,7 @@ def add_test_customer_to_db(
   customer.CustomerID = id if id
   customer.Name = name
   customer.Email = email
-  customer.Password = password
+  customer.Password = BCrypt::Password.create(password)
   customer.AccountStatus = status
   customer.AccountCreationDate = creation_date
   customer.LastLoginTime = last_login
@@ -122,7 +124,8 @@ def add_test_order_to_db(
   order_date: "2026-04-01",
   total_cost: 8.0,
   order_status: "Pending",
-  order_type: "Online"
+  order_type: "Online",
+  tracking_id: 1
 )
 
   #create an empty order object
@@ -146,7 +149,8 @@ def add_test_refund_to_db(
   refund_amount: 8.0,
   reason: "Reason",
   refund_status: "Pending",
-  refund_date: "2026-04-24"
+  refund_date: "2026-04-24",
+  tracking_id: 1
 )
 
   #create an empty refund object
@@ -158,7 +162,8 @@ def add_test_refund_to_db(
   refund.Reason = reason
   refund.RefundStatus = refund_status
   refund.RefundDate = refund_date
- 
+  refund.ExternalTrackID = tracking_id
+  #add to test db
   refund.save_changes
 
   refund
@@ -167,26 +172,43 @@ end
 def add_test_payment_to_db(
   payment_id: ,
   order_id: ,
-  order_num: 0,
-  shipping_id: 1,
+  store_order_numb: "ONL-500",
+  shipping_id: 7001,
   payment_status: "Paid",
   payment_method: "Card"
 )
 
-#create an empty payment object
+  #create an empty payment object
   payment = Payment.new
-  payment.PaymentID = payment_id 
+  paymeny.PaymentID = payment_id
   payment.OrderID = order_id
-  payment.StoreOrderNumb = order_num
-  payment.ShippingID = shipping_id
+  payment.StoreOrderNumb = store_order_numb
   payment.PaymentStatus = payment_status
+  payment.ShippingID = shipping_id
   payment.PaymentMethod = payment_method
-  
+  #add to test db
   payment.save_changes
-
+  #return
   payment
 end
 
+def add_test_order_item_to_db(
+  quantity: 1,
+  price: 10.0,
+  order_id: 1,
+  item_id: 1
+)
+  #create an empty item object
+  order_item = OrderItem.new
+  order_item.OrderID = order_id
+  order_item.ItemID = item_id
+  order_item.Quantity = quantity
+  order_item.Price = price
+  #add to test db
+  order_item.save_changes
+  #return
+  order_item
+end
 
 #FOR ACCEPTANCE
 #refund requests test data

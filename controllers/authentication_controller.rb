@@ -25,33 +25,58 @@ post "/sign-up" do
 end
 
 get "/log-in" do
-
-    # If user is an employee, redirect them to their dashboard
-    redirect_user
-
-
-
-    # if current_user
-    #     redirect "customer-dashboard"
-    # end
-    
     erb :log_in
 end
 
 post "/log-in" do
-    @customer = Customer.where(Email: params.fetch("email", "")).first
-    puts @customer
 
-    if @customer && @customer.authenticate(params.fetch("password", ""))
-        puts @customer.CustomerID
-        session["logged_in"] = true
-        session[:customer_id] = @customer.CustomerID
-        redirect "/customer-dashboard"
-    else
-        puts "auth error"
-        @error = "Invalid email or password"
-        erb :login
+    #Find user type of account
+    @user_type = get_user_type(params.fetch("email", ""))
+
+    if @user_type == "customer"
+
+        begin 
+            @customer = Customer.where(Email: params.fetch("email", "")).first
+            @customer.authenticate(params.fetch("password", ""))
+            
+            # Handle deleted/suspended accounts
+            if @customer.AccountStatus == "deleted"
+                raise "Your account has been deleted"
+            elsif @customer.AccountStatus == "suspended"
+                raise "Your account has been suspended"
+            end
+
+            session["logged_in"] = true
+            session[:customer_id] = @customer.CustomerID
+
+            redirect "/customer-dashboard"
+        rescue
+            @error = "Invalid email or password"
+        end
+    elsif @user_type == "employee"
+
+        begin 
+            @employee = Employee.where(Email: params.fetch("email", "")).first
+            ## Authenticate employee
+
+            @role = @employee.Role
+
+            case @role
+            when "Admin"
+                redirect "/admin-dashboard/admin-open-accounts"
+            when "Manager"
+                redirect "/manager-dashboard"
+            when "Barista"
+                redirect "/barista-dashboard"
+            else
+                puts "Error, role is not correct"
+            end
+
+        rescue => e
+            puts e.message
+        end
     end
+
 end
 
 post "/log-out" do
