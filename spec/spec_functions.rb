@@ -44,7 +44,7 @@ def add_test_customer_to_db(
 end
 
 def add_test_employee_to_db(
-  id: nil,
+  employee_id: nil,
   name: "Test",
   email: "test@test.com",
   password: "password",
@@ -56,7 +56,7 @@ def add_test_employee_to_db(
 
   #create an empty employee object
   employee = Employee.new
-  employee.EmployeeID = id if id
+  employee.EmployeeID = employee_id if employee_id
   employee.Name = name
   employee.Email = email
   employee.Password = password
@@ -64,14 +64,14 @@ def add_test_employee_to_db(
   employee.Role = role
   employee.AccountCreationDate = creation_date
   employee.LastLoginTime = last_login
-  #add it to test db
+ 
   employee.save_changes
-  #return 
+
   employee
 end
 
 def add_test_loyalty_to_db(
-  id: nil,
+  loyalty_id: nil,
   customer_id: ,
   discount: 0.00,
   stamp_count: 0
@@ -79,18 +79,18 @@ def add_test_loyalty_to_db(
 
   #create an empty loyalty object
   loyalty = Loyalty.new
-  loyalty.LoyaltyID = id if id
+  loyalty.LoyaltyID = loyalty_id if loyalty_id
   loyalty.CustomerID = customer_id
   loyalty.Discount = discount
   loyalty.StampCount = stamp_count
-  #add it to test db
+  
   loyalty.save_changes
-  #return
+
   loyalty
 end
 
 def add_test_item_to_db(
-  id: nil,
+  item_id: nil,
   item_description: "Test Coffee",
   price: 3.5,
   coffee_type: "Latte",
@@ -102,7 +102,7 @@ def add_test_item_to_db(
 
   #create an empty item object
   item = Item.new
-  item.ItemID = id if id
+  item.ItemID = item_id if item_id
   item.ItemDescription = item_description
   item.Price = price
   item.CoffeeType = coffee_type
@@ -110,15 +110,15 @@ def add_test_item_to_db(
   item.Roastlvl = roastlvl
   item.Origin = origin
   item.Category = category
-  #add to test db
+
   item.save_changes
-  #return
+  
   item
 end
 
 def add_test_order_to_db(
-  customer_id: ,
   order_id: ,
+  customer_id: ,
   order_date: "2026-04-01",
   total_cost: 8.0,
   order_status: "Pending",
@@ -133,13 +133,14 @@ def add_test_order_to_db(
   order.TotalCost = total_cost
   order.OrderStatus = order_status
   order.OrderType = order_type
-  #add it to test db
+
   order.save_changes
-  #return
+ 
   order
 end
 
 def add_test_refund_to_db(
+  refund_id: ,
   order_id: ,
   customer_id: ,
   refund_amount: 8.0,
@@ -150,18 +151,41 @@ def add_test_refund_to_db(
 
   #create an empty refund object
   refund = Refund.new
+  refund.RefundID = refund_id 
   refund.OrderID = order_id
   refund.CustomerID = customer_id
   refund.RefundAmount = refund_amount
   refund.Reason = reason
   refund.RefundStatus = refund_status
   refund.RefundDate = refund_date
-  #add to test db
+ 
   refund.save_changes
-  #return
+
   refund
 end
 
+def add_test_payment_to_db(
+  payment_id: ,
+  order_id: ,
+  order_num: 0,
+  shipping_id: 1,
+  payment_status: "Paid",
+  payment_method: "Card"
+)
+
+#create an empty payment object
+  payment = Payment.new
+  payment.PaymentID = payment_id 
+  payment.OrderID = order_id
+  payment.StoreOrderNumb = order_num
+  payment.ShippingID = shipping_id
+  payment.PaymentStatus = payment_status
+  payment.PaymentMethod = payment_method
+  
+  payment.save_changes
+
+  payment
+end
 
 
 #FOR ACCEPTANCE

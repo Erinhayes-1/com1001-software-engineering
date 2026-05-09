@@ -8,7 +8,7 @@ RSpec.describe Loyalty do
         #seed a loyalty and customer row for each test
         @customer = add_test_customer_to_db
         @loyalty = add_test_loyalty_to_db(
-            id: 1,
+            loyalty_id: 1,
             customer_id: @customer.CustomerID,
             discount: 0.00,
             stamp_count: 3
