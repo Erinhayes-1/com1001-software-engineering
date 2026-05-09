@@ -46,6 +46,7 @@ def add_test_customer_to_db(
 end
 
 def add_test_employee_to_db(
+  employee_id: nil,
   name: "Test",
   email: "test@test.com",
   password: "password",
@@ -57,6 +58,7 @@ def add_test_employee_to_db(
 
   #create an empty employee object
   employee = Employee.new
+  employee.EmployeeID = employee_id if employee_id
   employee.Name = name
   employee.Email = email
   employee.Password = password
@@ -64,15 +66,61 @@ def add_test_employee_to_db(
   employee.Role = role
   employee.AccountCreationDate = creation_date
   employee.LastLoginTime = last_login
-  #add it to test db
+ 
   employee.save_changes
-  #return 
+
   employee
 end
 
-def add_test_order_to_db(
+def add_test_loyalty_to_db(
+  loyalty_id: nil,
   customer_id: ,
+  discount: 0.00,
+  stamp_count: 0
+)
+
+  #create an empty loyalty object
+  loyalty = Loyalty.new
+  loyalty.LoyaltyID = loyalty_id if loyalty_id
+  loyalty.CustomerID = customer_id
+  loyalty.Discount = discount
+  loyalty.StampCount = stamp_count
+  
+  loyalty.save_changes
+
+  loyalty
+end
+
+def add_test_item_to_db(
+  item_id: nil,
+  item_description: "Test Coffee",
+  price: 3.5,
+  coffee_type: "Latte",
+  bean_type: "House Blend",
+  roastlvl: "Medium",
+  origin: "Brazil",
+  category: "Drink"
+)
+
+  #create an empty item object
+  item = Item.new
+  item.ItemID = item_id if item_id
+  item.ItemDescription = item_description
+  item.Price = price
+  item.CoffeeType = coffee_type
+  item.BeanType = bean_type
+  item.Roastlvl = roastlvl
+  item.Origin = origin
+  item.Category = category
+
+  item.save_changes
+  
+  item
+end
+
+def add_test_order_to_db(
   order_id: ,
+  customer_id: ,
   order_date: "2026-04-01",
   total_cost: 8.0,
   order_status: "Pending",
@@ -88,14 +136,14 @@ def add_test_order_to_db(
   order.TotalCost = total_cost
   order.OrderStatus = order_status
   order.OrderType = order_type
-  order.TrackingID = tracking_id
-  #add it to test db
+
   order.save_changes
-  #return
+ 
   order
 end
 
 def add_test_refund_to_db(
+  refund_id: ,
   order_id: ,
   customer_id: ,
   refund_amount: 8.0,
@@ -107,6 +155,7 @@ def add_test_refund_to_db(
 
   #create an empty refund object
   refund = Refund.new
+  refund.RefundID = refund_id 
   refund.OrderID = order_id
   refund.CustomerID = customer_id
   refund.RefundAmount = refund_amount
@@ -116,11 +165,12 @@ def add_test_refund_to_db(
   refund.ExternalTrackID = tracking_id
   #add to test db
   refund.save_changes
-  #return
+
   refund
 end
 
 def add_test_payment_to_db(
+  payment_id: ,
   order_id: ,
   store_order_numb: "ONL-500",
   shipping_id: 7001,
@@ -130,6 +180,7 @@ def add_test_payment_to_db(
 
   #create an empty payment object
   payment = Payment.new
+  paymeny.PaymentID = payment_id
   payment.OrderID = order_id
   payment.StoreOrderNumb = store_order_numb
   payment.PaymentStatus = payment_status
@@ -139,31 +190,6 @@ def add_test_payment_to_db(
   payment.save_changes
   #return
   payment
-end
-
-def add_test_item_to_db(
-  item_description: "Test Coffee",
-  price: 3.5,
-  coffee_type: "Latte",
-  bean_type: "House Blend",
-  roastlvl: "Medium",
-  origin: "Brazil",
-  category: "Drink"
-)
-
-  #create an empty item object
-  item = Item.new
-  item.ItemDescription = item_description
-  item.Price = price
-  item.CoffeeType = coffee_type
-  item.BeanType = bean_type
-  item.Roastlvl = roastlvl
-  item.Origin = origin
-  item.Category = category
-  #add to test db
-  item.save_changes
-  #return
-  item
 end
 
 def add_test_order_item_to_db(
