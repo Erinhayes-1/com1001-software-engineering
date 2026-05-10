@@ -1,4 +1,4 @@
-Rspec.describe Customer do
+RSpec.describe Customer do
 
     before(:each) do
         empty_database
@@ -8,9 +8,9 @@ Rspec.describe Customer do
     describe "Testing .signup function" do 
         let(:valid_params) do
             {
-                name: "TestUser"
-                email: "TestUser@test.com"
-                password: "TestUser"
+                name: "TestUser",
+                email: "TestUser@test.com",
+                password: "TestUser",
                 allergies: "Lactose and Nuts"
             }
         end
@@ -19,7 +19,7 @@ Rspec.describe Customer do
         context "with valid parameters" do
             it "creates a new customer in the database" do
                 expect {
-                    Customer.signup(valid_params)
+                    @customer.signup(valid_params)
                 }.to change(Customer, :count).by(1)
             end
         end
