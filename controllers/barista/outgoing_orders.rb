@@ -48,7 +48,6 @@ end
 #loads the list of online orders on the dashboad
 def load_online_orders
     if params[:order_status_list] && !params[:order_status_list].empty?
-        f filters are selected
         #only orders matching that status are shown
         @online_orders = Order.all.select do |o|
          o.OrderType == 'Online' && o.OrderStatus == params[:order_status_list]

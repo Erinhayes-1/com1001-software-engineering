@@ -155,7 +155,7 @@ def add_test_refund_to_db(
 
   #create an empty refund object
   refund = Refund.new
-  refund.RefundID = refund_id 
+  refund.RefundID = refund_id if refund_id
   refund.OrderID = order_id
   refund.CustomerID = customer_id
   refund.RefundAmount = refund_amount
@@ -266,7 +266,7 @@ def orders_acceptance_tests
   customer = add_test_customer_to_db
 
   #create OrderID 1 for tests
-  Order.create(
+  order = Order.create(
     OrderID: 1,
     CustomerID: customer.CustomerID,
     OrderType: "Online",
@@ -275,11 +275,12 @@ def orders_acceptance_tests
     TrackingID: nil
   )
   #create a payment for OrderID 1
-  Payment.create(
+  payment = Payment.create(
     PaymentID: 1,
     OrderID: 1,
     PaymentStatus: "Paid"
   )
+
 end
 
 def search_acceptance_tests 
