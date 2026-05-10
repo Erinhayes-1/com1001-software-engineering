@@ -45,7 +45,6 @@ RSpec.describe Item do
 
   end
 
-
   # Testing load method
   describe "Testing load method" do
 
