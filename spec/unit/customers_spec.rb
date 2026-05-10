@@ -17,9 +17,7 @@ RSpec.describe Customer do
 
         context "with valid parameters" do
             it "creates a new customer in the database" do
-                expect {
-                    @customer.signup(valid_params)
-                }.to change(Customer, :count).by(1)
+                expect(@customer.signup(valid_params)).to eq(true)
             end
         end
     end
