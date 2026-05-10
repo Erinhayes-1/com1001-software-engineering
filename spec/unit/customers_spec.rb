@@ -8,13 +8,12 @@ RSpec.describe Customer do
     describe "Testing .signup function" do 
         let(:valid_params) do
             {
-                name: "TestUser",
-                email: "TestUser@test.com",
-                password: "TestUser",
-                allergies: "Lactose and Nuts"
+                "name" => "TestUser",
+                "email" => "TestUser@test.com",
+                "password" => "TestUser",
+                "allergies" => "Lactose and Nuts"
             }
         end
-
 
         context "with valid parameters" do
             it "creates a new customer in the database" do

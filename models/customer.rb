@@ -57,10 +57,13 @@ class Customer < Sequel::Model
     @password = params.fetch("password", "").strip
     @allergies = params.fetch("allergies", "").strip
 
+    puts params
+
     if @invalid_form
       @name_error = "Please enter your name" if @name.empty?
       @email_error = "Please enter your email address" if @email.empty?
       @password_error = "Please enter your password" if @password.empty?
+      return
     end
 
     @creation_date = DateTime.now()
