@@ -101,6 +101,40 @@
         <%end%>
         </tbody>
         </table> 
+
+        <h2> Current Stock Levels</h2>
+
+        <table class="orders-table">
+          <thead>
+            <tr>
+              <th> Stock ID</th>
+              <th> Item ID </th>
+              <th> Item Name </th>
+              <th> Stock Num </th>
+              <th> Low Threshold</th>
+              <th> Needs Restock?</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            <% @stocks.each do |s| %>
+              <tr>
+                <td>#<%= s.StockID %></td>
+                <td>#<%= s.ItemID%></td>
+                <td><%= s.item.ItemDescription %></td>
+                <td><%= s.StockNum %></td>
+                <td><%= s.LowThreshold %></td>
+                <td>
+                  <% if s.low? %>
+                    <span style="color:red;">Yes</span>
+                  <% else %>
+                    <span style="color:green;">No</span>
+                  <% end %>
+                </td>
+              </tr>
+            <%end%>
+          </tbody>
+        </table>
         </div>
       </main>
     </body>
