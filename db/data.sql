@@ -39,29 +39,29 @@ INSERT INTO Items Values(204,'Double-shot of coffee',2.50,'Espresso','House Blen
 INSERT INTO Items Values(205,'Chocolate Latte',4.20,'Mocha','House Blend','Medium-Dark','Brazil & Columbia','Drink');
 
 -- Orders data -- 
--- Format: (OrderID, CustomerID, Time (and date), TotalCost, OrderStatus, OrderType, TrackingID
+-- Format: (OrderID, CustomerID, Time (and date), TotalCost, OrderStatus, OrderType, TrackingID, DiscountApplied (5 pound loyalty credit)
 -- First 10, Online Orders --
-INSERT INTO Orders VALUES(500,1,'2026-03-14 08:06:22', 12.50 , 'Delivered','Online', 60000); -- 1x Ethiopian Beans
-INSERT INTO Orders VALUES(501,2,'2026-03-14 08:30:00', 25.00, 'Delivered','Online', 60001); -- 2x Ethiopian Beans
-INSERT INTO Orders VALUES(502,3,'2026-03-14 10:30:50', 15.00, 'To Fulfil','Online', NULL); -- 1x Arabic Beans
-INSERT INTO Orders VALUES(503,4,'2026-03-15 12:30:04', 30.00, 'Shipped','Online', 60003); -- 2x Arabic Beans
-INSERT INTO Orders VALUES(504,5,'2026-03-15 13:48:09', 18.25, 'In Transit','Online', 60004); -- 1x Sumatran Beans
-INSERT INTO Orders VALUES(505,6,'2026-03-16 14:04:18', 36.50, 'Out For Delivery','Online', 60005); -- 2x Sumatran Beans
-INSERT INTO Orders VALUES(506,7,'2026-03-17 16:26:45', 14.00, 'In Transit','Online', 60006); -- 1x Brazilian Beans
-INSERT INTO Orders VALUES(507,8,'2026-03-17 17:53:34', 28.00, 'To Fulfil','Online', NULL); -- 2x Brazilian Beans
-INSERT INTO Orders VALUES(508,9,'2026-03-20 19:41:08', 25.00, 'To Fulfil','Online', NULL); -- 2x Ethiopian Beans
-INSERT INTO Orders VALUES(509,10,'2026-03-23 20:19:53', 15.00, 'Shipped','Online', 60009); -- 1x Arabic Beans
+INSERT INTO Orders VALUES(500,1,'2026-03-14 08:06:22', 12.50 , 'Delivered','Online', 60000, false); -- 1x Ethiopian Beans
+INSERT INTO Orders VALUES(501,2,'2026-03-14 08:30:00', 25.00, 'Delivered','Online', 60001, false); -- 2x Ethiopian Beans
+INSERT INTO Orders VALUES(502,3,'2026-03-14 10:30:50', 15.00, 'To Fulfil','Online', NULL, false); -- 1x Arabic Beans
+INSERT INTO Orders VALUES(503,4,'2026-03-15 12:30:04', 30.00, 'Shipped','Online', 60003, false); -- 2x Arabic Beans
+INSERT INTO Orders VALUES(504,5,'2026-03-15 13:48:09', 18.25, 'In Transit','Online', 60004, false); -- 1x Sumatran Beans
+INSERT INTO Orders VALUES(505,6,'2026-03-16 14:04:18', 36.50, 'Out For Delivery','Online', 60005, false); -- 2x Sumatran Beans
+INSERT INTO Orders VALUES(506,7,'2026-03-17 16:26:45', 14.00, 'In Transit','Online', 60006, false); -- 1x Brazilian Beans
+INSERT INTO Orders VALUES(507,8,'2026-03-17 17:53:34', 28.00, 'To Fulfil','Online', NULL, false); -- 2x Brazilian Beans
+INSERT INTO Orders VALUES(508,9,'2026-03-20 19:41:08', 25.00, 'To Fulfil','Online', NULL, false); -- 2x Ethiopian Beans
+INSERT INTO Orders VALUES(509,10,'2026-03-23 20:19:53', 15.00, 'Shipped','Online', 60009, false); -- 1x Arabic Beans
 -- In-Store Only, Non-Refundable, NULL for orders where account has not been made --
-INSERT INTO Orders VALUES(600, 11, datetime('now','-14 minutes'), 3.50,'Completed','In-Store', NULL);  -- 1x Flat white
-INSERT INTO Orders VALUES(601, NULL, datetime('now','+20 minutes'), 3.80,'Completed', 'In-Store', NULL); -- 1x Cappucino
-INSERT INTO Orders VALUES(602, 12, datetime('now','+34 minutes'), 7.60,'Completed', 'In-Store', NULL); -- 2x Lattes
-INSERT INTO Orders VALUES(603, NULL, datetime('now','+3 minutes'), 2.50,'Completed', 'In-Store', NULL); -- 1x Espresso
-INSERT INTO Orders VALUES(604, 13, datetime('now','+1 minutes'), 3.50,'Completed', 'In-Store', NULL); -- 1x Flat White
-INSERT INTO Orders VALUES(605, 14, datetime('now','+1 hour'), 4.20,'Completed', 'In-Store', NULL); -- 1x Mocha
-INSERT INTO Orders VALUES(606, NULL, datetime('now','+1 hour','+12 minutes'), 3.80,'Completed', 'In-Store', NULL); -- 1x Cappucino
-INSERT INTO Orders VALUES(607, NULL, datetime('now','+2 hours', '+30 minutes'), 11.40,'Completed', 'In-Store', NULL); -- 3x Cappucinos
-INSERT INTO Orders VALUES(608, 15, datetime('now','+3 hours'), 10.10,'Completed', 'In-Store', NULL); -- 2x Lattes + 1x Mocha
-INSERT INTO Orders VALUES(609, 16, datetime('now','+3 hours', '+5 minutes'), 12.60,'Completed', 'In-Store', NULL); -- 3x Mochas
+INSERT INTO Orders VALUES(600, 11, datetime('now','-14 minutes'), 3.50,'Completed','In-Store', NULL, false);  -- 1x Flat white
+INSERT INTO Orders VALUES(601, NULL, datetime('now','+20 minutes'), 3.80,'Completed', 'In-Store', NULL, false); -- 1x Cappucino
+INSERT INTO Orders VALUES(602, 12, datetime('now','+34 minutes'), 7.60,'Completed', 'In-Store', NULL, true); -- 2x Lattes
+INSERT INTO Orders VALUES(603, NULL, datetime('now','+3 minutes'), 2.50,'Completed', 'In-Store', NULL, false); -- 1x Espresso
+INSERT INTO Orders VALUES(604, 13, datetime('now','+1 minutes'), 3.50,'Completed', 'In-Store', NULL, false); -- 1x Flat White
+INSERT INTO Orders VALUES(605, 14, datetime('now','+1 hour'), 4.20,'Completed', 'In-Store', NULL, false); -- 1x Mocha
+INSERT INTO Orders VALUES(606, NULL, datetime('now','+1 hour','+12 minutes'), 3.80,'Completed', 'In-Store', NULL, false); -- 1x Cappucino
+INSERT INTO Orders VALUES(607, NULL, datetime('now','+2 hours', '+30 minutes'), 11.40,'Completed', 'In-Store', NULL, false); -- 3x Cappucinos
+INSERT INTO Orders VALUES(608, 15, datetime('now','+3 hours'), 10.10,'Completed', 'In-Store', NULL, false); -- 2x Lattes + 1x Mocha
+INSERT INTO Orders VALUES(609, 16, datetime('now','+3 hours', '+5 minutes'), 12.60,'Completed', 'In-Store', NULL, false); -- 3x Mochas
 
 -- OrderItems --
 -- Format: OrderID, ItemID, Quantity, Price --
@@ -97,6 +97,7 @@ INSERT INTO Stocks VALUES (3, 103, 25, 5); -- Sumatran
 INSERT INTO Stocks VALUES (4, 104, 12, 10); -- Brazilian
 
 -- loyalty table --
+-- not all customers have a loyalty account -- 
 -- Format: LoyaltyID, CustomerID, Discount, StampCount
 INSERT INTO Loyalty VALUES (10000001, 1, 0.00, 8);
 INSERT INTO Loyalty VALUES (10000002, 2, 0.00, 3);
@@ -106,6 +107,7 @@ INSERT INTO Loyalty VALUES (10000005, 5, 5.00, 0); -- has £5.00 credit from pre
 INSERT INTO Loyalty VALUES (10000006, 6, 0.00, 2);
 INSERT INTO Loyalty VALUES (10000008, 8, 0.00, 9);
 INSERT INTO Loyalty VALUES (10000009, 9, 0.00, 8);
+INSERT INTO Loyalty VALUES (10000010, 12, 0.00, 0); -- has just used credit
 
 -- payments data --
 -- Format: OrderID, StoreOrderNumb, ShippingID, PaymentStatus, PaymentMethod)

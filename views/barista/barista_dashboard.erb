@@ -43,8 +43,12 @@
               <div class="card-label"> Orders To Fulfil</div>
               <div class="card-value"><%= @outgoing_orders.count%></div>
             </div>
+            <div class="dashboard-card">
+              <div class="card-label">Free Cofees redeemed</div>
+              <div class="card-value"><%=@total_free_coffees%></div>
+            </div>
           </div>
-        
+       
         <h2> All In-store Orders (<%=@instore_orders.count%>) </h2>
   
         <table class="orders-table">
@@ -57,7 +61,8 @@
             <th> Payment Method </th>
             <th> Quantity </th>
             <th> Order Date </th>
-           <th> Total Cost </th>
+            <th> Total Cost </th>
+            <th> Coffee Redeemed? </th>
           </tr>
         </thead>
         <tbody>
@@ -88,6 +93,9 @@
           </td>
           <td>
               £<%=order.TotalCost%>
+          </td>
+          <td>
+              <%=order.DiscountApplied%>
           </td>
         </tr>
         <%end%>

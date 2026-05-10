@@ -39,6 +39,7 @@ CREATE TABLE Orders (
   OrderStatus TEXT,
   OrderType TEXT,
   TrackingID Integer,
+  DiscountApplied BOOLEAN,
   FOREIGN KEY (CustomerID) REFERENCES Customers(CustomerID)
 );
 
