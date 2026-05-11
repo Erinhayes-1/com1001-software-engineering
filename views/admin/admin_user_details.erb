@@ -12,6 +12,15 @@
           <div class="user-info">
               <a href="/admin-dashboard" class="submit-button" id="back-button">←</a>
               <p class="card" id="user-information-cards"><b>Username: </b> <%=@selected_account.Name%></p>
+
+              <%if get_account_type(@selected_account) == "employee"%>
+                <p class="card" id="user-information-cards"><b>ID: </b> <%=@selected_account.EmployeeID%></p>
+                <p class="card" id="user-information-cards"><b>Account type: </b> <%=@selected_account.Role%></p>
+              <%elsif get_account_type(@selected_account) == "customer"%>
+                <p class="card" id="user-information-cards"><b>ID: </b> <%=@selected_account.CustomerID%></p>
+                <p class="card" id="user-information-cards"><b>Account type: </b> Customer</p>
+              <%end%>
+
               <p class="card" id="user-information-cards"><b>Email: </b> <%=@selected_account.Email%></p>
               <p class="card" id="user-information-cards"><b>Account Status: </b> <%=@selected_account.AccountStatus%></p>
               <p class="card" id="user-information-cards"><b>Last Login: </b> <%="#{@selected_account.LastLoginTime.to_date} at #{@selected_account.LastLoginTime.strftime("%H:%M")}"%></p>
