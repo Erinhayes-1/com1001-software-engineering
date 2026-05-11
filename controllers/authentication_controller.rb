@@ -71,6 +71,7 @@ post "/log-in" do
         end
     elsif @user_type == "employee"
 
+        puts "employee"
         begin 
             @employee = Employee.where(Email: params.fetch("email", "")).first
             ## Authenticate employee
@@ -89,10 +90,11 @@ post "/log-in" do
             end
 
         rescue => e
-            puts e.message
+            @error = "Invalid details, please try again"
         end
     end
 
+    erb :log_in
 end
 
 post "/log-out" do
