@@ -35,8 +35,8 @@ INSERT INTO Items Values(104,'Brazilian Sul de Minas 250g',14.00,'Whole Bean','A
 INSERT INTO Items Values(201,'Coffee and steamed milk',3.50,'Flat White','House Blend','Medium-Dark','Brazil & Columbia','Drink');
 INSERT INTO Items Values(202,'Coffee, steamed milk and intensely frothy',3.80,'Cappucino','House Blend','Medium-Dark','Brazil & Columbia','Drink');
 INSERT INTO Items Values(203,'Coffee, steamed milk and a small layer of foam',3.80,'Latte','House Blend','Medium-Dark','Brazil & Columbia','Drink');
-INSERT INTO Items Values(204,'Double-shot of coffee',2.50,'Espresso','House Blend','Medium-Dark','Brazil & Columbia','Drink');
-INSERT INTO Items Values(205,'Chocolate Latte',4.20,'Mocha','House Blend','Medium-Dark','Brazil & Columbia','Drink');
+INSERT INTO Items Values(204,'Double-shot of coffee',2.50,'Americano','House Blend','Medium-Dark','Brazil & Columbia','Drink');
+INSERT INTO Items Values(205,'Spanish coffee',4.20,'Cortado','House Blend','Medium-Dark','Brazil & Columbia','Drink');
 
 -- Orders data -- 
 -- Format: (OrderID, CustomerID, Time (and date), TotalCost, OrderStatus, OrderType, TrackingID, DiscountApplied (5 pound loyalty credit)
@@ -80,14 +80,14 @@ INSERT INTO OrderItems VALUES(509,102,1,15.00); -- 1x Arabic Beans
 INSERT INTO OrderItems VALUES(600,201,1,3.50); -- 1x Flat White
 INSERT INTO OrderItems VALUES(601,202,1,3.80); -- 1x Cappucino
 INSERT INTO OrderItems VALUES(602,203,2,3.80); -- 2x Lattes
-INSERT INTO OrderItems VALUES(603,204,1,2.50); -- 1x Espresso
+INSERT INTO OrderItems VALUES(603,204,1,2.50); -- 1x Americano
 INSERT INTO OrderItems VALUES(604,201,1,3.50); -- 1x Flat White
 INSERT INTO OrderItems VALUES(605,205,1,4.20); -- 1x Mocha
 INSERT INTO OrderItems VALUES(606,202,1,3.80); -- 1x Cappucino
 INSERT INTO OrderItems VALUES(607,202,3,3.80); -- 3x Cappucinos
 INSERT INTO OrderItems VALUES(608,203,2,3.80); -- 2x Lattes (mixed order)
-INSERT INTO OrderItems VALUES(608,205,1,4.20); -- 1x Mocha (mixed order)
-INSERT INTO OrderItems VALUES(609,205,3,4.20); -- 3x Mochas
+INSERT INTO OrderItems VALUES(608,205,1,4.20); -- 1x Cortado (mixed order)
+INSERT INTO OrderItems VALUES(609,205,3,4.20); -- 3x Cortado
 
 -- Stock --
 -- Format: StockID, ItemID, StockNum, LowThreshold

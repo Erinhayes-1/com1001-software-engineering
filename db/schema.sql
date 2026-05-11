@@ -92,6 +92,7 @@ CREATE TABLE Refunds (
   FOREIGN KEY (CustomerID) REFERENCES Customers(CustomerID)
 );
 
+
 CREATE TABLE Accessibility (
   AccessID INTEGER PRIMARY KEY,
   CustomerID INTEGER,
