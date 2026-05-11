@@ -46,6 +46,14 @@ get "/reset-password" do
   redirect "/admin-user-detail-page?account_type=#{session[:account_type]}"
 end
 
+get "/view-manager" do
+  redirect "/manager-dashboard"
+end
+
+get "/view-barista" do
+  redirect "/barista-dashboard"
+end
+
 # Helpers
 def setup_user_detail
   if !@selected_account_id.empty?
