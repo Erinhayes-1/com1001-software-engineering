@@ -1,4 +1,8 @@
 get "/sign-up" do
+    puts "get sign up: "
+    puts session["logged_in"]
+    puts session[:user_id]
+
     if current_user
         redirect "/customer-dashboard"
     end
@@ -7,6 +11,10 @@ get "/sign-up" do
 end
 
 post "/sign-up" do
+    puts "post sign up: "
+    puts session["logged_in"]
+    puts session[:user_id]
+
     # Check if the user has an account already
     @customers = Customer.where(Email: params.fetch("email", ""))
     
@@ -25,10 +33,18 @@ post "/sign-up" do
 end
 
 get "/log-in" do
+    puts "get log in: "
+    puts session["logged_in"]
+    puts session[:user_id]
+
     erb :log_in
 end
 
 post "/log-in" do
+
+    puts "post log in: "
+    puts session["logged_in"]
+    puts session[:user_id]
 
     #Find user type of account
     @user_type = get_user_type(params.fetch("email", ""))
@@ -47,7 +63,7 @@ post "/log-in" do
             end
 
             session["logged_in"] = true
-            session[:customer_id] = @customer.CustomerID
+            session[:user_id] = @customer.CustomerID
 
             redirect "/customer-dashboard"
         rescue
