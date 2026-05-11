@@ -48,7 +48,7 @@ class Customer < Sequel::Model
   end
 
   def signup(params)
-    @invalid_form = params.include?(nil)
+    invalid_form = params.include?(nil)
 
     name = params.fetch("name", "").strip
     email = params.fetch("email", "").strip
@@ -57,31 +57,30 @@ class Customer < Sequel::Model
 
     return false if set_errors(name, email, password)
 
-    date = DateTime.now()
     encrypted_password = Customer.encrypt_password(password)
 
-    self.set_fields(name, email, password, id, encrypted_password, date, allergies)
-
+    self.set_fields(name, email, encrypted_password, allergies)
     return true
   end
 
-  def set_errors(name, email, password)
-    if @invalid_form
-      @name_error = "Please enter your name" if @name.empty?
-      @email_error = "Please enter your email address" if @email.empty?
-      @password_error = "Please enter your password" if @password.empty?
+  def set_errors(name, email, password, invalid_form)
+    if invalid_form
+      @name_error = "Please enter your name" if name.nil? || name.empty?
+      @email_error = "Please enter your email address" if email.nil? || email.empty?
+      @password_error = "Please enter your password" if password.nil? || password.empty?
       return true
     end
+    return false
   end
 
-  def set_fields(name, email, password, id, encrypted_password, date, allergies)
-    self.Name = name
-    self.Email = email
-    self.Password = encrypted_password
-    self.AccountCreationDate = date
+  def set_fields(name, email, encrypted_password, allergies)
+    self.Name = name unless name.nil? || name.strip.empty?
+    self.Email = email unless email.nil? || email.strip.empty?
+    self.Password = encrypted_password unless encrypted_password.nil? || encrypted_password.strip.empty?
+    self.AccountCreationDate = DateTime.now()
     self.AccountStatus = "open"
-    self.LastLoginTime = date
-    self.Allergies = allergies
+    self.LastLoginTime = DateTime.now()
+    self.Allergies = allergies unless allergies.nil? || allergies.strip.empty?
   end
 
   def login(params)
