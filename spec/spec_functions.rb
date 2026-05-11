@@ -34,7 +34,7 @@ def add_test_customer_to_db(
   customer.CustomerID = id if id
   customer.Name = name
   customer.Email = email
-  customer.Password = BCrypt::Password.create(password)
+  customer.Password = Customer.encrypt_password(password)
   customer.AccountStatus = status
   customer.AccountCreationDate = creation_date
   customer.LastLoginTime = last_login

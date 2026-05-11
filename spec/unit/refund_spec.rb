@@ -22,7 +22,7 @@ RSpec.describe Refund do
 
     context "When refund_id input exists (valid)" do
       it "returns true" do
-        expect(Refund.RefundID_exists?(@refund.RefundID)).to eq(true)
+        expect(Refund.Reid_existsfundID_exists?(@refund.RefundID)).to eq(true)
       end
     end
 
@@ -56,7 +56,7 @@ RSpec.describe Refund do
   # Testing load method
   describe "Testing load method" do
 
-    context "When a refund amount input is given" do
+    context "When only a password is given" do
       it "Correctly sets the refund amount" do
         @refund.load("RefundAmount" => "12.0")
         expect(@refund.RefundAmount).to eq(12.0)

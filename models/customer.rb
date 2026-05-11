@@ -15,6 +15,7 @@ class Customer < Sequel::Model
   include Validation
   extend Validation
 
+  # Change account status methods
   def suspend_account
     self.AccountStatus = "suspended"
   end
@@ -27,9 +28,10 @@ class Customer < Sequel::Model
     self.AccountStatus = "open"
   end
 
+
   def self.id_exists?(id)
     return false if id.nil?
-    return false unless str_digits?(id)
+    return false unless str_digits?(id.to_s)
     return false if Customer[id].nil?
     true
   end
@@ -41,7 +43,7 @@ class Customer < Sequel::Model
   # Checks if the email linked to the customer has an account
   def self.Email_exists?(email)
     return false if email.nil?
-    return false if Customer[email].nil?
+    return false if Customer.where(Email: email).first.nil?
     true
   end
 
