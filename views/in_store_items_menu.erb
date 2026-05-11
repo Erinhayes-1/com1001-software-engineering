@@ -20,152 +20,53 @@
                     <div class="menu-body">
                         <div class="menu-tiles-grid">
 
-                            <div class="menu-tile">
-                                <div class="add-to-cart-button">
-                                    <form method="post" action="/proxy/4567/customer-dashboard/cart/add">
-                                        <input type="hidden" name="item_id" value="201"> 
-                                        <input type="hidden" name="return_to" value="/proxy/4567/customer-dashboard/in-store-item-menu">
-                                        
-                                        <select name="milk_type">
-                                            <option value="Whole">Whole milk</option>
-                                            <option value="Oat">Oat milk</option>
-                                            <option value="Soy">Soy milk</option>
-                                        </select>
-
-                                        <select name="size">
-                                            <option value="Regular">Regular</option>
-                                            <option value="Large">Large</option>
-                                        </select>
-
-                                        <button type="submit"> Add to cart </button>
-                                    </form>
+                            <% if @items.empty? %>
+                                <div class="cart-empty">
+                                    No items currently available.
                                 </div>
+                            <% end %>
 
-                                <form method="post" action="/proxy/4567/customer-dashboard/favourites/toggle">
-                                    <input type="hidden" name="item_id" value="201">
-                                    <input type="hidden" name="return_to" value="/proxy/4567/customer-dashboard/in-store-item-menu">
-                                        <button class="fav-button <%= 'active' if @favourite_item_ids.include?(201) %>"
-                                        type="submit"> 
+                            <% @items.each do |item| %>
 
-                                        ♥ 
-                                        
+                                <div class="menu-tile">
+
+                                    <form method="post" action="/proxy/4567/customer-dashboard/favourites/toggle">
+                                        <input type="hidden" name="item_id" value="<%= item[:ItemID] %>">
+                                        <input type="hidden" name="return_to" value="/proxy/4567/customer-dashboard/in-store-item-menu">
+
+                                        <button
+                                            class="fav-button" <%= 'active' if @favourite_item_ids.include?(item[:ItemID]) %>"
+                                            type="submit">
+                                            ♥
                                         </button>
-                                </form>
-
-                                <div class="menu-tile-name">Flat White</div>
-                                <div class="menu-image flat-white-image"></div>
-                                <div class="menu-tile-description">
-                                    Coffee and steamed milk
-                                </div>
-                            </div>
-
-                            <div class="menu-tile">
-                                <div class="add-to-cart-button">
-                                    <form method="post" action="/proxy/4567/customer-dashboard/cart/add">
-                                        <input type="hidden" name="item_id" value="202">
-                                        <input type="hidden" name="return_to" value="/proxy/4567/customer-dashboard/in-store-item-menu">
-                                        <button type="submit"> Add to cart </button>
                                     </form>
-                                </div>
+
+                                    <div class="menu-tile-name">
+                                        <%= item[:CoffeeType] %>
+                                    </div>
                                 
-                                <form method="post" action="/proxy/4567/customer-dashboard/favourites/toggle">
-                                    <input type="hidden" name="item_id" value="202">
-                                    <input type="hidden" name="return_to" value="/proxy/4567/customer-dashboard/in-store-item-menu">
-                                        <button class="fav-button <%= 'active' if @favourite_item_ids.include?(202) %>"
-                                        type="submit"> 
+                                    <div class="add-to-cart-button">
+                                        <form method="post" action="/proxy/4567/customer-dashboard/cart/add">
+                                            <input type="hidden" name="item_id" value="<%= item[:ItemID] %>">
+                                            <input type="hidden" name="return_to" value="/proxy/4567/customer-dashboard/in-store-item-menu">
 
-                                        ♥ 
-                                        
-                                        </button>
-                                </form>
+                                            <select name="milk_type">
+                                                <option value="Whole">Whole milk</option>
+                                                <option value="Oat">Oat milk</option>
+                                                <option value="Soy">Soy milk</option>
+                                            </select>
 
-                                <div class="menu-tile-name">Cappucino</div>
-                                <a href="#" class="menu-image cappuccino-image"></a>
-                                <div class="menu-tile-description">
-                                    Coffee, steamed milk and intensley frothy
+                                            <select name="size">
+                                                <option value="Regular">Regular</option>
+                                                <option value="Large">Large milk</option>
+                                            </select>
+
+                                            <button type="submit">Add to cart</button>
+                                        </form>        
+                                    </div>
+
                                 </div>
-                            </div>
-
-                            <div class="menu-tile">
-                                <div class="add-to-cart-button">
-                                    <form method="post" action="/proxy/4567/customer-dashboard/cart/add">
-                                        <input type="hidden" name="item_id" value="203">
-                                        <input type="hidden" name="return_to" value="/proxy/4567/customer-dashboard/in-store-item-menu">
-                                        <button type="submit"> Add to cart </button>
-                                    </form>
-                                </div>
-                                
-                                <form method="post" action="/proxy/4567/customer-dashboard/favourites/toggle">
-                                    <input type="hidden" name="item_id" value="203">
-                                    <input type="hidden" name="return_to" value="/proxy/4567/customer-dashboard/in-store-item-menu">
-                                        <button class="fav-button <%= 'active' if @favourite_item_ids.include?(203) %>"
-                                        type="submit"> 
-
-                                        ♥ 
-                                        
-                                        </button>
-                                </form>
-
-                                <div class="menu-tile-name">Latte</div>
-                                <a href="#" class="menu-image latte-image"></a>
-                                <div class="menu-tile-description">
-                                    Coffee, steamed milk and a small layer of foam
-                                </div>
-                            </div>
-
-                            <div class="menu-tile">
-                                <div class="add-to-cart-button">
-                                    <form method="post" action="/proxy/4567/customer-dashboard/cart/add">
-                                        <input type="hidden" name="item_id" value="204">
-                                        <input type="hidden" name="return_to" value="/proxy/4567/customer-dashboard/in-store-item-menu">
-                                        <button type="submit"> Add to cart </button>
-                                    </form>
-                                </div>
-                                
-                                <form method="post" action="/proxy/4567/customer-dashboard/favourites/toggle">
-                                    <input type="hidden" name="item_id" value="204">
-                                    <input type="hidden" name="return_to" value="/proxy/4567/customer-dashboard/in-store-item-menu">
-                                        <button class="fav-button <%= 'active' if @favourite_item_ids.include?(204) %>"
-                                        type="submit"> 
-
-                                        ♥ 
-                                        
-                                        </button>
-                                </form>
-
-                                <div class="menu-tile-name">Espresso</div>
-                                <a href="#" class="menu-image espresso-image"></a>
-                                <div class="menu-tile-description">
-                                    Double-shot of coffee
-                                </div>
-                            </div>
-
-                            <div class="menu-tile">
-                                <div class="add-to-cart-button">
-                                    <form method="post" action="/proxy/4567/customer-dashboard/cart/add">
-                                        <input type="hidden" name="item_id" value="205">
-                                        <input type="hidden" name="return_to" value="/proxy/4567/customer-dashboard/in-store-item-menu">
-                                        <button type="submit"> Add to cart </button>
-                                    </form>
-                                </div>
-                                
-                                <form method="post" action="/proxy/4567/customer-dashboard/favourites/toggle">
-                                    <input type="hidden" name="item_id" value="205">
-                                    <input type="hidden" name="return_to" value="/proxy/4567/customer-dashboard/in-store-item-menu">
-                                        <button class="fav-button <%= 'active' if @favourite_item_ids.include?(205) %>"
-                                        type="submit"> 
-
-                                        ♥ 
-                                        
-                                        </button>
-                                </form>
-
-                                <div class="menu-tile-name"> Mocha </div>
-                                <a href="#" class="menu-image mocha-image"></a>
-                                <div class="menu-tile-description">
-                                    Chocolate Latte
-                                </div>
-                            </div>
+                            <% end %>
 
                         </div>
                     </div>
