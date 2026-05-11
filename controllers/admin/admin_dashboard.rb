@@ -73,10 +73,12 @@ get "/create-employee-account" do
 end
 
 post "/create-employee-account/submit" do
-  account_type = params[:'data-type']
-  username = params[:'data-username']
-  email = params[:'data-email']
-  password = BCrypt::Password("password")
+  account_type = params.fetch("data-type", "").to_s.strip
+  username = params.fetch("data-username", "").to_s.strip
+  email = params.fetch("data-email", "").to_s.strip
+
+  redirect "/create-employee-account" if email.empty? || username.empty? || account_type.empty?
+  password = Employee.encrypt_password("password")
 
   DB[:employees].insert(
     Name: username,
