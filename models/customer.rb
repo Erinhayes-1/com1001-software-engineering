@@ -60,7 +60,7 @@ class Customer < Sequel::Model
       @name_error = "Please enter your name" if @name.empty?
       @email_error = "Please enter your email address" if @email.empty?
       @password_error = "Please enter your password" if @password.empty?
-      return
+      return false
     end
 
     @creation_date = DateTime.now()
