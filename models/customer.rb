@@ -47,7 +47,6 @@ class Customer < Sequel::Model
     return false if Customer[email].nil?
     true
   end
-  
 
   def signup(params)
     @invalid_form = params.include?(nil)
@@ -61,6 +60,7 @@ class Customer < Sequel::Model
       @name_error = "Please enter your name" if @name.empty?
       @email_error = "Please enter your email address" if @email.empty?
       @password_error = "Please enter your password" if @password.empty?
+      return false
     end
 
     @creation_date = DateTime.now()
@@ -79,6 +79,8 @@ class Customer < Sequel::Model
     self.AccountStatus = "open"
     self.LastLoginTime = @creation_date
     self.Allergies = @allergies
+
+    return true
   end
 
   def login(params)
