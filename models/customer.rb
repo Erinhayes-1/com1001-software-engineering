@@ -48,14 +48,16 @@ class Customer < Sequel::Model
   end
 
   def signup(params)
-    invalid_form = params.include?(nil)
+    return false if params.nil? || params.empty?
+    invalid_form = params.include?(nil) || params.include?("")
 
-    name = params.fetch("name", "").strip
-    email = params.fetch("email", "").strip
-    password = params.fetch("password", "").strip
-    allergies = params.fetch("allergies", "").strip
+    name = params.fetch("name", "").to_s.strip
+    email = params.fetch("email", "").to_s.strip
+    password = params.fetch("password", "").to_s.strip
+    allergies = params.fetch("allergies", "").to_s.strip
 
-    return false if set_errors(name, email, password)
+    return false if name.empty? || email.empty? || password.empty?
+    return false if set_errors(name, email, password, invalid_form)
 
     encrypted_password = Customer.encrypt_password(password)
 

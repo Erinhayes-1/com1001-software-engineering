@@ -12,22 +12,46 @@ RSpec.describe Customer do
 
     describe "Testing sign up" do
 
-      # describe "Testing signup method" do 
-      #     let(:valid_params) do
-      #         {
-      #             "name" => "TestUser",
-      #             "email" => "TestUser@test.com",
-      #             "password" => "TestUser",
-      #             "allergies" => "Lactose and Nuts"
-      #         }
-      #     end
+      describe "Testing signup method" do 
 
-      #     context "with valid parameters" do
-      #         it "creates a new customer in the database" do
-      #             expect(@customer.signup(valid_params)).to eq(true)
-      #         end
-      #     end
-      # end
+        context "When params are all empty" do
+          it "Should return false" do
+            expect(@customer.signup(nil)).to eq(false)
+          end
+        end
+
+        context "When one of the params are empty" do
+          it "Should return false and not set any fields" do
+            email = "mail@mail"
+            expect(@customer.signup({"name" => nil, 
+              "email" => email, 
+              "password" => "", 
+              "allergies" => "al"})).to eq(false)
+
+            expect(@customer.Email).to_not eq(email)
+            expect(@customer.Allergies).to_not eq("al")
+          end
+        end
+
+        
+        context "When all parameters are valid" do
+          it "Should return true and not set all fields correctly" do
+            email = "mail@mail"
+            name = "name1"
+            password = "pass1"
+            allergies = "allergies1"
+
+            expect(@customer.signup({"name" => name, 
+              "email" => email, 
+              "password" => password, 
+              "allergies" => allergies})).to eq(true)
+
+            expect(@customer.Name).to eq(name)
+            expect(@customer.Email).to eq(email)
+            expect(@customer.Allergies).to eq(allergies)
+          end
+        end
+      end
 
       describe "Testing set_fields method" do
 
