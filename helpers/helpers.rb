@@ -9,8 +9,6 @@ helpers do
   # This is so that we include useful validation methods
   include Validation
 
-  # ... Add your own helper modules here ...
-
   # Account helper methods for database
   def get_account_type(account)
     if account.is_a?(Customer)
@@ -20,6 +18,7 @@ helpers do
     end
   end
 
+  # Get account id for customer or employee
   def get_id(account)
     if account.is_a?(Customer)
       return account.CustomerID
