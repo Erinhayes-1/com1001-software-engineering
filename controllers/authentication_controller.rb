@@ -94,6 +94,7 @@ post "/log-in" do
 end
 
 post "/log-out" do
+    puts "logging out...."
     session.clear
     redirect '/'
 end
