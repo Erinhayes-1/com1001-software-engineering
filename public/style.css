@@ -180,10 +180,11 @@ body {
     display: grid;
     grid-template-columns: 20% 60% 20%;
     grid-template-rows: 20% 60% 20%;
-    height: 360px;
+    height: 100px;
 
     border-radius: 10px;
-    padding: 20px;
+    padding-top: 20px;
+    padding-bottom: 20px;
     color: #c98a4a;
     background: rgba(255, 248, 240, 0.06);
 }
@@ -237,7 +238,7 @@ body {
     align-items: top;
     justify-content: center;
     text-align: center; 
-    margin-bottom: 50px;
+    margin-bottom: 20px;
 
     font-size: 13px;
     font-weight: 400;
@@ -274,54 +275,9 @@ body {
     background: white(0, 0, 0, 0.7);
 }
 
-.cappuccino-image {
-    background-image: linear-gradient(rgba(15, 12, 10, 0.62), rgba(15, 12, 10, 0.62)),
-        url("images/cappuccino.jpg");
-}
-
-.latte-image {
-    background-image: linear-gradient(rgba(15, 12, 10, 0.62), rgba(15, 12, 10, 0.62)),
-        url("images/latte.png");
-}
-
-.flat-white-image {
-    background-image: linear-gradient(rgba(15, 12, 10, 0.62), rgba(15, 12, 10, 0.62)),
-        url("images/flatwhite.jpg");
-}
-
-.espresso-image {
-    background-image: linear-gradient(rgba(15, 12, 10, 0.62), rgba(15, 12, 10, 0.62)),
-        url("images/espresso.png");
-}
-
-.mocha-image {
-    background-image: linear-gradient(rgba(15, 12, 10, 0.62), rgba(15, 12, 10, 0.62)),
-        url("images/mocha.png");
-}
-
-.ethiopian-image {
-    background-image: linear-gradient(rgba(15, 12, 10, 0.62), rgba(15, 12, 10, 0.62)),
-        url("images/ethiopian.png");
-}
-
-.arabic-image {
-    background-image: linear-gradient(rgba(15, 12, 10, 0.62), rgba(15, 12, 10, 0.62)),
-        url("images/arabic.png");
-}
-
-.sumatran-image {
-    background-image: linear-gradient(rgba(15, 12, 10, 0.62), rgba(15, 12, 10, 0.62)),
-        url("images/sumatran.png");
-}
-
-.brazillian-image {
-    background-image: linear-gradient(rgba(15, 12, 10, 0.62), rgba(15, 12, 10, 0.62)),
-        url("images/brazillian.png");
-}
-
 .add-to-cart-button {
     grid-column: 1 / 4;
-    grid-row: 3 / 4;
+    grid-row: 2 / 3;
 
     position: relative;
     z-index: 20;

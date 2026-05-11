@@ -7,9 +7,15 @@ end
 get "/customer-dashboard/in-store-item-menu" do
   customer_id = 1
 
+  @items = DB[:Items]
+    .where(Category: "Drink")
+    .order(:ItemID)
+    .all
+
   @favourite_item_ids = DB[:Favourites]
   .where(CustomerID: customer_id)
   .select_map(:ItemID)
+  .map(&:to_i)
 
   erb :in_store_items_menu
 end
@@ -17,9 +23,15 @@ end
 get "/customer-dashboard/beans-menu" do
   customer_id = 1
 
+  @items = DB[:Items]
+    .where(Category: "Bean")
+    .order(:ItemID)
+    .all
+
   @favourite_item_ids = DB[:Favourites]
   .where(CustomerID: customer_id)
   .select_map(:ItemID)
+  .map(&:to_i)
 
   erb :beans_menu
 end
@@ -74,15 +86,16 @@ post "/customer-dashboard/cart/add" do
     )
   else
     DB[:OrderItems]
-    .where(OrderID: cart_id, ItemID: item_id)
-    .update(
-      Quantity: existing_cart_item[:Quantity] + 1,
+    .where(
+      OrderID: cart_id, 
+      ItemID: item_id,
       MilkType: milk_type,
       Size: size
     )
     .update(
       Quantity: existing_cart_item[:Quantity] + 1
     )
+    
   end
 
   redirect params[:return_to]
@@ -125,6 +138,7 @@ end
 # favourite item functionality
 post "/customer-dashboard/favourites/toggle" do
   item_id = params[:item_id].to_i
+  puts "fav id: #{item_id}"
   customer_id = 1 # ONLY TEMPORARY, CONFIRM LOGIN IS SETUP THEN CHANGE DONT FORGET MATTHEW
 
   favourite = DB[:Favourites]
