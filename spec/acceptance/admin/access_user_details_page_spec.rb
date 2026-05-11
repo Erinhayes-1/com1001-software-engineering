@@ -11,7 +11,7 @@ RSpec.describe "Checks if an account link is pressed on admin dashboard will cor
       expect(page).to have_content("Account Status: #{customer.AccountStatus}")
       expect(page).to have_content("Last Login: #{customer.LastLoginTime.to_date} at #{customer.LastLoginTime.strftime("%H:%M")}")
       expect(page).to have_content("Account creation date: #{customer.AccountCreationDate.to_date}")
-      expect(page).to have_content("Password: #{customer.Password}")
+      expect(page).to have_content("Password: #{customer.Password.first(10)}")
     end
   end
 
@@ -26,7 +26,7 @@ RSpec.describe "Checks if an account link is pressed on admin dashboard will cor
       expect(page).to have_content("Account Status: #{employee.AccountStatus}")
       expect(page).to have_content("Last Login: #{employee.LastLoginTime.to_date} at #{employee.LastLoginTime.strftime("%H:%M")}")
       expect(page).to have_content("Account creation date: #{employee.AccountCreationDate.to_date}")
-      expect(page).to have_content("Password: #{employee.Password}")
+      expect(page).to have_content("Password: #{employee.Password.first(10)}")
     end
   end
 end
