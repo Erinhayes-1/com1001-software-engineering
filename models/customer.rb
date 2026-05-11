@@ -1,10 +1,7 @@
 require "active_support/all"
 require "bcrypt"
-require "securerandom"
 require "date"
-require "bcrypt"
 require "securerandom"
-require "date"
 
 class Customer < Sequel::Model
   #set primary key
