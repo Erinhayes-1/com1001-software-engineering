@@ -33,11 +33,11 @@
                                 <div class="menu-tile">
 
                                     <form method="post" action="/proxy/4567/customer-dashboard/favourites/toggle">
-                                        <input type="hidden" name="item_id" value="<%=[:ItemID] %>">
+                                        <input type="hidden" name="item_id" value="<%= item[:ItemID] %>">
                                         <input type="hidden" name="return_to" value="/proxy/4567/customer-dashboard/in-store-item-menu">
 
                                         <button
-                                            class="fav-button" <%= 'active' if @favourite_item_ids.include?(item[:ItemID]) %>"
+                                            class="fav-button <%= @favourite_item_ids.include?(item[:ItemID]) ? 'active' : '' %>"
                                             type="submit">
                                             ♥
                                         </button>

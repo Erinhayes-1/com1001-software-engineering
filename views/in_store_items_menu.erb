@@ -35,7 +35,7 @@
                                         <input type="hidden" name="return_to" value="/proxy/4567/customer-dashboard/in-store-item-menu">
 
                                         <button
-                                            class="fav-button" <%= 'active' if @favourite_item_ids.include?(item[:ItemID]) %>"
+                                            class="fav-button <%= @favourite_item_ids.include?(item[:ItemID]) ? 'active' : '' %>"
                                             type="submit">
                                             ♥
                                         </button>
