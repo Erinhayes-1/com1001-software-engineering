@@ -23,7 +23,7 @@ class Employee < Sequel::Model
 
   def self.id_exists?(id)
     return false if id.nil?
-    return false unless str_digits?(id)
+    return false unless str_digits?(id.to_s)
     return false if Employee[id].nil?
     true
   end

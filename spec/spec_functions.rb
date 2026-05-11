@@ -61,7 +61,7 @@ def add_test_employee_to_db(
   employee.EmployeeID = employee_id if employee_id
   employee.Name = name
   employee.Email = email
-  employee.Password = password
+  employee.Password = Employee.encrypt_password(password)
   employee.AccountStatus = status
   employee.Role = role
   employee.AccountCreationDate = creation_date
