@@ -231,12 +231,13 @@ body {
 
 .menu-tile-description {
     grid-column: 2 / 3;
-    grid-row: 3 / 4;
+    grid-row: 2 / 3;
 
     display: flex;
     align-items: top;
     justify-content: center;
     text-align: center; 
+    margin-bottom: 50px;
 
     font-size: 13px;
     font-weight: 400;
