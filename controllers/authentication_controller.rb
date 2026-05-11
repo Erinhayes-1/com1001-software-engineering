@@ -42,10 +42,6 @@ end
 
 post "/log-in" do
 
-    puts "post log in: "
-    puts session["logged_in"]
-    puts session[:user_id]
-
     #Find user type of account
     @user_type = get_user_type(params.fetch("email", ""))
 
