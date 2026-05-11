@@ -1,21 +1,21 @@
 require "active_support/all"
 require "bcrypt"
-require "securerandom"
 require "date"
-require "bcrypt"
 require "securerandom"
-require "date"
 
 class Customer < Sequel::Model
+  #set primary key
+  set_primary_key :CustomerID
+  #a customer has ONE loyalty account
+  one_to_one :loyalty, class: :Loyalty, key: :CustomerID
   set_dataset :Customers
   
-  ENCRYPTION_KEY = OpenSSL::Cipher.new('AES-256-CBC').random_key
-
   ENCRYPTION_KEY = OpenSSL::Cipher.new('AES-256-CBC').random_key
 
   include Validation
   extend Validation
 
+  # Change account status methods
   def suspend_account
     self.AccountStatus = "suspended"
   end
@@ -28,12 +28,14 @@ class Customer < Sequel::Model
     self.AccountStatus = "open"
   end
 
+
   def self.id_exists?(id)
     return false if id.nil?
-    return false unless str_digits?(id)
+    return false unless str_digits?(id.to_s)
     return false if Customer[id].nil?
     true
   end
+  
   def Customer
     puts Email_exists?("test")
   end
@@ -41,10 +43,9 @@ class Customer < Sequel::Model
   # Checks if the email linked to the customer has an account
   def self.Email_exists?(email)
     return false if email.nil?
-    return false if Customer[email].nil?
+    return false if Customer.where(Email: email).first.nil?
     true
   end
-  
 
   def signup(params)
     @invalid_form = params.include?(nil)
@@ -58,6 +59,7 @@ class Customer < Sequel::Model
       @name_error = "Please enter your name" if @name.empty?
       @email_error = "Please enter your email address" if @email.empty?
       @password_error = "Please enter your password" if @password.empty?
+      return false
     end
 
     @creation_date = DateTime.now()
@@ -73,9 +75,11 @@ class Customer < Sequel::Model
     self.Email = @email
     self.Password = @encrypted_password
     self.AccountCreationDate = @creation_date
-    self.AccountStatus = "active"
+    self.AccountStatus = "open"
     self.LastLoginTime = @creation_date
     self.Allergies = @allergies
+
+    return true
   end
 
   def login(params)
@@ -83,8 +87,11 @@ class Customer < Sequel::Model
     @password = params.fetch("password", "").strip
   end
 
-
   def self.encrypt_password(pass)
     return BCrypt::Password.create(pass)
+  end
+
+  def authenticate(password_attempt)
+    BCrypt::Password.new(self.Password) == password_attempt
   end
 end

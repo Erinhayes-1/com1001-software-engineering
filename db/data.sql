@@ -35,33 +35,33 @@ INSERT INTO Items Values(104,'Brazilian Sul de Minas 250g',14.00,'Whole Bean','A
 INSERT INTO Items Values(201,'Coffee and steamed milk',3.50,'Flat White','House Blend','Medium-Dark','Brazil & Columbia','Drink');
 INSERT INTO Items Values(202,'Coffee, steamed milk and intensely frothy',3.80,'Cappucino','House Blend','Medium-Dark','Brazil & Columbia','Drink');
 INSERT INTO Items Values(203,'Coffee, steamed milk and a small layer of foam',3.80,'Latte','House Blend','Medium-Dark','Brazil & Columbia','Drink');
-INSERT INTO Items Values(204,'Double-shot of coffee',2.50,'Espresso','House Blend','Medium-Dark','Brazil & Columbia','Drink');
-INSERT INTO Items Values(205,'Chocolate Latte',4.20,'Mocha','House Blend','Medium-Dark','Brazil & Columbia','Drink');
+INSERT INTO Items Values(204,'Double-shot of coffee',2.50,'Americano','House Blend','Medium-Dark','Brazil & Columbia','Drink');
+INSERT INTO Items Values(205,'Spanish coffee',4.20,'Cortado','House Blend','Medium-Dark','Brazil & Columbia','Drink');
 
 -- Orders data -- 
--- Format: (OrderID, CustomerID, Time (and date), TotalCost, OrderStatus, OrderType, TrackingID
+-- Format: (OrderID, CustomerID, Time (and date), TotalCost, OrderStatus, OrderType, TrackingID, DiscountApplied (5 pound loyalty credit)
 -- First 10, Online Orders --
-INSERT INTO Orders VALUES(500,1,'2026-03-14 08:06:22', 12.50 , 'Delivered','Online', 60000); -- 1x Ethiopian Beans
-INSERT INTO Orders VALUES(501,2,'2026-03-14 08:30:00', 25.00, 'Delivered','Online', 60001); -- 2x Ethiopian Beans
-INSERT INTO Orders VALUES(502,3,'2026-03-14 10:30:50', 15.00, 'To Fulfil','Online', NULL); -- 1x Arabic Beans
-INSERT INTO Orders VALUES(503,4,'2026-03-15 12:30:04', 30.00, 'Shipped','Online', 60003); -- 2x Arabic Beans
-INSERT INTO Orders VALUES(504,5,'2026-03-15 13:48:09', 18.25, 'In Transit','Online', 60004); -- 1x Sumatran Beans
-INSERT INTO Orders VALUES(505,6,'2026-03-16 14:04:18', 36.50, 'Out For Delivery','Online', 60005); -- 2x Sumatran Beans
-INSERT INTO Orders VALUES(506,7,'2026-03-17 16:26:45', 14.00, 'In Transit','Online', 60006); -- 1x Brazilian Beans
-INSERT INTO Orders VALUES(507,8,'2026-03-17 17:53:34', 28.00, 'To Fulfil','Online', NULL); -- 2x Brazilian Beans
-INSERT INTO Orders VALUES(508,9,'2026-03-20 19:41:08', 25.00, 'To Fulfil','Online', NULL); -- 2x Ethiopian Beans
-INSERT INTO Orders VALUES(509,10,'2026-03-23 20:19:53', 15.00, 'Shipped','Online', 60009); -- 1x Arabic Beans
+INSERT INTO Orders VALUES(500,1,'2026-03-14 08:06:22', 12.50 , 'Delivered','Online', 60000, false); -- 1x Ethiopian Beans
+INSERT INTO Orders VALUES(501,2,'2026-03-14 08:30:00', 25.00, 'Delivered','Online', 60001, false); -- 2x Ethiopian Beans
+INSERT INTO Orders VALUES(502,3,'2026-03-14 10:30:50', 15.00, 'To Fulfil','Online', NULL, false); -- 1x Arabic Beans
+INSERT INTO Orders VALUES(503,4,'2026-03-15 12:30:04', 30.00, 'Shipped','Online', 60003, false); -- 2x Arabic Beans
+INSERT INTO Orders VALUES(504,5,'2026-03-15 13:48:09', 18.25, 'In Transit','Online', 60004, false); -- 1x Sumatran Beans
+INSERT INTO Orders VALUES(505,6,'2026-03-16 14:04:18', 36.50, 'Out For Delivery','Online', 60005, false); -- 2x Sumatran Beans
+INSERT INTO Orders VALUES(506,7,'2026-03-17 16:26:45', 14.00, 'In Transit','Online', 60006, false); -- 1x Brazilian Beans
+INSERT INTO Orders VALUES(507,8,'2026-03-17 17:53:34', 28.00, 'To Fulfil','Online', NULL, false); -- 2x Brazilian Beans
+INSERT INTO Orders VALUES(508,9,'2026-03-20 19:41:08', 25.00, 'To Fulfil','Online', NULL, false); -- 2x Ethiopian Beans
+INSERT INTO Orders VALUES(509,10,'2026-03-23 20:19:53', 15.00, 'Shipped','Online', 60009, false); -- 1x Arabic Beans
 -- In-Store Only, Non-Refundable, NULL for orders where account has not been made --
-INSERT INTO Orders VALUES(600, 11, '2026-03-14 09:05:32', 3.50,'Completed','In-Store', NULL);  -- 1x Flat white
-INSERT INTO Orders VALUES(601, NULL, '2026-03-14 09:21:41', 3.80,'Completed', 'In-Store', NULL); -- 1x Cappucino
-INSERT INTO Orders VALUES(602, 12, '2026-03-14 10:45:54', 7.60,'Completed', 'In-Store', NULL); -- 2x Lattes
-INSERT INTO Orders VALUES(603, NULL, '2026-03-14 10:06:35', 2.50,'Completed', 'In-Store', NULL); -- 1x Espresso
-INSERT INTO Orders VALUES(604, 13, '2026-03-14 11:52:07', 3.50,'Completed', 'In-Store', NULL); -- 1x Flat White
-INSERT INTO Orders VALUES(605, 14, '2026-03-14 12:15:47', 4.20,'Completed', 'In-Store', NULL); -- 1x Mocha
-INSERT INTO Orders VALUES(606, NULL, '2026-03-14 13:22:18', 3.80,'Completed', 'In-Store', NULL); -- 1x Cappucino
-INSERT INTO Orders VALUES(607, NULL, '2026-03-14 14:12:37', 11.40,'Completed', 'In-Store', NULL); -- 3x Cappucinos
-INSERT INTO Orders VALUES(608, 15, '2026-03-14 15:55:52', 10.10,'Completed', 'In-Store', NULL); -- 2x Lattes + 1x Mocha
-INSERT INTO Orders VALUES(609, 16, '2026-03-14 16:02:22', 12.60,'Completed', 'In-Store', NULL); -- 3x Mochas
+INSERT INTO Orders VALUES(600, 11, datetime('now','-14 minutes'), 3.50,'Completed','In-Store', NULL, false);  -- 1x Flat white
+INSERT INTO Orders VALUES(601, NULL, datetime('now','+20 minutes'), 3.80,'Completed', 'In-Store', NULL, false); -- 1x Cappucino
+INSERT INTO Orders VALUES(602, 12, datetime('now','+34 minutes'), 7.60,'Completed', 'In-Store', NULL, true); -- 2x Lattes
+INSERT INTO Orders VALUES(603, NULL, datetime('now','+3 minutes'), 2.50,'Completed', 'In-Store', NULL, false); -- 1x Espresso
+INSERT INTO Orders VALUES(604, 13, datetime('now','+1 minutes'), 3.50,'Completed', 'In-Store', NULL, false); -- 1x Flat White
+INSERT INTO Orders VALUES(605, 14, datetime('now','+1 hour'), 4.20,'Completed', 'In-Store', NULL, false); -- 1x Mocha
+INSERT INTO Orders VALUES(606, NULL, datetime('now','+1 hour','+12 minutes'), 3.80,'Completed', 'In-Store', NULL, false); -- 1x Cappucino
+INSERT INTO Orders VALUES(607, NULL, datetime('now','+2 hours', '+30 minutes'), 11.40,'Completed', 'In-Store', NULL, false); -- 3x Cappucinos
+INSERT INTO Orders VALUES(608, 15, datetime('now','+3 hours'), 10.10,'Completed', 'In-Store', NULL, false); -- 2x Lattes + 1x Mocha
+INSERT INTO Orders VALUES(609, 16, datetime('now','+3 hours', '+5 minutes'), 12.60,'Completed', 'In-Store', NULL, false); -- 3x Mochas
 
 -- OrderItems --
 -- Format: OrderID, ItemID, Quantity, Price --
@@ -80,14 +80,14 @@ INSERT INTO OrderItems VALUES(509,102,1,15.00); -- 1x Arabic Beans
 INSERT INTO OrderItems VALUES(600,201,1,3.50); -- 1x Flat White
 INSERT INTO OrderItems VALUES(601,202,1,3.80); -- 1x Cappucino
 INSERT INTO OrderItems VALUES(602,203,2,3.80); -- 2x Lattes
-INSERT INTO OrderItems VALUES(603,204,1,2.50); -- 1x Espresso
+INSERT INTO OrderItems VALUES(603,204,1,2.50); -- 1x Americano
 INSERT INTO OrderItems VALUES(604,201,1,3.50); -- 1x Flat White
 INSERT INTO OrderItems VALUES(605,205,1,4.20); -- 1x Mocha
 INSERT INTO OrderItems VALUES(606,202,1,3.80); -- 1x Cappucino
 INSERT INTO OrderItems VALUES(607,202,3,3.80); -- 3x Cappucinos
 INSERT INTO OrderItems VALUES(608,203,2,3.80); -- 2x Lattes (mixed order)
-INSERT INTO OrderItems VALUES(608,205,1,4.20); -- 1x Mocha (mixed order)
-INSERT INTO OrderItems VALUES(609,205,3,4.20); -- 3x Mochas
+INSERT INTO OrderItems VALUES(608,205,1,4.20); -- 1x Cortado (mixed order)
+INSERT INTO OrderItems VALUES(609,205,3,4.20); -- 3x Cortado
 
 -- Stock --
 -- Format: StockID, ItemID, StockNum, LowThreshold
@@ -97,6 +97,7 @@ INSERT INTO Stocks VALUES (3, 103, 25, 5); -- Sumatran
 INSERT INTO Stocks VALUES (4, 104, 12, 10); -- Brazilian
 
 -- loyalty table --
+-- not all customers have a loyalty account -- 
 -- Format: LoyaltyID, CustomerID, Discount, StampCount
 INSERT INTO Loyalty VALUES (10000001, 1, 0.00, 8);
 INSERT INTO Loyalty VALUES (10000002, 2, 0.00, 3);
@@ -104,34 +105,34 @@ INSERT INTO Loyalty VALUES (10000003, 3, 0.00, 5);
 INSERT INTO Loyalty VALUES (10000004, 4, 0.00, 0);
 INSERT INTO Loyalty VALUES (10000005, 5, 5.00, 0); -- has £5.00 credit from previous stamps
 INSERT INTO Loyalty VALUES (10000006, 6, 0.00, 2);
-INSERT INTO Loyalty VALUES (10000007, 7, 0.00, 0);
 INSERT INTO Loyalty VALUES (10000008, 8, 0.00, 9);
 INSERT INTO Loyalty VALUES (10000009, 9, 0.00, 8);
+INSERT INTO Loyalty VALUES (10000010, 12, 0.00, 0); -- has just used credit
 
 -- payments data --
--- Format: OrderID, StoreOrderNumb, ShippingID, PaymentStatus)
+-- Format: OrderID, StoreOrderNumb, ShippingID, PaymentStatus, PaymentMethod)
 -- Online -- 
-INSERT INTO Payments VALUES (100, 500, 'ONL-500', 7001, 'Paid');
-INSERT INTO Payments VALUES (101, 501, 'ONL-501', 7002, 'Paid');
-INSERT INTO Payments VALUES (102, 502, 'ONL-502', 7003, 'Pending');
-INSERT INTO Payments VALUES (103, 503, 'ONL-503', 7004, 'Paid');
-INSERT INTO Payments VALUES (104, 504, 'ONL-504', 7005, 'Paid');
-INSERT INTO Payments VALUES (105, 505, 'ONL-505', 7006, 'Paid');
-INSERT INTO Payments VALUES (106, 506, 'ONL-506', 7007, 'Paid');
-INSERT INTO Payments VALUES (107, 507, 'ONL-507', 7008, 'Paid');
-INSERT INTO Payments VALUES (108, 508, 'ONL-508', 7009, 'Paid');
-INSERT INTO Payments VALUES (109, 509, 'ONL-509', 7010, 'Paid');
+INSERT INTO Payments VALUES (100, 500, 'ONL-500', 7001, 'Paid','Card');
+INSERT INTO Payments VALUES (101, 501, 'ONL-501', 7002, 'Paid','Card');
+INSERT INTO Payments VALUES (102, 502, 'ONL-502', 7003, 'Pending','Card');
+INSERT INTO Payments VALUES (103, 503, 'ONL-503', 7004, 'Paid','Card');
+INSERT INTO Payments VALUES (104, 504, 'ONL-504', 7005, 'Paid','Card');
+INSERT INTO Payments VALUES (105, 505, 'ONL-505', 7006, 'Paid','Card');
+INSERT INTO Payments VALUES (106, 506, 'ONL-506', 7007, 'Paid','Card');
+INSERT INTO Payments VALUES (107, 507, 'ONL-507', 7008, 'Pay In Store', 'Cash');
+INSERT INTO Payments VALUES (108, 508, 'ONL-508', 7009, 'Paid','Card');
+INSERT INTO Payments VALUES (109, 509, 'ONL-509', 7010, 'Paid','Card');
 -- InStore -- 
-INSERT INTO Payments VALUES(110, 600, 'STR-600', NULL, 'Completed');
-INSERT INTO Payments VALUES(111, 601, 'STR-601', NULL, 'Completed');
-INSERT INTO Payments VALUES(112, 602, 'STR-602', NULL, 'Completed');
-INSERT INTO Payments VALUES(113, 603, 'STR-603', NULL, 'Completed');
-INSERT INTO Payments VALUES(114, 604, 'STR-604', NULL, 'Completed');
-INSERT INTO Payments VALUES(115, 605, 'STR-605', NULL, 'Completed');
-INSERT INTO Payments VALUES(116, 606, 'STR-606', NULL, 'Completed');
-INSERT INTO Payments VALUES(117, 607, 'STR-607', NULL, 'Completed');
-INSERT INTO Payments VALUES(118, 608, 'STR-608', NULL, 'Completed');
-INSERT INTO Payments VALUES(119, 609, 'STR-609', NULL, 'Completed');
+INSERT INTO Payments VALUES(110, 600, 'STR-600', NULL, 'Paid','Card');
+INSERT INTO Payments VALUES(111, 601, 'STR-601', NULL, 'Paid','Cash');
+INSERT INTO Payments VALUES(112, 602, 'STR-602', NULL, 'Paid','Cash');
+INSERT INTO Payments VALUES(113, 603, 'STR-603', NULL, 'Paid','Cash');
+INSERT INTO Payments VALUES(114, 604, 'STR-604', NULL, 'Paid','Card');
+INSERT INTO Payments VALUES(115, 605, 'STR-605', NULL, 'Paid','Cash');
+INSERT INTO Payments VALUES(116, 606, 'STR-606', NULL, 'Paid','Cash');
+INSERT INTO Payments VALUES(117, 607, 'STR-607', NULL, 'Paid','Card');
+INSERT INTO Payments VALUES(118, 608, 'STR-608', NULL, 'Paid','Cash');
+INSERT INTO Payments VALUES(119, 609, 'STR-609', NULL, 'Paid','Card');
 
 -- Refunds data --
 -- Format: RefundID, OrderID, CustomerID, ExternalTrackID, RefundAmount, Reason, RefundStatus, RefundDate

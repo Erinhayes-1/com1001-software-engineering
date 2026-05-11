@@ -32,7 +32,7 @@
 
           <div class="dashboard-cards">
             <div class="dashboard-card">
-              <div class="card-label">Total Revenue</div>
+              <div class="card-label">Total Revenue Today</div>
               <div class="card-value">£<%= @instore_orders.sum(&:TotalCost).round(2)%></div>
             </div>
             <div class="dashboard-card">
@@ -43,8 +43,12 @@
               <div class="card-label"> Orders To Fulfil</div>
               <div class="card-value"><%= @outgoing_orders.count%></div>
             </div>
+            <div class="dashboard-card">
+              <div class="card-label">Free Cofees redeemed</div>
+              <div class="card-value"><%=@total_free_coffees%></div>
+            </div>
           </div>
-        
+       
         <h2> All In-store Orders (<%=@instore_orders.count%>) </h2>
   
         <table class="orders-table">
@@ -54,9 +58,11 @@
             <th> Item ID </th>
             <th> Coffee Type(s) </th>
             <th> Payment ID </th>
+            <th> Payment Method </th>
             <th> Quantity </th>
             <th> Order Date </th>
-           <th> Total Cost </th>
+            <th> Total Cost </th>
+            <th> Coffee Redeemed? </th>
           </tr>
         </thead>
         <tbody>
@@ -74,6 +80,9 @@
           <td>
             #<%= order.payment.PaymentID if order.payment %>
           </td>
+          <td>
+            <%= order.payment.PaymentMethod if order.payment %>
+          </td>
            <td>
             <% order.order_items.each do |orderitem| %>
               <div><%= orderitem.Quantity%>x</div>
@@ -85,10 +94,47 @@
           <td>
               £<%=order.TotalCost%>
           </td>
+          <td>
+              <%=order.DiscountApplied%>
+          </td>
         </tr>
         <%end%>
         </tbody>
         </table> 
+
+        <h2> Current Stock Levels</h2>
+
+        <table class="orders-table">
+          <thead>
+            <tr>
+              <th> Stock ID</th>
+              <th> Item ID </th>
+              <th> Item Name </th>
+              <th> Stock Num </th>
+              <th> Low Threshold</th>
+              <th> Needs Restock?</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            <% @stocks.each do |s| %>
+              <tr>
+                <td>#<%= s.StockID %></td>
+                <td>#<%= s.ItemID%></td>
+                <td><%= s.item.ItemDescription %></td>
+                <td><%= s.StockNum %></td>
+                <td><%= s.LowThreshold %></td>
+                <td>
+                  <% if s.low? %>
+                    <span style="color:red;">Yes</span>
+                  <% else %>
+                    <span style="color:green;">No</span>
+                  <% end %>
+                </td>
+              </tr>
+            <%end%>
+          </tbody>
+        </table>
         </div>
       </main>
     </body>

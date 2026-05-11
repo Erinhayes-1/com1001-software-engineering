@@ -82,6 +82,28 @@ RSpec.describe "Refund Requests Dashboard" do
             end
         end
     end
+
+    context "shared routes" do
+
+        it "sets status to Rejected if refund is expired from the outgoing-orders route" do
+             visit "/outgoing-orders/refund-requests"
+
+            #check expired refunds are Rejected in the database and that there is at least 
+            #one that has been automatically rejected
+            expired_refunds = DB[:Refunds].where(RefundStatus: "Rejected").count
+            expect(expired_refunds).to be > 0
+        end 
+
+
+        it "sets status to Rejected if refund is expired from the customer-search route" do
+             visit "/customer-search/refund-requests"
+
+            #check expired refunds are Rejected in the database and that there is at least 
+            #one that has been automatically rejected
+            expired_refunds = DB[:Refunds].where(RefundStatus: "Rejected").count
+            expect(expired_refunds).to be > 0
+        end 
+    end
 end
             
 

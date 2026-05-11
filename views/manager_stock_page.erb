@@ -7,7 +7,6 @@
         <link rel="stylesheet" href="../barista.css">
     </head>
 
-  <!-- top navigation bar -->
    <body>
       <nav id="nav-bar">
         <div class="nav">
@@ -19,7 +18,7 @@
           <div class="nav-right">
             <ul class="nav-list">
               <li><a href="../outgoing-orders/refund-requests" class="tile">Refund Requests</a></li>
-              <li><a href="../barista-dashboard" class="tile">Main Dashboard</a></li>
+              <li><a href="../manager-dashboard" class="tile">Main Dashboard</a></li>
               <li><a href="../outgoing-orders/customer-search" class ="tile">Customer Search</a></li>
             </ul>
     
@@ -30,119 +29,41 @@
         </div>
       </nav>
 
-    <!-- Headers - Count of how many active orders, filtering dropdown, clear filter button and apply filter button -->
-      <main class="main-barista-dashboard">
-        <div class="content-container">
-            <h2>Outgoing Orders (<%= @online_orders.count%>)</h2>
-              <% if @success_message %>
-                  <br>
-                  <p class="success-message"><%= @success_message%></p>
-                  <br>
-              <%end%>
-              <div class="filter-container">
-                <form method="get" action="">
-                <select name="order_status_list" id="order_status_list" class="filter-dropdown-list">
-                  <option value ="">All</option>
-                  <option value="To Fulfil"<%= 'selected' if params[:order_status_list] == 'To Fulfil' %>>To Fulfil</option>
-                  <option value="Ready to Ship"<%= 'selected' if params[:order_status_list] == 'Ready to Ship' %>>Ready To Ship</option>
-                  <option value="Shipped"<%= 'selected' if params[:order_status_list] == 'Shipped' %>>Shipped</option>
-                  <option value="In Transit"<%= 'selected' if params[:order_status_list] == 'In Transit' %>>In Transit</option>
-                  <option value="Out For Delivery"<%= 'selected' if params[:order_status_list] == 'Out For Delivery' %>>Out For Delivery</option>
-                  <option value="Delivered"<%= 'selected' if params[:order_status_list] == 'Delivered' %>>Delivered</option>
-                </select>
-              <button type="submit" class="apply-filter-btn">Apply Filter</button>
-              </form> <form method="get" action="">
-                <button type="submit" class="clear-filter-btn">Clear</button>
-            </form>
-          </div>
+      <h2> Current Stock Levels</h2>
 
-          <!-- Actual table with information from Orders and Payments database -->
-            <table class="orders-table">
-              <thead>
-                <tr>
-                    <th> Order ID </th>
-                    <th> Item ID </th>
-                    <th> Customer ID </th>
-                    <th> Payment ID </th>
-                    <th> Quantity </th>
-                    <th> Date Ordered</th>
-                    <th> Total Cost </th>
-                    <th> Payment Status </th>
-                    <th> Order Status </th>
-                    <th> Tracking ID </th>
-                </tr>
-              </thead>
-              <tbody>
-                <% @online_orders.each do |order| %>
-                <tr>
-                    <td>#<%=order.OrderID %></td>
-                    <td>
-                      <% order.order_items.each do |orderitem| %>
-                        <div>#<%= orderitem.ItemID%></div>
-                      <%end%>
-                    </td>
-                    <td>#<%=order.CustomerID %></td>
-                    <td>
-                    #<%= order.payment.PaymentID if order.payment %>
-                    </td>
-                     <td>
-                      <% order.order_items.each do |orderitem| %>
-                        <div><%= orderitem.Quantity%>x</div>
-                      <%end%>
-                    </td>
-                    <td>
-                    <%=order.OrderDate.strftime("%d/%m/%Y %H: %M")%>
-                    </td>
-                    <td>
-                    <%=order.TotalCost%>
-                    </td>
-                    <td>
-                      <%= order.payment.PaymentStatus if order.payment %>
-                    </td>
-                    <td>
-                    <!-- Drop down list of all Order Status values for each order -->
-                    <form method="get" action="">
-                      <input type="hidden" name="order_id" value="<%= order.OrderID %>">
-                      <input type="hidden" name="order_status_list" value="<%= params[:order_status_list] %>">
-                      <select name="order_status" class="status-select-list">
+        <table class="orders-table">
+          <thead>
+            <tr>
+              <th> Stock ID</th>
+              <th> Item ID </th>
+              <th> Item Name </th>
+              <th> Stock Num </th>
+              <th> Low Threshold</th>
+              <th> Needs Restock?</th>
+            </tr>
+          </thead>
 
-                      <!-- Baristas are not allowed to change an order to To fulfil as they have tracking IDs -->
-                        <option value="To Fulfil" <%='selected' if order.OrderStatus == 'To Fulfil' %>
-                                                  <%= 'disabled' if order.OrderStatus != 'To Fulfil'%>>
-                          To Fulfil
-                        </option>
-                        <option value="Ready to Ship" <%='selected' if order.OrderStatus == 'Ready to Ship' %>>Ready to Ship</option>
-                        <option value="Shipped" <%='selected' if order.OrderStatus == 'Shipped' %>>Shipped</option>
-                        <option value="In Transit" <%='selected' if order.OrderStatus == 'In Transit' %>>In Transit</option>
-                        <option value="Out For Delivery" <%='selected' if order.OrderStatus == 'Out For Delivery' %>>Out for Delivery</option>
-                        <option value="Delivered" <%='selected' if order.OrderStatus == 'Delivered' %>>Delivered</option>
-                      </select>
-                      <button type="submit" class="apply-btn">Apply</button>
-                    </form>
-                    </td>
-                    <td> 
-                    <!-- if the order has an Order Status of To Fulfil, and has a Payment Status of Paid>
-                        a Barista can generate a unique tracking number and label to be sent to courier -->
-                      <% if order.TrackingID != nil && order.TrackingID != 0 %>
-                        <%= order.TrackingID%>
+          <tbody>
+            <% @stocks.each do |s| %>
+              <tr>
+                <td>#<%= s.StockID %></td>
+                <td>#<%= s.ItemID%></td>
+                <td><%= s.item.ItemDescription %></td>
+                <td><%= s.StockNum %></td>
+                <td><%= s.LowThreshold %></td>
+                <td>
+                  <% if s.low? %>
+                    <span style="color:red;">Yes</span>
+                  <% else %>
+                    <span style="color:green;">No</span>
+                  <% end %>
+                </td>
+              </tr>
+            <%end%>
+          </tbody>
+        </table>
 
-                        <%elsif order.payment && order.payment.PaymentStatus.to_s.strip.downcase == 'paid' %>
-                          <form method="get" action="">
-                            <input type="hidden" name="order_id" value="<%= order.OrderID %>">
-                            <input type="hidden" name="generate_label_trigger" value="true">
-                            <button type="submit" class="apply-btn">Generate Label</button>
-                          </form>
-
-                        <!-- If the Payment Status is not Paid, the Barista cannot generate a label and tracking ID -->
-                        <%else%>
-                          Awaiting Payment 
-                        <%end%>
-                      </td>
-                </tr>
-               <%end%>
-              </tbody>
-            </table>
-        </div>
+    
     </main>
 </body>
 </html>

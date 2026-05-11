@@ -3,10 +3,12 @@
     <head>
         <link rel="stylesheet" href="style.css">
         <link rel="stylesheet" href="admin_style.css">
+        <link rel="stylesheet" href="../admin.css">
         <title> Create Employee Account </title>
     </head>
         <body>
             <div class="page" > 
+                <a href="/admin-dashboard" class="submit-button" id="back-button" style="position: absolute; top: 20px; left: 20px; height: 50px;">←</a>
                 <form class="create-account-form" style="display: flex; flex-direction: column; gap: 20px; width: 300px; transform: translateY(-50px);" method="post" action="/create-employee-account/submit">
                     <label for="AccountSelection">Account type:</label>
                     <select name="data-type">
@@ -16,10 +18,10 @@
                     </select>
                     
                     <label for="email">Email:</label>
-                    <input type="text" name="data-email">
+                    <input type="email" name="data-email" required>
 
                     <label for="username">Username:</label>
-                    <input type="text" name="data-username">
+                    <input type="text" name="data-username" required>
 
                     <p> Default Password is 'password' </p>
 

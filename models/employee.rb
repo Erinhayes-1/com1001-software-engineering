@@ -1,8 +1,12 @@
 require "active_support/all"
+require "bcrypt"
+require "securerandom"
 
 class Employee < Sequel::Model
   include Validation
   extend Validation
+
+  ENCRYPTION_KEY = OpenSSL::Cipher.new('AES-256-CBC').random_key
 
   def suspend_account
     self.AccountStatus = "suspended"
@@ -20,7 +24,17 @@ class Employee < Sequel::Model
   def self.id_exists?(id)
     return false if id.nil?
     return false unless str_digits?(id)
-    return false if Customer[id].nil?
+    return false if Employee[id].nil?
     true
+  end
+
+  # Takes in the employees password and returns the hashed password
+  def self.encrypt_password(password) 
+    return BCrypt::Password.create(password)
+  end
+
+  # Returns true if the user's password attempt was correct
+  def authenticate(password_attempt)
+    BCrypt::Password.new(self.Password) == password_attempt
   end
 end

@@ -15,6 +15,9 @@ get "/manager-dashboard/manager-menu" do
 end
 
 get "/manager-dashboard/manager-stock-page" do
+    @stocks = Stock.all
+
+
     erb :manager_stock_page
 end
 

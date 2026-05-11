@@ -21,12 +21,10 @@ RSpec.describe Order do
     context "OrderID_exists?" do
 
         it "returns true for a valid OrderID in the db" do
-            #verifies a known ID in the db actually exists
             expect(Order.OrderID_exists?(500)).to eq(true)
         end
 
         it "returns false for an ID not in the db" do
-            #verifies an unkown ID does not exist
             expect(Order.OrderID_exists?(1234567)).to eq(false)
         end
 
@@ -47,7 +45,7 @@ RSpec.describe Order do
             expect(@order.OrderType).to eq ("Online")
         end
 
-        it "updates OrderStatys when a param is given" do
+        it "updates OrderStatus when a param is given" do
 
             @order.load("OrderStatus" => "Pending")
             expect(@order.OrderStatus).to eq ("Pending")

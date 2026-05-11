@@ -1,9 +1,12 @@
 get "/sign-up" do
+    if current_user
+        redirect "/customer-dashboard"
+    end
+
     erb :sign_up
 end
 
 post "/sign-up" do
-
     # Check if the user has an account already
     @customers = Customer.where(Email: params.fetch("email", ""))
     
@@ -13,7 +16,6 @@ post "/sign-up" do
 
         @customer.signup(params)
         @customer.save
-
 
         # Redirect user to their dashboard
         redirect '/customer-dashboard'
@@ -27,11 +29,57 @@ get "/log-in" do
 end
 
 post "/log-in" do
-    @customers = Customer.where(Email: params.fetch("email", ""))
 
-    puts @customers[0].email
+    #Find user type of account
+    @user_type = get_user_type(params.fetch("email", ""))
 
-    if @customers
-        puts "customer exists"
+    if @user_type == "customer"
+
+        begin 
+            @customer = Customer.where(Email: params.fetch("email", "")).first
+            @customer.authenticate(params.fetch("password", ""))
+            
+            # Handle deleted/suspended accounts
+            if @customer.AccountStatus == "deleted"
+                raise "Your account has been deleted"
+            elsif @customer.AccountStatus == "suspended"
+                raise "Your account has been suspended"
+            end
+
+            session["logged_in"] = true
+            session[:customer_id] = @customer.CustomerID
+
+            redirect "/customer-dashboard"
+        rescue
+            @error = "Invalid email or password"
+        end
+    elsif @user_type == "employee"
+
+        begin 
+            @employee = Employee.where(Email: params.fetch("email", "")).first
+            ## Authenticate employee
+
+            @role = @employee.Role
+
+            case @role
+            when "Admin"
+                redirect "/admin-dashboard/admin-open-accounts"
+            when "Manager"
+                redirect "/manager-dashboard"
+            when "Barista"
+                redirect "/barista-dashboard"
+            else
+                puts "Error, role is not correct"
+            end
+
+        rescue => e
+            puts e.message
+        end
     end
+
+end
+
+post "/log-out" do
+    session.clear
+    redirect '/'
 end

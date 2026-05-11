@@ -10,6 +10,7 @@ RSpec.describe "Outgoing Orders Dashboard" do
     #empty existing db and call test data
     before(:each) do
         empty_database
+        #seeds known test data (Order ID 1 and Payment ID 1)
         orders_acceptance_tests
     end
 
@@ -70,26 +71,11 @@ RSpec.describe "Outgoing Orders Dashboard" do
 
         after(:each) do
             #reset order after each test so next one starts clean
-            DB[:Orders].where(OrderID: test_order_id)
-                       .update(TrackingID: nil, OrderStatus: 'To Fulfil') if test_order_id
-        end
-
-        #helper to find an order that has payment status paid and no tracking id
-        let(:test_order_id) do
-            #find the first order matching these requirements
-            order = DB[:Orders].join(:Payments, OrderID: :OrderID)
-                       .where(Sequel[:Orders][:OrderType] => 'Online')
-                       .where(Sequel[:Orders][:TrackingID] => nil)
-                       .where(Sequel[:Payments][:PaymentStatus] => 'Paid')
-                       .select(Sequel[:Orders][:OrderID])
-                       .first
-            order[:OrderID] if order  
-        end
-                        
+            DB[:Orders].where(OrderID: 1)
+                       .update(TrackingID: nil, OrderStatus: 'To Fulfil')
+        end           
 
         it "shows the Generate Label button when payment status is paid and tracking id is NULL" do
-            #identify order to use
-            pending "No eligible orders found" unless test_order_id
 
             visit "/barista-dashboard/outgoing-orders"
 
@@ -99,35 +85,54 @@ RSpec.describe "Outgoing Orders Dashboard" do
 
         #when label is clicked it should generate a tracking number
         it "generates a unique 5 digit tracking ID" do
-            pending "No eligible orders found" unless test_order_id
 
             #trigger label generation
-            visit "/barista-dashboard/outgoing-orders?generate_label_trigger=true&order_id=#{test_order_id}"
+            visit "/barista-dashboard/outgoing-orders?generate_label_trigger=true&order_id=1}"
 
-            updated = DB[:Orders].where(OrderID: test_order_id).first 
+            updated = DB[:Orders].where(OrderID: 1).first 
             #verify the tracking ID is between specified range
             expect(updated[:TrackingID]).to be_between(60009,61000)
         end
 
         #when tracking ID is created, it automatically changes status to ready to ship
         it "updates order status to Ready To Ship" do
-            pending "No eligible orders found" unless test_order_id
 
-            visit "/barista-dashboard/outgoing-orders?generate_label_trigger=true&order_id=#{test_order_id}"
+            visit "/barista-dashboard/outgoing-orders?generate_label_trigger=true&order_id=1}"
 
-            updated =  DB[:Orders].where(OrderID: test_order_id).first 
+            updated =  DB[:Orders].where(OrderID: 1).first 
             #verify the status has changed
             expect(updated[:OrderStatus]).to eq("Ready to Ship")
         end
 
         it "shows success message after label is generated" do
-            pending "No eligible orders found" unless test_order_id
 
-            visit "/barista-dashboard/outgoing-orders?generate_label_trigger=true&order_id=#{test_order_id}"
+            visit "/barista-dashboard/outgoing-orders?generate_label_trigger=true&order_id=1}"
 
             #verify success message with key words
             expect(page).to have_content "Label generated"
             expect(page).to have_content "notified"
+        end
+    end
+
+    context "shared routes" do
+        it "generates a tracking ID from the refund-requests route" do
+
+            #trigger label generation
+            visit "/refund-requests/outgoing-orders?generate_label_trigger=true&order_id=1}"
+
+            updated = DB[:Orders].where(OrderID: 1).first 
+            #verify the tracking ID is between specified range
+            expect(updated[:TrackingID]).to be_between(60009,61000)
+        end
+
+         it "generates a tracking ID from the customer-search route" do
+
+            #trigger label generation
+            visit "/customer-search/outgoing-orders?generate_label_trigger=true&order_id=1}"
+
+            updated = DB[:Orders].where(OrderID: 1).first 
+            #verify the tracking ID is between specified range
+            expect(updated[:TrackingID]).to be_between(60009,61000)
         end
     end
 end

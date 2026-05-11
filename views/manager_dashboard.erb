@@ -4,15 +4,16 @@
         <meta charset="UTF-8">
         <title> Manager Dashboard </title>
         <link rel="stylesheet" href="style.css">
-        <link rel="stylesheet" href="manager.css">
+        <link rel="stylesheet" href="barista.css">
     </head>
 
    <body>
    
-      <nav id="nav-bar">
-        <header class ="brand"> 
+    <nav id="nav-bar">
+      <div class="nav">
+        <header class ="brand">
         <a href="landing-page">
-        Badly Brewed Coffee </a>
+          Badly Brewed Coffee </a> 
         </header>
       
         <div class="nav-right">
@@ -23,15 +24,13 @@
             <li><a href="manager-dashboard/manager-account-details" class ="tile">Account</a></li>
           </ul>
         
-    
+        <div class="bar-area-date">
+            Logged in: <%=Time.now.strftime("%B %d %Y") %>
+          </div>
+        </div> </div> </nav>
           
         </div>
       </nav>
-
-    <main class="main-barista-dashboard">
-    <h3> Welcome, Manager </h3>
-    <p>Date: <%=Time.now.strftime("%B %d %Y") %></p>
-    </main>
  
 </body>
 </html>

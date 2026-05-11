@@ -1,3 +1,5 @@
+require 'bcrypt'
+
 get "/admin-dashboard" do
   session[:reset_password] = false
   if session[:selected_tab] == "open"
@@ -58,16 +60,12 @@ get '/admin-dashboard/order-search' do
   @search_term = search_term
 
   if search_term && !search_term.empty?
-    @results = Order.where(OrderID: search_term).all 
+    @results = Order.where(OrderID: search_term)
   else
-    @results = []
+    @results = Order.all
   end
 
   erb :'admin/admin_view_orders'
-end
-
-get "/admin-log-details" do
-  erb :"admin/admin_log_details"
 end
 
 get "/create-employee-account" do
@@ -78,20 +76,30 @@ post "/create-employee-account/submit" do
   account_type = params[:'data-type']
   username = params[:'data-username']
   email = params[:'data-email']
-  password = "password"
+  password = BCrypt::Password("password")
 
   DB[:employees].insert(
     Name: username,
     Email: email,
     Password: password,
     Role: account_type,
-    AccountCreationDate: Date.current,
+    AccountCreationDate: Time.now,
     AccountStatus: "open",
     LastLoginTime: Time.now
   )
 
   redirect "/admin-dashboard"
 end
+
+post "/admin/orders/update" do
+  total_cost = params[:'TotalCostData']
+  order_status = params[:'OrderStatusData']
+  order_ID = params[:'order_id_data']
+
+  Order[order_ID].update(TotalCost: total_cost, OrderStatus: order_status)
+  
+  redirect "/admin-dashboard/order-search"
+end 
 
 get "/admin-orders" do
   erb :"admin/admin_view_orders"
@@ -126,9 +134,6 @@ post "/filter-accounts" do
     end
     erb :"admin/admin_dashboard"
 end
-
-# post "sort-accounts" do
-# end
 
 get "/suspend" do
   id = params.fetch("id","").strip

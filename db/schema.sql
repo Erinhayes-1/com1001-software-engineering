@@ -39,6 +39,7 @@ CREATE TABLE Orders (
   OrderStatus TEXT,
   OrderType TEXT,
   TrackingID Integer,
+  DiscountApplied BOOLEAN,
   FOREIGN KEY (CustomerID) REFERENCES Customers(CustomerID)
 );
 
@@ -74,6 +75,7 @@ CREATE TABLE Payments (
   StoreOrderNumb TEXT,
   ShippingID INTEGER,
   PaymentStatus TEXT,
+  PaymentMethod TEXT,
   FOREIGN KEY (OrderID) REFERENCES Orders(OrderID)
 );
 
@@ -89,6 +91,7 @@ CREATE TABLE Refunds (
   FOREIGN KEY (OrderID) REFERENCES Orders(OrderID),
   FOREIGN KEY (CustomerID) REFERENCES Customers(CustomerID)
 );
+
 
 CREATE TABLE Accessibility (
   AccessID INTEGER PRIMARY KEY,
