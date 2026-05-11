@@ -1,28 +1,141 @@
 # Unit tests for customer model
+require "active_support/all"
+
 RSpec.describe Customer do
 
     before(:each) do
         empty_database
         @password = "pass"
-        @customer = add_test_customer_to_db(status: "open", password: @password)
+        @email = "mail.mail"
+        @customer = add_test_customer_to_db(status: "open", password: @password, email: @email, status: "deleted")
     end
 
-    # describe "Testing .signup function" do 
-    #     let(:valid_params) do
-    #         {
-    #             "name" => "TestUser",
-    #             "email" => "TestUser@test.com",
-    #             "password" => "TestUser",
-    #             "allergies" => "Lactose and Nuts"
-    #         }
-    #     end
+    describe "Testing sign up" do
 
-    #     context "with valid parameters" do
-    #         it "creates a new customer in the database" do
-    #             expect(@customer.signup(valid_params)).to eq(true)
-    #         end
-    #     end
-    # end
+      # describe "Testing signup method" do 
+      #     let(:valid_params) do
+      #         {
+      #             "name" => "TestUser",
+      #             "email" => "TestUser@test.com",
+      #             "password" => "TestUser",
+      #             "allergies" => "Lactose and Nuts"
+      #         }
+      #     end
+
+      #     context "with valid parameters" do
+      #         it "creates a new customer in the database" do
+      #             expect(@customer.signup(valid_params)).to eq(true)
+      #         end
+      #     end
+      # end
+
+      describe "Testing set_fields method" do
+
+        context "When parameters input are valid" do
+
+          before(:each) do
+            @customer.set_fields("name1", "email1", "encrypt_password1", "allergies1")
+          end
+
+          it "Should correctly set all fields to input parameters" do
+            expect(@customer.Name).to eq("name1")
+            expect(@customer.Email).to eq("email1")
+            expect(@customer.Password).to eq("encrypt_password1")
+            expect(@customer.Allergies).to eq("allergies1")
+          end
+
+         it "Should correctly set the date" do
+            expect(@customer.AccountStatus).to eq("open")
+          end
+
+        end
+
+        context "When parameters are nil" do
+          it "Should not change the fields that are input parameters" do
+            @customer.Allergies = "alergies"
+            @customer.set_fields(nil, nil, nil, nil)
+            expect(@customer.Name).to_not eq(nil)
+            expect(@customer.Email).to_not eq(nil)
+            expect(@customer.Password).to_not eq(nil)
+            expect(@customer.Allergies).to_not eq(nil)
+          end
+        end
+
+        context "When some parameters are empty" do
+          it "Should not change the fields that are input parameters" do
+            @customer.Allergies = "alergies"
+            @customer.set_fields("name1", " ", "pass1", "allergies1")
+            expect(@customer.Name).to eq("name1")
+            expect(@customer.Email).to_not eq(" ")
+            expect(@customer.Email).to eq(@email)
+          end
+        end
+
+      end
+
+
+      describe "Testing set_errors method" do
+
+        context "When parameter inputs are empty and invalid_form is true" do
+          it "Sets the errors to correct string and returns true" do
+            errors = @customer.set_errors("","","", true)
+            expect(errors).to eq(true)
+            expect(@customer.instance_variable_get(:@name_error)).to eq("Please enter your name")
+            expect(@customer.instance_variable_get(:@email_error)).to eq("Please enter your email address")
+            expect(@customer.instance_variable_get(:@password_error)).to eq("Please enter your password")
+          end
+        end
+
+        context "When parameter inputs are empty and invalid_form is false" do
+          it "Should set no errors and return false" do
+            errors = @customer.set_errors("","","", false)
+            expect(errors).to eq(false)
+            expect(@customer.instance_variable_get(:@name_error)).to eq(nil)
+            expect(@customer.instance_variable_get(:@email_error)).to eq(nil)
+            expect(@customer.instance_variable_get(:@password_error)).to eq(nil)
+          end
+        end
+
+        context "When parameter inputs are nil and invalid_form is true" do
+          it "Should set no errors and return false" do
+            errors = @customer.set_errors(nil, nil, nil, true)
+            expect(errors).to eq(true)
+            expect(@customer.instance_variable_get(:@name_error)).to eq("Please enter your name")
+            expect(@customer.instance_variable_get(:@email_error)).to eq("Please enter your email address")
+            expect(@customer.instance_variable_get(:@password_error)).to eq("Please enter your password")
+          end
+        end
+
+        context "When parameters are not empty (invalid_form = true)" do
+          it "Should return true but not set errors" do
+            errors = @customer.set_errors("a","a","a", true)
+            expect(@customer.instance_variable_get(:@name_error)).to eq(nil)
+            expect(@customer.instance_variable_get(:@email_error)).to eq(nil)
+            expect(@customer.instance_variable_get(:@password_error)).to eq(nil)
+          end
+        end
+
+        context "When some parameters are not empty but some are not (invalid_form = true)" do
+          it "Should return true but not set errors" do
+            errors = @customer.set_errors("a","","a", true)
+            expect(@customer.instance_variable_get(:@name_error)).to eq(nil)
+            expect(@customer.instance_variable_get(:@email_error)).to eq("Please enter your email address")
+            expect(@customer.instance_variable_get(:@password_error)).to eq(nil)
+          end
+        end
+
+        context "When some parameters are not nil but some are not (invalid_form = true)" do
+          it "Should return true but not set errors" do
+            errors = @customer.set_errors("a",nil,"a", true)
+            expect(@customer.instance_variable_get(:@name_error)).to eq(nil)
+            expect(@customer.instance_variable_get(:@email_error)).to eq("Please enter your email address")
+            expect(@customer.instance_variable_get(:@password_error)).to eq(nil)
+          end
+        end
+
+      end
+    end
+
 
     describe "Testing change account status methods" do
       
@@ -127,7 +240,7 @@ RSpec.describe Customer do
   describe "Password encryption" do
 
     describe "Tests authenticate method with input password" do
-      
+
       context "When input password is equal to the user password" do
         it "returns true" do
           expect(@customer.authenticate(@password)).to eq(true)
