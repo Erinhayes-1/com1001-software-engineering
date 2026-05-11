@@ -275,51 +275,6 @@ body {
     background: white(0, 0, 0, 0.7);
 }
 
-.cappuccino-image {
-    background-image: linear-gradient(rgba(15, 12, 10, 0.62), rgba(15, 12, 10, 0.62)),
-        url("images/cappuccino.jpg");
-}
-
-.latte-image {
-    background-image: linear-gradient(rgba(15, 12, 10, 0.62), rgba(15, 12, 10, 0.62)),
-        url("images/latte.png");
-}
-
-.flat-white-image {
-    background-image: linear-gradient(rgba(15, 12, 10, 0.62), rgba(15, 12, 10, 0.62)),
-        url("images/flatwhite.jpg");
-}
-
-.espresso-image {
-    background-image: linear-gradient(rgba(15, 12, 10, 0.62), rgba(15, 12, 10, 0.62)),
-        url("images/espresso.png");
-}
-
-.mocha-image {
-    background-image: linear-gradient(rgba(15, 12, 10, 0.62), rgba(15, 12, 10, 0.62)),
-        url("images/mocha.png");
-}
-
-.ethiopian-image {
-    background-image: linear-gradient(rgba(15, 12, 10, 0.62), rgba(15, 12, 10, 0.62)),
-        url("images/ethiopian.png");
-}
-
-.arabic-image {
-    background-image: linear-gradient(rgba(15, 12, 10, 0.62), rgba(15, 12, 10, 0.62)),
-        url("images/arabic.png");
-}
-
-.sumatran-image {
-    background-image: linear-gradient(rgba(15, 12, 10, 0.62), rgba(15, 12, 10, 0.62)),
-        url("images/sumatran.png");
-}
-
-.brazillian-image {
-    background-image: linear-gradient(rgba(15, 12, 10, 0.62), rgba(15, 12, 10, 0.62)),
-        url("images/brazillian.png");
-}
-
 .add-to-cart-button {
     grid-column: 1 / 4;
     grid-row: 2 / 3;
