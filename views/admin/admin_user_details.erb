@@ -24,6 +24,13 @@
                   <a href="" class="submit-button" id="password-reset"><b>✔</b></a>
                 <%end%>
               </div>
+              <%if get_account_type(@selected_account) == "employee" && @selected_account.Role == "Manager"%>
+                <br>
+                <a href="/view-manager" class="submit-button" id="view-manager"><b>View manager account</b></a>
+              <%elsif get_account_type(@selected_account) == "employee" && @selected_account.Role == "Barista"%>
+                <br>
+                <a href="/view-barista" class="submit-button" id="view-barista"><b>View barista account</b></a>
+              <%end%>
           </div>
 
           <div>
@@ -33,12 +40,6 @@
                 <a class="tab-button" <%= 'id="selected-button"' if session[:selected_tab] == 'payments'%> href="/admin-user-detail-page/payments">Payments</a>
                 <a class="tab-button" <%= 'id="selected-button"' if session[:selected_tab] == 'orders'%> href="/admin-user-detail-page/order-logs">Orders</a>
               </div>
-              <%if session[:selected_tab] == "payments"%>
-                <form method="post" action="" class="search-bar-form">
-                  <input type="text" class="search-bar" name="account_search_field" placeholder="Enter Payment Reference ID" value="<%= h @search_term %>">
-                  <input type="submit" value="Search" class="submit-button">
-                </form>
-              <%end%>
               <div class="accounts-div">
                   <div class="card">
                     <%if @logs[session[:selected_tab].to_sym].nil? || @logs[session[:selected_tab].to_sym].empty?%>
