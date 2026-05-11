@@ -225,6 +225,8 @@ body {
 
     background-size: cover;
     background-position: center;
+
+    pointer-events: none;
 }
 
 .menu-tile-description {
@@ -317,50 +319,42 @@ body {
 }
 
 .add-to-cart-button {
-    grid-column: 1 / 2;
+    grid-column: 1 / 4;
     grid-row: 3 / 4;
 
-    display: flex;
-    align-items: flex-end;
-    justify-content: flex-start;
-    padding-left: 2px;
-    padding-bottom: 2px;
+    position: relative;
+    z-index: 20;
+    margin-top: 22px;
 }
 
 .add-to-cart-button form{
     display: flex;
+    justify-content: center;
     align-items: center;
     gap: 6px;
+
+    pointer-events: auto;
 }
 
 .add-to-cart-button select {
-    width: 75px;
-    height: 32px;
-
-    padding: 4px;
-    border-radius: 8px;
-    border: 1px solid #c98a4a;
-
-    background: rgba(15, 12, 10, 0.75);
-    color: #f4eee8;
-
-    font-size: 12px;
+    position: relative;
+    z-index: 21;
+    pointer-events: auto;
 }
 
 .add-to-cart-button button {
-    padding: 2px 3px;
-    border-radius: 8px;
-    border: #241a15;
+    position: relative;
+    z-index: 21;
+    pointer-events: auto;
 
-    font-family: inherit;
-    font-weight: 600;
-    font-size: 12px;
-    line-height: 1;
+    border: none;
+    border-radius: 10px;
 
     background: #c98a4a;
-    color: #1b1410;
+    color: #1a140f;
 
-    box-shadow: 0 2px 3px rgba(0, 0, 0, 0.22);
+    font-weight: 700;
+    font-size: 13px;
 }
 
 .add-to-cart-button button:hover {
@@ -462,7 +456,6 @@ body {
     transform: translateY(-1px);
     background: rgba(255, 248, 240, 0.08);
     box-shadow: 0 12px 28px rgba(0,0,0,0.35);
-    cursor: pointer;
     transition: 0.2s;
 }
 
