@@ -1,0 +1,164 @@
+/* body text */
+:root {
+    --espresso: #1c1008;
+    --roast:  #3d200e;
+    --caramel: #c47f2e;
+    --cream: #f5ead8;
+    --milk: #fdf8f0;
+    --steam:  #fdf8f0;
+
+}
+
+* { 
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: inherit;
+}
+
+body {
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: var(--cream);
+    color: var(--espresso);
+    min-height: 100vh;
+}
+
+body {
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: var(--cream);
+    color: var(--espresso);
+    min-height: 100vh;
+}
+
+/* top nav bar */
+#nav-bar {
+    background: var(--espresso);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 2rem;
+    height: 80px;
+}
+.brand {
+    scale: 0.8;
+}
+
+.brand a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 2rem;
+    height: 40px;
+    text-decoration: none;
+    color: var(--caramel);
+    font-style: inherit;
+    
+
+}
+
+.brand:hover {
+    background: rgba(197, 154, 106, 0.2);
+}
+
+.nav-right {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+}
+
+.nav-list {
+    list-style: none;
+    display: flex;
+    gap: 0.5rem;
+}
+
+.nav-list a.tile {
+    color: var(--steam);
+    font-size: 0.85rem;
+    text-decoration: none;
+    padding: 0.35rem 0.8rem;
+    border: none;
+}
+
+.nav-list a.tile:hover {
+    background: rgba(196,127,46,0.2);
+    color: var(--caramel);
+}
+
+/* Main Content Area */
+.main-dashboard {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: calc(100vh - 80px); /* Centers card vertically */
+    padding: 2rem;
+}
+
+.content-container {
+    width: 100%;
+    max-width: 800px;
+}
+
+/* The Hero Card */
+.hero-section {
+    background: var(--milk);
+    border: 1px solid rgba(196, 127, 46, 0.3);
+    border-radius: 15px;
+    padding: 4rem 3rem;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(28, 16, 8, 0.1);
+}
+
+.card-label {
+    color: var(--caramel);
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 1rem;
+}
+
+.card-value {
+    font-family: Georgia, serif;
+    font-size: 3.5rem;
+    color: var(--espresso);
+    line-height: 1.2;
+    margin-bottom: 1.5rem;
+}
+
+.hero-text {
+    font-size: 1.1rem;
+    color: var(--roast);
+    max-width: 600px;
+    margin: 0 auto 2.5rem auto;
+}
+
+/* Central Menu Buttons */
+.filter-container {
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+}
+
+.menu-btn {
+    padding: 1rem 2.5rem;
+    background: var(--espresso);
+    color: var(--steam);
+    text-decoration: none;
+    font-weight: 600;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+    border: 2px solid var(--espresso);
+}
+
+.menu-btn:hover {
+    background: transparent;
+    color: var(--espresso);
+    transform: translateY(-2px);
+}
