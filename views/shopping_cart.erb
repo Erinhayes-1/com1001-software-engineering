@@ -28,6 +28,11 @@
 
                                 <div class="menu-tile-description">
                                     Quantity: <%= item[:Quantity] %> | £<%= item[:Price] %>
+
+                                    <% if item[:MilkType] && item[:Size] %>
+                                        <br>
+                                        Milk: <%= item[:MilkType] %> | Size: <%= item[:Size] %>
+                                        <% end %>
                                 </div>
 
                                 <form method="post" action="/proxy/4567/customer-dashboard/cart/remove">

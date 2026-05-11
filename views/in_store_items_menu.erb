@@ -25,6 +25,18 @@
                                     <form method="post" action="/proxy/4567/customer-dashboard/cart/add">
                                         <input type="hidden" name="item_id" value="201"> 
                                         <input type="hidden" name="return_to" value="/proxy/4567/customer-dashboard/in-store-item-menu">
+                                        
+                                        <select name="milk_type">
+                                            <option value="Whole">Whole milk</option>
+                                            <option value="Oat">Oat milk</option>
+                                            <option value="Soy">Soy milk</option>
+                                        </select>
+
+                                        <select name="size">
+                                            <option value="Regular">Regular</option>
+                                            <option value="Large">Large</option>
+                                        </select>
+
                                         <button type="submit"> Add to cart </button>
                                     </form>
                                 </div>
