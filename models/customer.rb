@@ -50,36 +50,38 @@ class Customer < Sequel::Model
   def signup(params)
     @invalid_form = params.include?(nil)
 
-    @name = params.fetch("name", "").strip
-    @email = params.fetch("email", "").strip
-    @password = params.fetch("password", "").strip
-    @allergies = params.fetch("allergies", "").strip
+    name = params.fetch("name", "").strip
+    email = params.fetch("email", "").strip
+    password = params.fetch("password", "").strip
+    allergies = params.fetch("allergies", "").strip
 
+    return false if set_errors(name, email, password)
+
+    date = DateTime.now()
+    encrypted_password = Customer.encrypt_password(password)
+
+    self.set_fields(name, email, password, id, encrypted_password, date, allergies)
+
+    return true
+  end
+
+  def set_errors(name, email, password)
     if @invalid_form
       @name_error = "Please enter your name" if @name.empty?
       @email_error = "Please enter your email address" if @email.empty?
       @password_error = "Please enter your password" if @password.empty?
-      return false
+      return true
     end
+  end
 
-    @creation_date = DateTime.now()
-    @encrypted_password = BCrypt::Password.create(@password)
-
-    loop do 
-      @customerID = SecureRandom.uuid.remove('-').to_i
-      break if Customer[@customerID].nil?
-    end
-
-    self.Name = @name
-    self.CustomerID = @customerID
-    self.Email = @email
-    self.Password = @encrypted_password
-    self.AccountCreationDate = @creation_date
+  def set_fields(name, email, password, id, encrypted_password, date, allergies)
+    self.Name = name
+    self.Email = email
+    self.Password = encrypted_password
+    self.AccountCreationDate = date
     self.AccountStatus = "open"
-    self.LastLoginTime = @creation_date
-    self.Allergies = @allergies
-
-    return true
+    self.LastLoginTime = date
+    self.Allergies = allergies
   end
 
   def login(params)
