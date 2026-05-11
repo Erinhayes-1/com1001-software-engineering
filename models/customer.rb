@@ -48,38 +48,41 @@ class Customer < Sequel::Model
   end
 
   def signup(params)
-    @invalid_form = params.include?(nil)
+    return false if params.nil? || params.empty?
+    invalid_form = params.include?(nil) || params.include?("")
 
-    @name = params.fetch("name", "").strip
-    @email = params.fetch("email", "").strip
-    @password = params.fetch("password", "").strip
-    @allergies = params.fetch("allergies", "").strip
+    name = params.fetch("name", "").to_s.strip
+    email = params.fetch("email", "").to_s.strip
+    password = params.fetch("password", "").to_s.strip
+    allergies = params.fetch("allergies", "").to_s.strip
 
-    if @invalid_form
-      @name_error = "Please enter your name" if @name.empty?
-      @email_error = "Please enter your email address" if @email.empty?
-      @password_error = "Please enter your password" if @password.empty?
-      return false
-    end
+    return false if name.empty? || email.empty? || password.empty?
+    return false if set_errors(name, email, password, invalid_form)
 
-    @creation_date = DateTime.now()
-    @encrypted_password = BCrypt::Password.create(@password)
+    encrypted_password = Customer.encrypt_password(password)
 
-    loop do 
-      @customerID = SecureRandom.uuid.remove('-').to_i
-      break if Customer[@customerID].nil?
-    end
-
-    self.Name = @name
-    self.CustomerID = @customerID
-    self.Email = @email
-    self.Password = @encrypted_password
-    self.AccountCreationDate = @creation_date
-    self.AccountStatus = "open"
-    self.LastLoginTime = @creation_date
-    self.Allergies = @allergies
-
+    self.set_fields(name, email, encrypted_password, allergies)
     return true
+  end
+
+  def set_errors(name, email, password, invalid_form)
+    if invalid_form
+      @name_error = "Please enter your name" if name.nil? || name.empty?
+      @email_error = "Please enter your email address" if email.nil? || email.empty?
+      @password_error = "Please enter your password" if password.nil? || password.empty?
+      return true
+    end
+    return false
+  end
+
+  def set_fields(name, email, encrypted_password, allergies)
+    self.Name = name unless name.nil? || name.strip.empty?
+    self.Email = email unless email.nil? || email.strip.empty?
+    self.Password = encrypted_password unless encrypted_password.nil? || encrypted_password.strip.empty?
+    self.AccountCreationDate = DateTime.now()
+    self.AccountStatus = "open"
+    self.LastLoginTime = DateTime.now()
+    self.Allergies = allergies unless allergies.nil? || allergies.strip.empty?
   end
 
   def login(params)
