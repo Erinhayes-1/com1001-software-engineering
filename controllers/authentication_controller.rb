@@ -34,8 +34,7 @@ end
 
 get "/log-in" do
     puts "get log in: "
-    puts session["logged_in"]
-    puts session[:user_id]
+    puts logged_in?
 
     erb :log_in
 end

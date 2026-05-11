@@ -35,6 +35,10 @@ helpers do
     end
   end
 
+  def logged_in?
+    return !!session[:user_id]
+  end
+
   # Auth helper
   def current_user
     @current_user ||= Customer.where(CustomerID: session[:customer_id]) if session[:customer_id]
