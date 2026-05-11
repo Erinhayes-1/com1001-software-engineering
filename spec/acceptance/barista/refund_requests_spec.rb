@@ -103,8 +103,7 @@ RSpec.describe "Refund Requests Dashboard" do
             expired_refunds = DB[:Refunds].where(RefundStatus: "Rejected").count
             expect(expired_refunds).to be > 0
         end 
-
-
+    end
 end
             
 

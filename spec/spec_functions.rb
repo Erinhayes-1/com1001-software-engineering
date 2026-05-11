@@ -12,7 +12,7 @@ def empty_database()
   Refund.dataset.delete
   Payment.dataset.delete
   Order.dataset.delete
-  DB[:Stocks].delete
+  Stock.dataset.delete
   Item.dataset.delete
   Employee.dataset.delete
   Customer.dataset.delete
@@ -168,6 +168,26 @@ def add_test_refund_to_db(
 
   refund
 end
+
+def add_test_stock_to_db(
+  stock_id: nil,
+  item_id: ,
+  stock_num: 0,
+  low_threshold: 0
+)
+
+  #create an empty stock object
+  stock = Stock.new
+  stock.StockID = stock_id if stock_id
+  stock.ItemID = item_id
+  stock.StockNum = stock_num
+  stock.LowThreshold = low_threshold
+  #add to test db
+  stock.save_changes
+
+  stock
+end
+
 
 def add_test_payment_to_db(
   payment_id:,
