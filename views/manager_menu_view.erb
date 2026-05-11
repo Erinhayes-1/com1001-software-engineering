@@ -1,16 +1,19 @@
 <!DOCTYPE html>
 <html>
     <head>
+        <meta charset="UTF-8">
         <title> Manager Menu  </title>
-        <link rel="stylesheet" href="../manager.css">
         <link rel="stylesheet" href="../style.css">
+        <link rel="stylesheet" href="../barista.css">
     </head>
 
     <body> 
       <nav id="nav-bar">
-          <header class ="brand"> 
-            Badly Brewed Coffee
-            </header>
+        <div class="nav">
+          <header class ="brand">
+          <a href="../landing-page">
+            Badly Brewed Coffee </a> 
+          </header>
       
             <div class="nav-right">
               <ul class="nav-list">
@@ -20,50 +23,59 @@
                 <li><a href="manager-dashboard/manager-account-details" class ="tile">Account</a></li>
               </ul>
         
-    
+              <div class="bar-area-date">
+              Logged in: <%=Time.now.strftime("%B %d %Y") %>
+            </div>
+          </div> 
           
             </div>
         </nav>
 
-        <div class = "navigation">
-        <form>
-            <p>Enter an item to view on the menu:
-            <input type="text" name="item_search" value="<%= h @item_search %>"/>
-            <input type="submit" value="Submit" /></p>
-        </form>
+        <main class="main-barista-dashboard">
+          <div class="content-container">
+            <h2>Menu Management</h2>
+            <form>
+                <p>Enter an item to view on the menu:
+                <input type="text" name="item_search" value="<%= h @item_search %>"/>
+                <input type="submit" value="Submit" /></p>
+            </form>
 
-        <p><a href="/add">Add a new item to the menu</a>.</p>
-        </div>
+            <p><a href="/add">Add a new item to the menu</a>.</p>
+            <% if @Items.count > 0 %>
 
-        <br />
-        <% if @Items.count > 0 %>
-        <table>
-          <tr>
-              <th>ItemID</th>
-              <th>ItemDescription</th>
-              <th>Price</th>
-              <th>CoffeeType</th>
-              <th>BeanType</th>
-              <th>Roastlvl</th>
-              <th>Origin</th>
-              <th>Category</th>
-            </tr>
-        <% @Items.each do |item| %>
-            <tr>
-              <td><%= h item.ItemID %></td>
-              <td><%= h item.ItemDescription %></td>
-              <td><%= h item.Price %></td>
-              <td><%= h item.CoffeeType %></td>
-              <td><%= h item.BeanType %></td>
-              <td><%= h item.Roastlvl %></td>
-              <td><%= h item.Origin %></td>
-              <td><%= h item.Category %></td>
-              <td><a href ="/edit?id=<%= h item.ItemID %>">Edit</a></td>
-            </tr>
-        <% end %>
-        </table>
-        <% else %>
-          <p> There are no items called this. </p>
-        <% end %>
+            <table class="orders-table">
+              <thead>
+                <tr>
+                  <th>ItemID</th>
+                  <th>ItemDescription</th>
+                  <th>Price</th>
+                  <th>CoffeeType</th>
+                  <th>BeanType</th>
+                  <th>Roastlvl</th>
+                  <th>Origin</th>
+                  <th>Category</th>
+                </tr>
+              </thead>
+            <tbody>
+            <% @Items.each do |item| %>
+                <tr>
+                  <td><%= h item.ItemID %></td>
+                  <td><%= h item.ItemDescription %></td>
+                  <td><%= h item.Price %></td>
+                  <td><%= h item.CoffeeType %></td>
+                  <td><%= h item.BeanType %></td>
+                  <td><%= h item.Roastlvl %></td>
+                  <td><%= h item.Origin %></td>
+                  <td><%= h item.Category %></td>
+                  <td><a href ="/edit?id=<%= h item.ItemID %>">Edit</a></td>
+                </tr>
+            <% end %>
+            </tbody>
+            </table>
+            <% else %>
+              <p> There are no items called this. </p>
+            <% end %>
+          </div>
+      </main>
     </body>
 </html>
