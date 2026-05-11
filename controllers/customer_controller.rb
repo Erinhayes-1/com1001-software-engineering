@@ -80,6 +80,9 @@ post "/customer-dashboard/cart/add" do
       MilkType: milk_type,
       Size: size
     )
+    .update(
+      Quantity: existing_cart_item[:Quantity] + 1
+    )
   end
 
   redirect params[:return_to]
