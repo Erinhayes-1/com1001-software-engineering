@@ -30,9 +30,9 @@
 
                                 <div class="menu-tile">
 
-                                    <form method="post" action="/proxy/4567/customer-dashboard/favourites/toggle">
+                                    <form method="post" action="/customer-dashboard/favourites/toggle">
                                         <input type="hidden" name="item_id" value="<%= item[:ItemID] %>">
-                                        <input type="hidden" name="return_to" value="/proxy/4567/customer-dashboard/in-store-item-menu">
+                                        <input type="hidden" name="return_to" value="/customer-dashboard/in-store-item-menu">
 
                                         <button
                                             class="fav-button <%= @favourite_item_ids.include?(item[:ItemID]) ? 'active' : '' %>"
@@ -46,9 +46,9 @@
                                     </div>
                                 
                                     <div class="add-to-cart-button">
-                                        <form method="post" action="/proxy/4567/customer-dashboard/cart/add">
+                                        <form method="post" action="/customer-dashboard/cart/add">
                                             <input type="hidden" name="item_id" value="<%= item[:ItemID] %>">
-                                            <input type="hidden" name="return_to" value="/proxy/4567/customer-dashboard/in-store-item-menu">
+                                            <input type="hidden" name="return_to" value="/customer-dashboard/in-store-item-menu">
 
                                             <select name="milk_type">
                                                 <option value="Whole">Whole milk</option>
@@ -69,6 +69,8 @@
                             <% end %>
 
                         </div>
+
+                        <a href="/" class="tab-button"> Back to home </a>
                     </div>
                     
                 </div>

@@ -5,7 +5,7 @@ get "/customer-dashboard" do
 end
 
 get "/customer-dashboard/in-store-item-menu" do
-  customer_id = 1
+  customer_id = session[:customer_id]
 
   @items = DB[:Items]
     .where(Category: "Drink")
@@ -21,7 +21,7 @@ get "/customer-dashboard/in-store-item-menu" do
 end
 
 get "/customer-dashboard/beans-menu" do
-  customer_id = 1
+  customer_id = session[:customer_id]
 
   @items = DB[:Items]
     .where(Category: "Bean")
@@ -39,7 +39,7 @@ end
 # cart functionality
 post "/customer-dashboard/cart/add" do
   item_id = params[:item_id].to_i #take out item id from the post, convert to int
-  customer_id = 1 #TEMPORTARY MATTHEW DONT MISS IT, CHANGE WHGEN LOGIN IS SETUP
+  customer_id = session[:customer_id]
   milk_type = params[:milk_type]
   size = params[:size]
 
@@ -103,7 +103,7 @@ post "/customer-dashboard/cart/add" do
 end
 
 get "/customer-dashboard/cart" do
-  customer_id = 1
+  customer_id = session[:customer_id]
 
   cart = DB[:Orders]
     .where(CustomerID: customer_id, OrderStatus: "Cart")
@@ -140,7 +140,7 @@ end
 post "/customer-dashboard/favourites/toggle" do
   item_id = params[:item_id].to_i
   puts "fav id: #{item_id}"
-  customer_id = 1 # ONLY TEMPORARY, CONFIRM LOGIN IS SETUP THEN CHANGE DONT FORGET MATTHEW
+  customer_id = session[:customer_id]
 
   favourite = DB[:Favourites]
     .where(CustomerID: customer_id, ItemID: item_id)
@@ -166,7 +166,7 @@ post "/customer-dashboard/cart/remove" do
   puts "route hit"
 
   item_id = params[:item_id].to_i
-  customer_id = 1
+  customer_id = session[:customer_id]
 
   cart = DB[:Orders]
     .where(CustomerID: customer_id, OrderStatus: "Cart")
@@ -181,27 +181,24 @@ post "/customer-dashboard/cart/remove" do
       .delete
    end
    
-   redirect "/proxy/4567/customer-dashboard/cart"
+   redirect "/customer-dashboard/cart"
 end
 
 # checkout page
 get "/customer-dashboard/checkout" do
 
-  customer_id = 1
+  if session[:customer_id].nil?
+    redirect "/log-in"
+  end
 
-  #UN COMMENT ONCE SIGN UP IS SORTED CONFIRMED
-  #if session[:customer_id].nil?
-    #redirect "/proxy/4567/log-in"
-  #end
-
-  #customer_id = session[:customer_id]
+  customer_id = session[:customer_id]
 
   cart = DB[:Orders]
     .where(CustomerID: customer_id, OrderStatus: "Cart")
     .first
 
   if cart.nil?
-    redirect "/proxy/4567/customer-dashboard/cart"
+    redirect "/customer-dashboard/cart"
   end
 
   erb :checkout
@@ -209,13 +206,13 @@ end
 
 #payment proccesses
 get "/customer-dashboard/payment-confirmation" do
-  customer_id = 1
+  customer_id = session[:customer_id]
 
   cart = DB[:Orders]
     .where(CustomerID: customer_id, OrderStatus: "Cart")
     .first
 
-  redirect "/proxy/4567/customer-dashboard/cart" if cart.nil?
+  redirect "/customer-dashboard/cart" if cart.nil?
 
   cart_items = DB[:OrderItems]
     .join(:Items, ItemID: :ItemID)
@@ -286,7 +283,7 @@ get "/customer-dashboard/fullfilment" do
 end
 
 post "/customer-dashboard/fullfilment/select" do
-  customer_id = 1
+  customer_id = session[:customer_id]
   order_type = params[:order_type]
 
   shipping_fee = order_type == "Shipping" ? 3.99 : 0
@@ -304,11 +301,11 @@ post "/customer-dashboard/fullfilment/select" do
       TotalCost: cart[:TotalCost].to_f + shipping_fee
     )
 
-  redirect "/proxy/4567/customer-dashboard/checkout"
+  redirect "/customer-dashboard/checkout"
 end
 
 get "/customer-dashboard/purchase-history" do
-  customer_id = 1
+  customer_id = session[:customer_id]
 
   @orders = DB[:Orders]
     .where(CustomerID: customer_id)

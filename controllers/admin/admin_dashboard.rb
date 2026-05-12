@@ -1,6 +1,17 @@
 require 'bcrypt'
 
 get "/admin-dashboard" do
+  accounts = Customer.all
+  accounts += Employee.all
+
+  # Suspend all accounts inactive for over 6 months
+  accounts.each do |account|
+    if account.AccountStatus == "open" && account.LastLoginTime.to_date < Date.today << 6
+      account.suspend_account
+    elsif account.AccountStatus == "deleted"
+      account.permanently_delete
+    end
+  end
   session[:reset_password] = false
   if session[:selected_tab] == "open"
     redirect "/admin-dashboard/admin-open-accounts"
@@ -17,6 +28,7 @@ get "/admin-dashboard/admin-open-accounts" do
   set_checks
   session[:selected_tab] = "open"
   get_accounts
+
   erb :"admin/admin_dashboard"
 end
 
@@ -36,10 +48,10 @@ end
 
 post "/admin-dashboard/account-search" do
   set_checks
-  search_term = params[:account_search_field]
+search_term = params[:account_search_field].to_s.strip
   @accounts = []
 
-  # Check which tab is chosen
+  # Get all customers depending on selected tab
   all_customers = Customer.where(AccountStatus: session[:selected_tab]).all
   all_customers += Employee.where(AccountStatus: session[:selected_tab]).all
 
@@ -146,10 +158,7 @@ get "/suspend" do
     account.suspend_account
   end
 
-  if account.valid?
-    account.save_changes
-  end
-
+  account.save_changes
   redirect "/admin-dashboard"
 end
 
@@ -163,10 +172,7 @@ get "/reactivate" do
     account.reactivate_account
   end
 
-  if account.valid?
-    account.save_changes
-  end
-
+  account.save_changes
   redirect "/admin-dashboard"
 end
 
@@ -177,12 +183,10 @@ get "/delete" do
   account = get_account(account_type, id)
   if account.valid?
     account.delete_account
+    account.LastLoginTime = Time.now
   end
 
-  if account.valid?
-    account.save_changes
-  end
-
+  account.save_changes
   redirect "/admin-dashboard"
 end
 
@@ -220,14 +224,13 @@ post "/admin-dashboard/modify-all-selected" do
         account.suspend_account
       elsif action == "delete"
         account.delete_account
+        account.LastLoginTime = Time.now
       elsif action == "reactivate" || action == "restore"
         account.reactivate_account
       end
     end
     
-    if account.valid?
-      account.save_changes
-    end
+    account.save_changes
   end
   session[:select_multiple] = false
   session[:all_checked] = false
@@ -242,6 +245,7 @@ def set_checks
   @barista_check = "on"
 end
 
+# Returns all accounts for the selected tab
 def get_accounts
   @accounts = Customer.where(AccountStatus: session[:selected_tab]).all
   @accounts += Employee.where(AccountStatus: session[:selected_tab]).all
