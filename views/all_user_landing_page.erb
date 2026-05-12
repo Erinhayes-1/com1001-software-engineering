@@ -29,17 +29,34 @@
       <div class="content-container">
         <div class="dashboard-card hero-section">
           <div class="card-label">Est. 2026 in Sheffield</div>
-          <h2 class="card-value">Proper Coffee. No Fuss</h2>
+            <h2 class="card-value">Proper Coffee. No Fuss</h2>
 
-          <p class="hero-text">
-            Freshly Roasted Beans delivered to your door, or a latte waiting for you in-store.
-            We take the coffee seriously, so you don't have to.
-          </p>
+            <p class="hero-text">
+              Freshly Roasted Beans delivered to your door, or a latte waiting for you in-store.
+              We take the coffee seriously, so you don't have to.
+            </p>
 
-          <div class="filter-container">
-            <a href="/proxy/4567/customer-dashboard/in-store-item-menu" class="menu-btn">The Menu</a>
-            <a href="/proxy/4567/customer-dashboard/beans-menu" class="menu-btn"> Our Beans </a>
-          </div>
+            <div class="filter-container">
+              <a href="/proxy/4567/customer-dashboard/in-store-item-menu" class="menu-btn">The Menu</a>
+              <a href="/proxy/4567/customer-dashboard/beans-menu" class="menu-btn"> Our Beans </a>
+            </div>
+
+            <div class="loyalty-widget">
+              <h3>Loyalty Stamps</h3>
+
+              <% if @logged_in %>
+                <p><%= @stamp_count %> / 10 stamps</p>
+
+                <% if @stamp_count >= 10 %>
+                  <p> Free drink ready </p>
+                <% else %>
+                  <p><%= 10 - @stamp_count %> more until a free drink.</p>
+                <% end %>
+              <% else %>
+                <p>Log in to see your stamp count.</p>
+              <% end %>
+            </div>
+
           </div>
         </div>
       </main>
