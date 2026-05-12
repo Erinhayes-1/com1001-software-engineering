@@ -48,14 +48,14 @@
               <div class="card-value"><%= @outgoing_orders.count%></div>
             </div>
             <div class="dashboard-card">
-              <div class="card-label">Free Cofees redeemed</div>
+              <div class="card-label">Free Coffees Redeemed</div>
               <div class="card-value"><%=@total_free_coffees%></div>
             </div>
           </div>
        
         <h2> All In-store Orders (<%=@instore_orders.count%>) </h2>
   
-        <table class="orders-table">
+        <table id="todays-orders" class="orders-table">
         <thead>
           <tr> 
             <th> Order ID </th>
@@ -108,7 +108,7 @@
 
         <h2> Current Stock Levels</h2>
 
-        <table class="orders-table">
+        <table id="stock-table" class="orders-table">
           <thead>
             <tr>
               <th> Stock ID</th>
