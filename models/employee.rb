@@ -10,15 +10,18 @@ class Employee < Sequel::Model
 
   def suspend_account
     self.AccountStatus = "suspended"
+    self.save_changes
   end
 
   # Only sets account status to deleted
   def delete_account
     self.AccountStatus = "deleted"
+    self.save_changes
   end
 
   def reactivate_account
     self.AccountStatus = "open"
+    self.save_changes
   end
 
   def self.id_exists?(id)

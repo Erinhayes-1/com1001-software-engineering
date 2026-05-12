@@ -17,6 +17,15 @@ get "/admin-dashboard/admin-open-accounts" do
   set_checks
   session[:selected_tab] = "open"
   get_accounts
+
+  # Suspend all accounts inactive for over 6 months
+  @accounts.each do |account|
+    if account.AccountStatus == "open" && account.LastLoginTime.to_date < Date.today << 6
+      account.suspend_account
+    end
+  end
+  get_accounts
+
   erb :"admin/admin_dashboard"
 end
 
@@ -39,7 +48,7 @@ post "/admin-dashboard/account-search" do
   search_term = params[:account_search_field]
   @accounts = []
 
-  # Check which tab is chosen
+  # Get all customers depending on selected tab
   all_customers = Customer.where(AccountStatus: session[:selected_tab]).all
   all_customers += Employee.where(AccountStatus: session[:selected_tab]).all
 
@@ -146,10 +155,7 @@ get "/suspend" do
     account.suspend_account
   end
 
-  if account.valid?
-    account.save_changes
-  end
-
+  account.save_changes
   redirect "/admin-dashboard"
 end
 
@@ -163,10 +169,7 @@ get "/reactivate" do
     account.reactivate_account
   end
 
-  if account.valid?
-    account.save_changes
-  end
-
+  account.save_changes
   redirect "/admin-dashboard"
 end
 
@@ -179,10 +182,7 @@ get "/delete" do
     account.delete_account
   end
 
-  if account.valid?
-    account.save_changes
-  end
-
+  account.save_changes
   redirect "/admin-dashboard"
 end
 
@@ -225,9 +225,7 @@ post "/admin-dashboard/modify-all-selected" do
       end
     end
     
-    if account.valid?
-      account.save_changes
-    end
+    account.save_changes
   end
   session[:select_multiple] = false
   session[:all_checked] = false
@@ -242,6 +240,7 @@ def set_checks
   @barista_check = "on"
 end
 
+# Returns all accounts for the selected tab
 def get_accounts
   @accounts = Customer.where(AccountStatus: session[:selected_tab]).all
   @accounts += Employee.where(AccountStatus: session[:selected_tab]).all
