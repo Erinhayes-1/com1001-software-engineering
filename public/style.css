@@ -426,3 +426,16 @@ body {
     border-bottom: 8px solid;
     transition: 0s;
 }
+
+/* checkout page */
+
+.payment-input {
+    width: 80%;
+    padding: 10px;
+    margin-top: 10px;
+
+    border: none;
+    border-radius: 10px;
+
+    background: #f4eee8;
+}
