@@ -34,11 +34,17 @@ post "/sign-up" do
     end
 end
 
-get "/log-in" do
-    puts "get log in: "
-    puts logged_in?
+get "/customer-log-in" do
+  @account_type = "customer"
+  puts "get log in: "
+  puts logged_in?
 
-    erb :log_in
+  erb :log_in
+end
+
+get "/employee-log-in" do
+  @account_type = "employee"
+  erb :log_in
 end
 
 post "/log-in" do

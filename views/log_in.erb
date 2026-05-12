@@ -1,17 +1,40 @@
 <html>
   <head>
     <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="../login.css">
+    <link rel="stylesheet" href="../landingpage.css">
   </head>
   <body>
-    <div>
+
+    <nav id="nav-bar">
+      <div class="nav">
+        <header class="brand">
+        <a>Badly Brewed Coffee</a>
+        </header>
+
+        <div class="nav-left">
+          <ul class="nav-list">
+              <li><a href="/" class="tile" name="Home">Home</a></li>
+              <%if @account_type == "customer"%>
+                <li><a href="/employee-log-in" class="tile" name="employee-login">Employee Login</a></li>
+              <%elsif @account_type == "employee"%>
+                <li><a href="/customer-log-in" class="tile" name="customer-login">Customer Login</a></li>
+              <%end%>
+          </ul>
+        </div>
+      </div>
+    </nav>  
+    
+    <div class="login-container">
+      <%if @account_type == "customer"%>
+        <h1 class="form-title">Customer Login</h1>
+      <%elsif @account_type == "employee"%>
+        <h1 class="form-title">Employee Login</h1>
+      <%end%>
       <form method="post" action="/log-in">
-        <label>Email</label>
-        <input type="text" name="email" value="<%= h @email %>">
-
-        <label>Password</label>
-        <input type="text" name="password" value="<%= h @password %>" >
-
-        <button type="submit" name="submit">Log in</button>
+        <input class="input" type="text" name="email" placeholder="Email" value="<%= h @email %>">
+        <input class="input" type="password" name="password" placeholder="Password" value="<%= h @password %>" >
+        <button type="submit" class="login-btn" name="submit">Log in</button>
       </form>
 
       <% if @error %>
