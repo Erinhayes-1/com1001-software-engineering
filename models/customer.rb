@@ -71,14 +71,16 @@ class Customer < Sequel::Model
     @loyalty_number = "#{SecureRandom.hex(2).upcase}-#{SecureRandom.hex(2).upcase}"
 
     @loyalty = Loyalty.new
+    @loyalty.CustomerID = self.CustomerID
     
-    @loyalty.set_primary_key(self.CustomerID)
     @loyalty.load(
       "LoyaltyID" => @loyalty_number,
       "Discount" => 0,
       "StampCount" => 0
     )
 
+    
+    @loyalty.save
   end
 
   def set_errors(name, email, password, invalid_form)
