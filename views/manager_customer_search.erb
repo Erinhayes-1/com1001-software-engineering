@@ -35,38 +35,38 @@
         <div class="content-container">
 
         <h2> Search for a customer <h2>
-          <form method ="get" action="">
-            <label for = "customer_text_field">Customer name:</label>
-            <input type="text"
-            id="customer_text_field"
-            name="customer_text_field"
-            value="<%= @search_term %>">
-            <input type="submit" value="Search">
-
-            <a href="?">Clear</a>
+          <form>
+            <p>Enter the name of a customer:
+            <input type="text" name="customer_search" value="<%= h @customer_search %>"/>
+            <input type="submit" value="Submit" /></p>
           </form>
 
-
+            <% if @Customers.count > 0 %>
             <table class="orders-table">
               <thead>
                 <tr>
                   <th>ID</th>
                   <th>Name</th>
+                  <th>Email</th>
+                  <th>AccountCreationDate</th>
                 </tr>
               </thead>
               <tbody>
-                <% if @customers&& @customers.empty? %>
-                  <tr><td colspan="2">No customers found</td></tr>
-                <% elsif @customers %>
-                  <% @customers.each do |customer| %>
-                    <tr>
-                      <td><%= customer[:id] %></td>
-                      <td><%= customer[:name] %></td>
-                    </tr>
-                  <% end %>
-                <% end %>
-              </tbody>
+                <% @Customers.each do |customer| %>
+                <tr>
+                  <td><%= h customer.CustomerID  %></td>
+                  <td><%= h customer.Name %></td>
+                  <td><%= h customer.Email %></td>
+                  <td><%= h customer.AccountCreationDate %></td>
+                  <td><a href ="/edit?id=<%= h customer.CustomerID %>">Edit</a></td>
+                </tr>
+            <% end %>
+            </tbody>
             </table>
+            <% else %>
+              <p> There are no customers called this. </p>
+            <% end %>
+          </div>
           </main>
      
 
