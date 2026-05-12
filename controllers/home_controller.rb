@@ -44,6 +44,8 @@ post "/customer-help" do
     related_order_id = params[:related_order_id]
     query_text = params[:query_text]
 
+
+    #route issues to either barista or admin side
     assigned_queue = 
         if issue_type == "Refund"
             "Barista"
