@@ -121,11 +121,12 @@ end
 def add_test_order_to_db(
   order_id: ,
   customer_id: ,
-  order_date: "2026-04-01",
+  order_date: DateTime.now,
   total_cost: 8.0,
   order_status: "Pending",
   order_type: "Online",
-  tracking_id: 1
+  tracking_id: 1,
+  discount_applied: false
 )
 
   #create an empty order object
@@ -137,6 +138,7 @@ def add_test_order_to_db(
   order.OrderStatus = order_status
   order.OrderType = order_type
   order.TrackingID = tracking_id
+  order.DiscountApplied = discount_applied
 
   order.save_changes
  
@@ -329,3 +331,59 @@ def search_acceptance_tests
 
   { alice: a, bob: b, carly: c}
 end
+
+def dashboard_acceptance_tests
+
+  #create customer and items
+  customer1 = add_test_customer_to_db(id: 1, name: "one", email: "customer1@email.com")
+  customer2 = add_test_customer_to_db(id: 2, name: "two", email: "customer2@email.com")
+
+  item1 = add_test_item_to_db(item_id: 1, coffee_type: "Latte", price: 3.50)
+  item2 = add_test_item_to_db(item_id: 2, coffee_type: "Americano", price: 2.50)
+  item3 = add_test_item_to_db(item_id: 3, coffee_type: "Whole Bean", category: "Bean")
+  item4 = add_test_item_to_db(item_id: 4, coffee_type: "Whole Bean", category: "Bean")
+
+  #create in store orders for today
+  order1 = add_test_order_to_db(
+    order_id: 100,
+    customer_id: customer1.CustomerID,
+    total_cost: 7.00,
+    order_type: "In-Store",
+    order_status: "Completed",
+    tracking_id: nil
+  )
+
+  order2 = add_test_order_to_db(
+    order_id: 101,
+    customer_id: customer2.CustomerID,
+    total_cost: 2.50,
+    order_type: "In-Store",
+    order_status: "Completed",
+    tracking_id: nil,
+    discount_applied: true
+  )
+
+  #add order items
+  add_test_order_item_to_db(order_id: 100, item_id: 1, quantity: 2, price: 3.50)
+  add_test_order_item_to_db(order_id: 101, item_id: 2, quantity: 1, price: 2.50)
+
+  #add payments
+  add_test_payment_to_db(payment_id: 200, order_id: 100, payment_method: "Card", store_order_numb: "IST-100")
+  add_test_payment_to_db(payment_id: 201, order_id: 101, payment_method: "Cash", store_order_numb: "IST-101")
+
+  #create a refund request
+  refund = add_test_refund_to_db(order_id: 100, customer_id: customer1.CustomerID)
+
+  #create an outgoing order
+  outgoing = add_test_order_to_db(
+    order_id: 200,
+    customer_id: customer1.CustomerID,
+    order_type: "Online",
+    order_status: "To Fulfil",
+    tracking_id: 5000
+  )
+
+  stock1 = add_test_stock_to_db(stock_id: 1, item_id: 3, stock_num: 100, low_threshold: 10)
+  stock2 = add_test_stock_to_db(stock_id: 2, item_id: 4, stock_num: 10, low_threshold: 25)
+end
+

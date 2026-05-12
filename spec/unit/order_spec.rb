@@ -61,7 +61,7 @@ RSpec.describe Order do
         
             #updating one field shouldn't wipe out other fields
             @order.load("OrderStatus" => "Pending")
-            expect(@order.TrackingID).to eq(nil)
+            expect(@order.TrackingID).to eq(1)
         end
     end
 

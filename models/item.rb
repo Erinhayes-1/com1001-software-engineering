@@ -3,6 +3,9 @@ require "active_support/all"
 class Item < Sequel::Model
     set_primary_key :ItemID
 
+    #unrestrict for testing
+    unrestrict_primary_key
+
     include Validation
     extend Validation
 
