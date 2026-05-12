@@ -1,7 +1,7 @@
 get "/sign-up" do
     puts "get sign up: "
     puts session["logged_in"]
-    puts session[:user_id]
+    # puts session[:user_id]
 
     if current_user
         redirect "/customer-dashboard"
@@ -70,6 +70,9 @@ post "/log-in" do
         begin 
             @employee = Employee.where(Email: params.fetch("email", "")).first
             ## Authenticate employee
+
+            session["logged_in"] = true
+            session[:user_id] = @employee.EmployeeID
 
             @role = @employee.Role
 
