@@ -62,7 +62,23 @@ class Customer < Sequel::Model
     encrypted_password = Customer.encrypt_password(password)
 
     self.set_fields(name, email, encrypted_password, allergies)
+
+    create_loyalty_number
     return true
+  end
+
+  def create_loyalty_number()
+    @loyalty_number = "#{SecureRandom.hex(2).upcase}-#{SecureRandom.hex(2).upcase}"
+
+    @loyalty = Loyalty.new
+    
+    @loyalty.set_primary_key(self.CustomerID)
+    @loyalty.load(
+      "LoyaltyID" => @loyalty_number,
+      "Discount" => 0,
+      "StampCount" => 0
+    )
+
   end
 
   def set_errors(name, email, password, invalid_form)
