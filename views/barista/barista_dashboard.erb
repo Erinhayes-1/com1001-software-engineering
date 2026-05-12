@@ -25,6 +25,10 @@
           <div class="bar-area-date">
             Logged in: <%=Time.now.strftime("%B %d %Y") %>
           </div>
+
+          <form method="post" action="/log-out">
+            <button type="submit">Log out</button>
+          </form> 
         </div> </div> </nav>
 
       <main class="main-barista-dashboard">

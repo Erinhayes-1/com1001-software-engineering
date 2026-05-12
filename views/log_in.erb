@@ -13,6 +13,12 @@
 
         <button type="submit" name="submit">Log in</button>
       </form>
+
+      <% if @error %>
+        <p>
+          <%= @error %>
+        </p>
+      <% end %>
     </div>
   </body>
 </html>

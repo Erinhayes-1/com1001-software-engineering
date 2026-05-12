@@ -1,4 +1,8 @@
 get "/sign-up" do
+    puts "get sign up: "
+    puts session["logged_in"]
+    # puts session[:user_id]
+
     if current_user
         redirect "/customer-dashboard"
     end
@@ -7,6 +11,10 @@ get "/sign-up" do
 end
 
 post "/sign-up" do
+    puts "post sign up: "
+    puts session["logged_in"]
+    puts session[:user_id]
+
     # Check if the user has an account already
     @customers = Customer.where(Email: params.fetch("email", ""))
     
@@ -25,6 +33,9 @@ post "/sign-up" do
 end
 
 get "/log-in" do
+    puts "get log in: "
+    puts logged_in?
+
     erb :log_in
 end
 
@@ -47,7 +58,8 @@ post "/log-in" do
             end
 
             session["logged_in"] = true
-            session[:customer_id] = @customer.CustomerID
+            session[:user_id] = @customer.CustomerID
+            session[:user_type] = "customer"
 
             redirect "/customer-dashboard"
         rescue
@@ -55,31 +67,40 @@ post "/log-in" do
         end
     elsif @user_type == "employee"
 
+        puts "employee"
         begin 
             @employee = Employee.where(Email: params.fetch("email", "")).first
-            ## Authenticate employee
+            ## Authenticate employee -- Needs to be done
+
+            session["logged_in"] = true
+            session[:user_id] = @employee.EmployeeID   
 
             @role = @employee.Role
 
             case @role
             when "Admin"
+                session[:user_type] = "admin"
                 redirect "/admin-dashboard/admin-open-accounts"
             when "Manager"
+                session[:user_type] = "manager"
                 redirect "/manager-dashboard"
             when "Barista"
+                session[:user_type] = "barista"
                 redirect "/barista-dashboard"
             else
                 puts "Error, role is not correct"
             end
 
         rescue => e
-            puts e.message
+            @error = "Invalid details, please try again"
         end
     end
 
+    erb :log_in
 end
 
 post "/log-out" do
+    puts "logging out...."
     session.clear
     redirect '/'
 end

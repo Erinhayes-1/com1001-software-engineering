@@ -37,4 +37,5 @@ class Employee < Sequel::Model
   def authenticate(password_attempt)
     BCrypt::Password.new(self.Password) == password_attempt
   end
+
 end

@@ -27,6 +27,14 @@ helpers do
     end
   end
 
+  def get_account_type_by_id(id)
+    if Customer.where(CustomerID: id)
+      return "customer"
+    elsif Employee.where(EmployeeID: id)
+      return "employee"
+    end
+  end
+
   def get_account(account_type, id)
     if account_type == "customer" && Customer.id_exists?(id)
       return Customer[id]
@@ -35,9 +43,17 @@ helpers do
     end
   end
 
+  def logged_in?
+    return !!session[:user_id]
+  end
+
   # Auth helper
   def current_user
     @current_user ||= Customer.where(CustomerID: session[:customer_id]) if session[:customer_id]
+  end
+
+  def current_employee
+    @current_employee ||= Employee.where(EmployeeID: session[:user_id]) if session
   end
 
   def log_out
@@ -54,4 +70,5 @@ helpers do
       "customer"
     end
   end
+
 end 
