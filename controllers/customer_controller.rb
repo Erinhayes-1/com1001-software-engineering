@@ -207,7 +207,7 @@ get "/customer-dashboard/checkout" do
 end
 
 #payment proccesses
-get "/customer-dashboard/payment-complete" do
+get "/customer-dashboard/payment-confirmation" do
   customer_id = 1
 
   cart = DB[:Orders]
