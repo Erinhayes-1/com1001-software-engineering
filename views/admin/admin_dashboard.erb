@@ -104,7 +104,7 @@
 
                       <%if !session[:select_multiple]%>
                         <%if session[:selected_tab] == "open"%> 
-                          <a class="account-button" id="suspend" 
+                          <a class="account-button" id="suspend"
                           href="/suspend?id=<%=get_id(account)%>&account_type=<%=get_account_type(account)%>">Suspend</a>
                           <a class="account-button" id="delete" 
                           href="/delete?id=<%=get_id(account)%>&account_type=<%=get_account_type(account)%>">Delete</a>
@@ -116,7 +116,9 @@
                           href="/reactivate?id=<%=get_id(account)%>&account_type=<%=get_account_type(account)%>">Restore</a>
                         <%end%>
                       <%else%>
-                        <input type="checkbox" class="account-check" id="<%=get_account_type(account)%><%=get_id(account)%>" value="<%=get_id(account)%>/<%=get_account_type(account)%>" name="accounts[]" <%= "checked" if session[:all_checked] == true %>>
+                        <input type="checkbox" class="account-check" id="<%=get_account_type(account)%><%=get_id(account)%>" 
+                        value="<%=get_id(account)%>/<%=get_account_type(account)%>" name="accounts[]" 
+                        <%= "checked" if session[:all_checked] == true %>>
                       <%end%>
                     </div>
                   <%end%>
