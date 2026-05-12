@@ -185,7 +185,15 @@ end
 
 # checkout page
 get "/customer-dashboard/checkout" do
-  customer_id = 1 # TEMP UNTIL LOGIN
+
+  customer_id = 1
+
+  #UN COMMENT ONCE SIGN UP IS SORTED CONFIRMED
+  #if session[:customer_id].nil?
+    #redirect "/proxy/4567/log-in"
+  #end
+
+  #customer_id = session[:customer_id]
 
   cart = DB[:Orders]
     .where(CustomerID: customer_id, OrderStatus: "Cart")
