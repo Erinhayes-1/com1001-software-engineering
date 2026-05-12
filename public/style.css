@@ -426,3 +426,22 @@ body {
     border-bottom: 8px solid;
     transition: 0s;
 }
+
+/* payment success page */
+
+.payment-input {
+    width: 80%;
+
+    padding: 12px;
+    margin-top: 12px;
+
+    background: rgba(255, 255, 255, 0.08);
+    color: #f4eee8;
+
+    border: 1px solid #c88b3a;
+    border-radius: 10px;
+
+    font-size: 16px;
+
+    outline: none;
+}
