@@ -206,6 +206,12 @@ get "/customer-dashboard/checkout" do
   erb :checkout
 end
 
+#payment success page
+get "/customer-dashboard/payment-confirmation" do
+  erb :payment_confirmation
+end
+
+
 
 
 
