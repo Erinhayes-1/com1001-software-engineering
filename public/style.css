@@ -464,3 +464,23 @@ body {
 
     color: f4eee8;
 }
+
+.purchase-table {
+    width: 90%;
+    margin: 20px auto;
+    border-collapse: collapse;
+    color: #f4eee8;
+}
+
+.purchase-table th {
+    padding: 12px;
+    border-bottom: 1px solid rgba(201, 138, 74, 0.35);
+    text-align: center;
+    color: #c98a4a;
+}
+
+.purchase-table td {
+    padding: 12px;
+    border-bottom: 1px solid rgba(201, 138, 74, 0.35);
+    text-align: center;
+}
