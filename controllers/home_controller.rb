@@ -34,6 +34,10 @@ get "/" do
     erb :all_user_landing_page
 end
 
+get "/customer-help" do
+    erb :customer_help
+end
+
 
 #THESE ARE HERE TO SHOW STAMP COUNT WORKS IN SCRUM MEETING DELETE AFTER IF I FORGOT - Matthew :)
 get "/fake-customer-login" do
