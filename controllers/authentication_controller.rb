@@ -3,6 +3,8 @@ get "/sign-up" do
     puts session["logged_in"]
     # puts session[:user_id]
 
+    session[:customer_id] = customer[:CustomerID]
+
     if current_user
         redirect "/customer-dashboard"
     end
