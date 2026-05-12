@@ -27,6 +27,14 @@ helpers do
     end
   end
 
+  def get_account_type_by_id(id)
+    if Customer.where(CustomerID: id)
+      return "customer"
+    elsif Employee.where(EmployeeID: id)
+      return "employee"
+    end
+  end
+
   def get_account(account_type, id)
     if account_type == "customer" && Customer.id_exists?(id)
       return Customer[id]

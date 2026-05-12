@@ -59,6 +59,7 @@ post "/log-in" do
 
             session["logged_in"] = true
             session[:user_id] = @customer.CustomerID
+            session[:user_type] = "customer"
 
             redirect "/customer-dashboard"
         rescue
@@ -78,10 +79,13 @@ post "/log-in" do
 
             case @role
             when "Admin"
+                session[:user_type] = "admin"
                 redirect "/admin-dashboard/admin-open-accounts"
             when "Manager"
+                session[:user_type] = "manager"
                 redirect "/manager-dashboard"
             when "Barista"
+                session[:user_type] = "barista"
                 redirect "/barista-dashboard"
             else
                 puts "Error, role is not correct"
