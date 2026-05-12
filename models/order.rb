@@ -42,6 +42,8 @@ class Order < Sequel::Model
     self.OrderStatus = params.fetch("OrderStatus", self.OrderStatus).to_s.strip
     self.OrderType  = params.fetch("OrderType", self.OrderType).to_s.strip
     self.TrackingID = params.fetch("TrackingID", self.TrackingID)
+    self.DiscountApplied = params.fetch("DiscountApplied", self.DiscountApplied)
+    
   end
 
   def primary_coffee_type 
