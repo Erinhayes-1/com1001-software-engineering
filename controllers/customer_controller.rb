@@ -130,9 +130,10 @@ get "/customer-dashboard/cart" do
     @total_cost = @cart_items.sum do |item|
       item[:Price] * item[:Quantity]
     end
-
-    erb :shopping_cart
   end
+
+  erb :shopping_cart
+  
 end
 
 # favourite item functionality
