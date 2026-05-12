@@ -38,18 +38,4 @@ class Employee < Sequel::Model
     BCrypt::Password.new(self.Password) == password_attempt
   end
 
-  def redirect_to_dashboard()
-
-    case self.Role
-    when "Admin"
-        redirect "/admin-dashboard/admin-open-accounts"
-    when "Manager"
-        redirect "/manager-dashboard"
-    when "Barista"
-        redirect "/barista-dashboard"
-    else
-        puts "Error, role is not correct"
-    end
-  end
-
 end

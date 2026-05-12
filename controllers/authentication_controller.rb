@@ -72,7 +72,7 @@ post "/log-in" do
             ## Authenticate employee
 
             session["logged_in"] = true
-            session[:user_id] = @employee.EmployeeID
+            session[:user_id] = @employee.EmployeeID   
 
             @role = @employee.Role
 
