@@ -44,6 +44,10 @@ helpers do
     @current_user ||= Customer.where(CustomerID: session[:customer_id]) if session[:customer_id]
   end
 
+  def current_employee
+    @current_employee ||= Employee.where(EmployeeID: session[:user_id]) if session
+  end
+
   def log_out
     puts "logging out"
   end
@@ -58,4 +62,5 @@ helpers do
       "customer"
     end
   end
+
 end 
