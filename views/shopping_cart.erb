@@ -35,7 +35,7 @@
                                         <% end %>
                                 </div>
 
-                                <form method="post" action="/proxy/4567/customer-dashboard/cart/remove">
+                                <form method="post" action="/customer-dashboard/cart/remove">
                                     <input type="hidden" name="item_id" value="<%= item[:ItemID] %>">
                                     <button class="remove-cart-button" type="submit">Remove</button>
                                 </form>
@@ -51,7 +51,7 @@
 
                     <div class="cart-actions">
                             
-                        <form method="get" action="/proxy/4567/customer-dashboard/fullfilment">
+                        <form method="get" action="/customer-dashboard/fullfilment">
                             <button class="pay-button" type="submit">
                                 Proceed to Payment
                             </button>
@@ -61,7 +61,7 @@
 
                 <% end %>
 
-                <a href="/proxy/4567/customer-dashboard" class="tab-button">
+                <a href="/customer-dashboard" class="tab-button">
                     Back
                 </a>
 

@@ -181,7 +181,7 @@ post "/customer-dashboard/cart/remove" do
       .delete
    end
    
-   redirect "/proxy/4567/customer-dashboard/cart"
+   redirect "/customer-dashboard/cart"
 end
 
 # checkout page
@@ -191,7 +191,7 @@ get "/customer-dashboard/checkout" do
 
   #UN COMMENT ONCE SIGN UP IS SORTED CONFIRMED
   #if session[:customer_id].nil?
-    #redirect "/proxy/4567/log-in"
+    #redirect "/log-in"
   #end
 
   #customer_id = session[:customer_id]
@@ -201,7 +201,7 @@ get "/customer-dashboard/checkout" do
     .first
 
   if cart.nil?
-    redirect "/proxy/4567/customer-dashboard/cart"
+    redirect "/customer-dashboard/cart"
   end
 
   erb :checkout
@@ -215,7 +215,7 @@ get "/customer-dashboard/payment-confirmation" do
     .where(CustomerID: customer_id, OrderStatus: "Cart")
     .first
 
-  redirect "/proxy/4567/customer-dashboard/cart" if cart.nil?
+  redirect "/customer-dashboard/cart" if cart.nil?
 
   cart_items = DB[:OrderItems]
     .join(:Items, ItemID: :ItemID)
@@ -304,7 +304,7 @@ post "/customer-dashboard/fullfilment/select" do
       TotalCost: cart[:TotalCost].to_f + shipping_fee
     )
 
-  redirect "/proxy/4567/customer-dashboard/checkout"
+  redirect "/customer-dashboard/checkout"
 end
 
 get "/customer-dashboard/purchase-history" do
