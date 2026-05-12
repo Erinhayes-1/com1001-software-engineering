@@ -223,6 +223,10 @@ get "/customer-dashboard/payment-complete" do
   erb :payment_confirmation
 end
 
+get "/customer-dashboard/fullfilment" do
+  erb :fullfilment_choice
+end
+
 post "/customer-dashboard/fullfilment/select" do
   customer_id = 1
   order_type = params[:order_type]
