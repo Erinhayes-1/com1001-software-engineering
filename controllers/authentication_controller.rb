@@ -70,7 +70,7 @@ post "/log-in" do
         puts "employee"
         begin 
             @employee = Employee.where(Email: params.fetch("email", "")).first
-            ## Authenticate employee
+            ## Authenticate employee -- Needs to be done
 
             session["logged_in"] = true
             session[:user_id] = @employee.EmployeeID   
