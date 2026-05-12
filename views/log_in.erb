@@ -25,23 +25,26 @@
       </div>
     </nav>  
     
+    
     <div class="login-container">
-      <%if @account_type == "customer"%>
-        <h1 class="form-title">Customer Login</h1>
-      <%elsif @account_type == "employee"%>
-        <h1 class="form-title">Employee Login</h1>
-      <%end%>
-      <form method="post" action="/log-in">
-        <input class="input" type="text" name="email" placeholder="Email" value="<%= h @email %>">
-        <input class="input" type="password" name="password" placeholder="Password" value="<%= h @password %>" >
-        <button type="submit" class="login-btn" name="submit">Log in</button>
-      </form>
+      <div class="login-box">
+        <%if @account_type == "customer"%>
+          <h1 class="form-title">Customer Login</h1>
+        <%elsif @account_type == "employee"%>
+          <h1 class="form-title">Employee Login</h1>
+        <%end%>
+        <form method="post" action="/log-in?account_type=<%=@account_type%>">
+          <input class="input" type="text" name="email" placeholder="Email" value="<%= h @email %>">
+          <input class="input" type="password" name="password" placeholder="Password" value="<%= h @password %>" >
+          <button type="submit" class="login-btn" name="submit">Log in</button>
+        </form>
 
-      <% if @error %>
-        <p>
-          <%= @error %>
-        </p>
-      <% end %>
+        <% if @error %>
+          <p>
+            <%= @error %>
+          </p>
+        <% end %>
+      </div>
     </div>
   </body>
 </html>

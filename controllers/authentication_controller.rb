@@ -3,7 +3,7 @@ get "/sign-up" do
     puts session["logged_in"]
     # puts session[:user_id]
 
-    session[:customer_id] = customer[:CustomerID]
+    # session[:customer_id] = customer.CustomerID
 
     if current_user
         redirect "/customer-dashboard"
@@ -36,9 +36,6 @@ end
 
 get "/customer-log-in" do
   @account_type = "customer"
-  puts "get log in: "
-  puts logged_in?
-
   erb :log_in
 end
 
@@ -50,7 +47,7 @@ end
 post "/log-in" do
 
     #Find user type of account
-    @user_type = get_user_type(params.fetch("email", ""))
+    @user_type = params.fetch("account_type", "")
 
     if @user_type == "customer"
 
@@ -73,6 +70,7 @@ post "/log-in" do
         rescue
             @error = "Invalid email or password"
         end
+    redirect "/customer-log-in"
     elsif @user_type == "employee"
 
         puts "employee"
@@ -102,10 +100,9 @@ post "/log-in" do
         rescue => e
             @error = "Invalid details, please try again"
         end
+      redirect "/employee-log-in"
     end
-
-    erb :log_in
-end
+  end
 
 post "/log-out" do
     puts "logging out...."

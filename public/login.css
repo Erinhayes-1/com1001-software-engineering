@@ -9,6 +9,8 @@
 form {
   display: flex;
   flex-direction: column;
+  justify-content: center;
+  align-items: center;
   gap: 20px;
 }
 
@@ -17,19 +19,30 @@ form {
   height: 30px;
   width: 300px;
   font-size: 20px;
-  background: rgba(232, 209, 179, 0.856);
+  background: var(--cream);
   border: none;
+  transition: all 0.5s;
 }
 
 .input:hover {
-  background: rgba(222, 161, 91, 0.856);
-  color: aliceblue;
+  background: transparent;
+  color: var(--milk);
+  border: 2px solid;
+  border-color: var(--cream);
+}
+
+.input::placeholder {
+  color: rgb(53, 53, 53);
+}
+
+.input:hover::placeholder {
+  color: var(--cream);
 }
 
 .login-btn {
     padding: 1rem 2.5rem;
-    background: var(--espresso);
-    color: var(--steam);
+    background: var(--cream);
+    color: var(--roast);
     text-decoration: none;
     font-weight: 600;
     border-radius: 8px;
@@ -40,12 +53,22 @@ form {
 
 .login-btn:hover {
     background: transparent;
-    color: var(--espresso);
+    color: var(--milk);
     transform: translateY(-2px);
 }
 
 .form-title {
-  padding-bottom: 20px;
+  margin-bottom: 40px;
+  padding: 10px;
   font-size: 40px;
-  font-family: system-ui;
+  font-weight: 1000;
+  color: rgba(250, 197, 118, 0.856);
+  border-radius: 20px;
+}
+
+.login-box {
+  padding: 50px;
+  border-radius: 10px;
+  background-color: var(--roast);
+;
 }
