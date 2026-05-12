@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF=8">
+    <link rel="stylesheet" href="/style.css">
+    <title>customer help page</title>
+</head>
+
+    <body>
+
+        <div class="page">
+            <div class="shell">
+                <div class="card">
+
+                    <h1>Customer Help</h1>
+
+                    <p> Submit a query and we will create a support ticket </p>
+
+                    <% if @error %>
+                        <p style="color: #ff6b6b;"><%= @error %></p>
+                    <% end %>
+
+                    <% if @ticket_id %>
+                        <div class="loyalty-widget">
+                            <h3>Ticket Created</h3>
+                            <p>Your ticket number is: <strong><%= @ticket_id %></strong></p>
+                            <p>Assigned to: <%= @assigned_queue %> queue </p>
+                        </div>
+                    <% end %>
+
+                    <form method="post" action="/customer-help">
+
+                        <select name="issue_type" class="payment_input" required>
+                            <option value="">Select Issue Type</option>
+                            <option value="Refund">Refund Request</option>
+                            <option value="Account">Account Issue</option>
+                            <option value="Payment">Payment Issue</option>
+                        </select>
+
+                        <input
+                            type="number"
+                            name="related_order_id"
+                            class="payment-input"
+                            placeholder="Order ID, if relevant">
+
+                        <textarea
+                            name="query_text"
+                            class="payment_input"
+                            placeholder="Write your query here"
+                            required></textarea>
+
+                        <br><br>
+
+                        <button class="tab-button" type="submit">
+                            Submit query
+                        </button>
+                        
+                    </form>
+
+                    <br>
+
+                    <a href="/" class="tab-button"> Back to home </a>
+
+                </div>
+            </div>
+        <div>
+
+    </body>
+</html>
