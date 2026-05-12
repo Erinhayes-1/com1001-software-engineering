@@ -22,26 +22,13 @@ get "/manager-dashboard/manager-stock-page" do
 end
 
 get "/manager-dashboard/manager-customer-search" do
-    search_term = params[:customer_text_field]
-    all_customers = [
-        {id: 1, name:"Karin Haddon"},
-        {id: 2, name: "Matthew Dobson"},
-        {id: 3, name: "Erin Hayes"},
-        {id: 4, name: "Mohan Roda"},
-        {id: 5, name: "Edward Kinge"},
-        {id: 6, name: "Guy Allison"}
-    ]
+    @customer_search = params.fetch("customer_search", "").strip
 
-    if search_term.nil? || search_term.empty?
-        @customers = all_customers
-    else
-        @customers = all_customers.select do |customer|
-         customer[:name].downcase.include?(search_term.downcase)
-        end
-    end
-
-
-    @search_term = search_term
+    @Customers = if @customer_search.empty?
+                    Customer.all
+                 else
+                    Customer.where(Sequel.ilike(:Name, "%#{@customer_search}%"))
+                 end
     erb :manager_customer_search
 end
 
