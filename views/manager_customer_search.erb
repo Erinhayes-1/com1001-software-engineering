@@ -3,16 +3,17 @@
     <head>
         <meta charset="UTF-8">
         <link rel="stylesheet" href="../style.css">
-        <link rel="stylesheet" href="../manager.css">
+        <link rel="stylesheet" href="../barista.css">
         <title> Manager Customer Search  </title>
     </head>
 
     <body> 
-
-        <nav id="nav-bar">
+      <nav id="nav-bar">
+        <div class="nav">
           <header class ="brand"> 
-            Badly Brewed Coffee
-            </header>
+            <a href="../landing-page">
+            Badly Brewed Coffee </a>
+          </header>
       
             <div class="nav-right">
               <ul class="nav-list">
@@ -24,46 +25,49 @@
         
     
           
-            </div>
-        </nav>
-        
-        <main class="main-barista-dashboard">
-            <h3> Welcome, Manager </h3>
-            <p>Date: <%=Time.now.strftime("%B %d %Y") %></p>
-            <h4> Search for customers. </h4> 
-            
-            <form method ="get" action="">
-             <label for = "customer_text_field">Customer name:</label>
-             <input type="text"
-             id="customer_text_field"
-             name="customer_text_field"
-             value="<%= @search_term %>">
-             <input type="submit" value="Search">
+            <div class="bar-area-date">
+            Logged in: <%=Time.now.strftime("%B %d %Y") %>
+          </div>
+         </div> 
+        </div>
+      </nav>
+      <main class="main-barista-dashboard">
+        <div class="content-container">
 
-             <a href="?">Clear</a>
-           </form>
+        <h2> Search for a customer <h2>
+          <form method ="get" action="">
+            <label for = "customer_text_field">Customer name:</label>
+            <input type="text"
+            id="customer_text_field"
+            name="customer_text_field"
+            value="<%= @search_term %>">
+            <input type="submit" value="Search">
 
-           <table>
-             <thead>
-              <tr>
-                <th>ID</th>
-                <th>Name</th>
-              </tr>
-            </thead>
-            <tbody>
-              <% if @customers&& @customers.empty? %>
-                <tr><td colspan="2">No customers found</td></tr>
-              <% elsif @customers %>
-                <% @customers.each do |customer| %>
-                  <tr>
-                    <td><%= customer[:id] %></td>
-                    <td><%= customer[:name] %></td>
-                  </tr>
+            <a href="?">Clear</a>
+          </form>
+
+
+            <table class="orders-table">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Name</th>
+                </tr>
+              </thead>
+              <tbody>
+                <% if @customers&& @customers.empty? %>
+                  <tr><td colspan="2">No customers found</td></tr>
+                <% elsif @customers %>
+                  <% @customers.each do |customer| %>
+                    <tr>
+                      <td><%= customer[:id] %></td>
+                      <td><%= customer[:name] %></td>
+                    </tr>
+                  <% end %>
                 <% end %>
-              <% end %>
-            </tbody>
-          </table>
-        </main>
+              </tbody>
+            </table>
+          </main>
      
 
         

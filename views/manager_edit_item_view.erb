@@ -1,6 +1,36 @@
 
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <title> Menu Item Edit </title>
+        <link rel="stylesheet" href="../style.css">
+        <link rel="stylesheet" href="../barista.css">
+    </head>
 
+    <body>
+    <nav id="nav-bar">
+        <div class="nav">
+          <header class ="brand"> 
+            <a href="../landing-page">
+            Badly Brewed Coffee </a>
+          </header>
+      
+          <div class="nav-right">
+            <ul class="nav-list">
+              <li><a href="../outgoing-orders/refund-requests" class="tile">Refund Requests</a></li>
+              <li><a href="../manager-dashboard" class="tile">Main Dashboard</a></li>
+              <li><a href="../outgoing-orders/customer-search" class ="tile">Customer Search</a></li>
+            </ul>
+    
+          <div class="bar-area-date">
+            Logged in: <%=Time.now.strftime("%B %d %Y") %>
+          </div>
+         </div> 
+        </div>
+      </nav>
 
+      <h2> Edit a menu item </h2>
       <% if @Item.nil? %>
           <p class="error"><strong>Uknown Item</strong></p>
       <% else %>
