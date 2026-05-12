@@ -1,25 +1,51 @@
 <html>
+  <head>
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="../login.css">
+    <link rel="stylesheet" href="../landingpage.css">
+  </head>
+
   <body>
-    <form method="post" action="/sign-up">
-      <label>Name</label>
-      <input type="text" name="name" value="<%= h @name %>">
+    <nav id="nav-bar">
+      <div class="nav">
+        <header class="brand">
+        <a>Badly Brewed Coffee</a>
+        </header>
 
-      <label>Email</label>
-      <input type="text" name="email" value="<%= h @email %>">
+        <div class="nav-left">
+          <ul class="nav-list">
+              <li><a href="/" class="tile" name="Home">Home</a></li>
+              <%if @account_type == "customer"%>
+                <li><a href="/employee-sign-up" class="tile" name="employee-login">Employee Signup</a></li>
+              <%elsif @account_type == "employee"%>
+                <li><a href="/customer-sign-up" class="tile" name="customer-login">Customer Signup</a></li>
+              <%end%>
+          </ul>
+        </div>
+      </div>
+    </nav>  
 
-      <label>Password</label>
-      <input type="text" name="password" value="<%= h @password %>">
+    <div class="login-container">
+      <div class="login-box">
+        <%if @account_type == "customer"%>
+          <h1 class="form-title">Customer Signup</h1>
+        <%elsif @account_type == "employee"%>
+          <h1 class="form-title">Employee Signup</h1>
+        <%end%>
+        <form method="post" action="/sign-up">
+          <input class="input" type="text" name="name" placeholder="Name" value="<%= h @name %>">
+          <input class="input" type="text" name="email" placeholder="Email" value="<%= h @email %>">
+          <input class="input" type="text" name="password" placeholder="Password" value="<%= h @password %>">
+          <input class="input" type="textarea" name="allergies" placeholder="Allergies" value="<%= h @allergies %>">
+          <button type="submit"  class="login-btn" name="button">Create account</button>
+        </form>
 
-      <label>Allergies</label>
-      <input type="textarea" name="allergies" value="<%= h @allergies %>">
-
-      <button type="submit" name="button">Create account</button>
-    </form>
-
-    <% if @error %>
-      <p>
-        <%= @error %>
-      </p>
-    <% end %>
+        <% if @error %>
+          <p>
+            <%= @error %>
+          </p>
+        <% end %>
+      </div>
+    </div>
   </body>
 </html>

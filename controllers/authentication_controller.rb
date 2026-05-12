@@ -1,10 +1,22 @@
-get "/sign-up" do
+get "/customer-sign-up" do
     puts "get sign up: "
     puts session["logged_in"]
     # puts session[:user_id]
 
     # session[:customer_id] = customer.CustomerID
+    @account_type = "customer"
+    if current_user
+        redirect "/customer-dashboard"
+    end
 
+    erb :sign_up
+end
+
+get "/employee-sign-up" do
+    # puts session[:user_id]
+
+    # session[:customer_id] = customer.CustomerID
+    @account_type = "employee"
     if current_user
         redirect "/customer-dashboard"
     end
