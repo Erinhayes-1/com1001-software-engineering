@@ -250,7 +250,17 @@ post "/customer-dashboard/fullfilment/select" do
   redirect "/proxy/4567/customer-dashboard/checkout"
 end
 
+get "/customer-dashboard/purchase-history" do
+  customer_id = 1
 
+  @orders = DB[:Orders]
+    .where(CustomerID: customer_id)
+    .exclude(OrderStatus: "Cart")
+    .order(Sequel.desc(:OrderDate))
+    .all
+
+  erb :purchase_history
+end
 
 
 
