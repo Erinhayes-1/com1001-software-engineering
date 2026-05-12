@@ -191,6 +191,7 @@ end
 
 
 def add_test_payment_to_db(
+  payment_id: ,
   order_id:,
   store_order_numb: "ONL-500",
   shipping_id: 7001,
@@ -200,6 +201,7 @@ def add_test_payment_to_db(
 
   #create an empty payment object
   payment = Payment.new
+  payment.PaymentID = payment_id
   payment.OrderID = order_id
   payment.StoreOrderNumb = store_order_numb
   payment.PaymentStatus = payment_status
