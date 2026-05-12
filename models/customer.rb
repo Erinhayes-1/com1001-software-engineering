@@ -71,6 +71,9 @@ class Customer < Sequel::Model
     @loyalty_number = "#{SecureRandom.hex(2).upcase}-#{SecureRandom.hex(2).upcase}"
 
     @loyalty = Loyalty.new
+
+    puts "My customer id:"
+    puts self.CustomerID
     @loyalty.CustomerID = self.CustomerID
     
     @loyalty.load(
@@ -79,7 +82,8 @@ class Customer < Sequel::Model
       "StampCount" => 0
     )
 
-    
+    puts "loyalty id:"
+    puts @loyalty.CustomerID
     @loyalty.save
   end
 
