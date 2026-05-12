@@ -147,14 +147,14 @@ body {
 
 .panel.drinks {
     background-image: linear-gradient(rgba(15, 12, 10, 0.62), rgba(15, 12, 10, 0.62)),
-    url("images/drinks.jpg");
+    url("images/beans.png");
     background-size: cover;
     background-position: center;
 }
 
 .panel.beans {
     background-image: linear-gradient(rgba(15, 12, 10, 0.62), rgba(15, 12, 10, 0.62)),
-    url("images/beans.jpg");
+    url("images/drinks.png");
     background-size: cover;
     background-position: center;
 }
