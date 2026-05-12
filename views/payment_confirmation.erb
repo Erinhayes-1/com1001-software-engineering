@@ -21,6 +21,15 @@
 
                 <br>
 
+                <p>Order ID: <%= @order[:OrderID] %></p>
+
+                <p>Order Type: <%= @order[:OrderType] %></p>
+
+                <% if @order[:OrderType] == "Shipping" %>
+                    <p>Shipping ID: <%= @order[:TrackingID] %></p>
+                    <p>Shipping fee added: £3.99</p>
+                <% end %>
+
                 <div class="checkout-buttons">
 
                     <a href="/proxy/4567/customer-dashboard/purchase-history"

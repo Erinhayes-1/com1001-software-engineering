@@ -130,9 +130,10 @@ get "/customer-dashboard/cart" do
     @total_cost = @cart_items.sum do |item|
       item[:Price] * item[:Quantity]
     end
-
-    erb :shopping_cart
   end
+
+  erb :shopping_cart
+  
 end
 
 # favourite item functionality
@@ -206,10 +207,50 @@ get "/customer-dashboard/checkout" do
   erb :checkout
 end
 
-#payment success page
+#payment proccesses
 get "/customer-dashboard/payment-confirmation" do
+  customer_id = 1
+
+  cart = DB[:Orders]
+    .where(CustomerID: customer_id, OrderStatus: "Cart")
+    .first
+
+  @order = cart
+
+  DB[:Orders]
+    .where(OrderID: cart[:OrderID])
+    .update(OrderStatus: "Completed")
+
   erb :payment_confirmation
 end
+
+get "/customer-dashboard/fullfilment" do
+  erb :fullfilment_choice
+end
+
+post "/customer-dashboard/fullfilment/select" do
+  customer_id = 1
+  order_type = params[:order_type]
+
+  shipping_fee = order_type == "Shipping" ? 3.99 : 0
+  shipping_id = order_type == "Shipping" ? rand(100000..999999) : nil
+
+  cart = DB[:Orders]
+    .where(CustomerID: customer_id, OrderStatus: "Cart")
+    .first
+
+  DB[:Orders]
+    .where(OrderID: cart[:OrderID])
+    .update(
+      OrderType: order_type,
+      TrackingID: shipping_id,
+      TotalCost: cart[:TotalCost].to_f + shipping_fee
+    )
+
+  redirect "/proxy/4567/customer-dashboard/checkout"
+end
+
+
 
 
 
