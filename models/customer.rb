@@ -28,6 +28,19 @@ class Customer < Sequel::Model
     self.AccountStatus = "open"
   end
 
+  def permanently_delete
+    ::Order.where(CustomerID: self.CustomerID).each do |order|
+      DB[:OrderItems].where(OrderID: order.OrderID).delete
+      DB[:Payments].where(OrderID: order.OrderID).delete
+      DB[:Refunds].where(OrderID: order.OrderID).delete
+    end
+    DB[:Orders].where(CustomerID: self.CustomerID).delete
+    DB[:Accessibility].where(CustomerID: self.CustomerID).delete
+    DB[:Loyalty].where(CustomerID: self.CustomerID).delete
+    DB[:Refunds].where(CustomerID: self.CustomerID).delete
+    DB[:Customers].where(CustomerID: self.CustomerID).delete
+  end
+
 
   def self.id_exists?(id)
     return false if id.nil?

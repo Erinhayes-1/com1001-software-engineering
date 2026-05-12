@@ -24,6 +24,10 @@ class Employee < Sequel::Model
     self.save_changes
   end
 
+  def permanently_delete
+    self.destroy
+  end
+
   def self.id_exists?(id)
     return false if id.nil?
     return false unless str_digits?(id.to_s)

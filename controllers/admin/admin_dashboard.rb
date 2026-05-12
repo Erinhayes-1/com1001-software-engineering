@@ -1,6 +1,17 @@
 require 'bcrypt'
 
 get "/admin-dashboard" do
+  accounts = Customer.all
+  accounts += Employee.all
+
+  # Suspend all accounts inactive for over 6 months
+  accounts.each do |account|
+    if account.AccountStatus == "open" && account.LastLoginTime.to_date < Date.today << 6
+      account.suspend_account
+    elsif account.AccountStatus == "deleted"
+      account.permanently_delete
+    end
+  end
   session[:reset_password] = false
   if session[:selected_tab] == "open"
     redirect "/admin-dashboard/admin-open-accounts"
@@ -16,14 +27,6 @@ end
 get "/admin-dashboard/admin-open-accounts" do
   set_checks
   session[:selected_tab] = "open"
-  get_accounts
-
-  # Suspend all accounts inactive for over 6 months
-  @accounts.each do |account|
-    if account.AccountStatus == "open" && account.LastLoginTime.to_date < Date.today << 6
-      account.suspend_account
-    end
-  end
   get_accounts
 
   erb :"admin/admin_dashboard"
@@ -45,7 +48,7 @@ end
 
 post "/admin-dashboard/account-search" do
   set_checks
-  search_term = params[:account_search_field]
+search_term = params[:account_search_field].to_s.strip
   @accounts = []
 
   # Get all customers depending on selected tab
@@ -180,6 +183,7 @@ get "/delete" do
   account = get_account(account_type, id)
   if account.valid?
     account.delete_account
+    account.LastLoginTime = Time.now
   end
 
   account.save_changes
@@ -220,6 +224,7 @@ post "/admin-dashboard/modify-all-selected" do
         account.suspend_account
       elsif action == "delete"
         account.delete_account
+        account.LastLoginTime = Time.now
       elsif action == "reactivate" || action == "restore"
         account.reactivate_account
       end

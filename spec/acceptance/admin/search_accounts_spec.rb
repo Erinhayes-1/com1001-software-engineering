@@ -49,4 +49,39 @@ RSpec.describe "Check if accounts are correctly displayed on admin dashboard whe
       expect(page).to have_link "bob"
     end
   end
+
+  context "When a name is input in capitals" do
+    it "shows accounts with that name" do
+      date = Date.current
+      add_test_customer_to_db(name:"bob",
+                        email: "bob@mail.com",
+                        password: "pass",
+                        status: "open",
+                        creation_date: date,
+                        last_login: date
+                        )
+      visit "/admin-dashboard/admin-open-accounts"
+      fill_in "account_search_field", with: "BOB"
+      click_on "Search"
+      expect(page).to have_link "bob"
+    end
+  end
+
+  context "When an input has whitespaces" do
+    it "shows correct accounts containing that input in name" do
+      date = Date.current
+      add_test_customer_to_db(name:"bob",
+                        email: "bob@mail.com",
+                        password: "pass",
+                        status: "open",
+                        creation_date: date,
+                        last_login: date
+                        )
+      visit "/admin-dashboard/admin-open-accounts"
+      fill_in "account_search_field", with: "   b   "
+      click_on "Search"
+      expect(page).to have_link "bob"
+    end
+  end
+
 end
