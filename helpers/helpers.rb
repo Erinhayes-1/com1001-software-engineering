@@ -71,4 +71,21 @@ helpers do
     end
   end
 
+  def redirect_user(role)
+    puts role
+
+    case role
+    when "Customer"
+        redirect "/customer-dashboard"
+    when "Admin"
+        redirect "/admin-dashboard/admin-open-accounts"
+    when "Manager"
+        redirect "/manager-dashboard"
+    when "Barista"
+        redirect "/barista-dashboard"
+    else
+        puts "Invalid user role"
+        raise ArgumentError, "Invalid user role"
+    end
+  end
 end 

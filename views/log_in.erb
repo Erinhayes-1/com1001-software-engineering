@@ -1,49 +1,47 @@
+
+<!DOCTYPE html>
 <html>
   <head>
+    <meta charset="UTF-8" />
     <link rel="stylesheet" href="../style.css">
-    <link rel="stylesheet" href="../login.css">
-    <link rel="stylesheet" href="../landingpage.css">
+    <link rel="stylesheet" href="../loginsignup.css">
+    <link rel="stylesheet" href="../barista.css">
+    <title> Login Page </title>
   </head>
-  <body>
 
-    <nav id="nav-bar">
+  <body>
+  <nav id="nav-bar">
       <div class="nav">
         <header class="brand">
-        <a>Badly Brewed Coffee</a>
+        <a href="/landing-page">Badly Brewed Coffee</a>
         </header>
 
-        <div class="nav-left">
+        <div class="nav-right">
           <ul class="nav-list">
-              <li><a href="/" class="tile" name="Home">Home</a></li>
-              <%if @account_type == "customer"%>
-                <li><a href="/employee-log-in" class="tile" name="employee-login">Employee Login</a></li>
-              <%elsif @account_type == "employee"%>
-                <li><a href="/customer-log-in" class="tile" name="customer-login">Customer Login</a></li>
-              <%end%>
+              <li><a href="/proxy/4567/sign-up" class="tile">Sign up</a></li>
+              <li><a href="/customer-help" class="tile"> Customer Help</a></li>
           </ul>
         </div>
       </div>
-    </nav>  
-    
-    
-    <div class="login-container">
-      <div class="login-box">
-        <%if @account_type == "customer"%>
-          <h1 class="form-title">Customer Login</h1>
-        <%elsif @account_type == "employee"%>
-          <h1 class="form-title">Employee Login</h1>
-        <%end%>
-        <form method="post" action="/log-in?account_type=<%=@account_type%>">
-          <input class="input" type="text" name="email" placeholder="Email" value="<%= h @email %>">
-          <input class="input" type="password" name="password" placeholder="Password" value="<%= h @password %>" >
-          <button type="submit" class="login-btn" name="submit">Log in</button>
-        </form>
+    </nav>
+    <div class="login-page">
+      <div class="login-card">
+        <h2> Log In </h2>
+        <form method="post" action="/log-in" class="login-form">
+          <label>Email</label>
+          <input type="text" name="email" value="<%= h @email %>">
 
-        <% if @error %>
-          <p>
-            <%= @error %>
-          </p>
-        <% end %>
+          <label>Password</label>
+          <input type="text" name="password" value="<%= h @password %>" >
+
+          <button type="submit" name="submit" class="login-btn">Log in</button>
+      </form>
+
+      <% if @error %>
+        <p class="error-message">
+          <%= @error %>
+        </p>
+      <% end %>
       </div>
     </div>
   </body>

@@ -3,9 +3,9 @@ get "/customer-sign-up" do
     # puts session["logged_in"]
     # puts session[:user_id]
 
-    @account_type = "customer"
     if current_user
-        redirect "/customer-dashboard"
+        @role = session[:user_type]
+        redirect_user(@role)
     end
 
     erb :sign_up
@@ -37,10 +37,12 @@ post "/sign-up" do
     end
 end
 
-get "/customer-log-in" do
-  @account_type = "customer"
-  erb :log_in
-end
+get "/log-in" do
+    if logged_in?
+        puts "user type"
+        puts session[:user_type]
+        redirect_user(session[:user_type])
+    end
 
 get "/employee-log-in" do
   @account_type = "employee"
@@ -49,15 +51,17 @@ end
 
 post "/log-in" do
 
-    #Find user type of account
-    @user_type = params.fetch("account_type", "")
+    begin 
+        #Find user type of account
+        @user_type = get_user_type(params.fetch("email", ""))
 
-    if @user_type == "customer"
+        if @user_type == "customer"
 
-        begin 
             @customer = Customer.where(Email: params.fetch("email", "")).first
             @customer.authenticate(params.fetch("password", ""))
             
+            session.clear
+
             # Handle deleted/suspended accounts
             if @customer.AccountStatus == "deleted"
                 raise "Your account has been deleted"
@@ -70,41 +74,30 @@ post "/log-in" do
             session[:user_type] = "customer"
 
             redirect "/customer-dashboard"
-        rescue
-            @error = "Invalid email or password"
-        end
-    redirect "/customer-log-in"
-    elsif @user_type == "employee"
+        elsif @user_type == "employee"
 
-        puts "employee"
-        begin 
+            puts "employee"
             @employee = Employee.where(Email: params.fetch("email", "")).first
             ## Authenticate employee -- Needs to be done
 
+            session.clear
+
             session["logged_in"] = true
-            session[:user_id] = @employee.EmployeeID  
+            session[:user_id] = @employee.EmployeeID
+
             @role = @employee.Role
 
-            case @role
-            when "Admin"
-                session[:user_type] = "admin"
-                redirect "/admin-dashboard"
-            when "Manager"
-                session[:user_type] = "manager"
-                redirect "/manager-dashboard"
-            when "Barista"
-                session[:user_type] = "barista"
-                redirect "/barista-dashboard"
-            else
-                puts "Error, role is not correct"
-            end
-
-        rescue => e
-            @error = "Invalid details, please try again"
+            session[:user_type] = @role
+            redirect_user(@role)
+        else
+            raise ArgumentError
         end
-      redirect "/employee-log-in"
+    rescue
+        @error = "Invalid details, please try again"
     end
-  end
+    
+    erb :log_in
+end
 
 post "/log-out" do
     puts "logging out...."
