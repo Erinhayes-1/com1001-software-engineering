@@ -1,24 +1,48 @@
+
+<!DOCTYPE html>
 <html>
   <head>
+    <meta charset="UTF-8" />
     <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="../loginsignup.css">
+    <link rel="stylesheet" href="../barista.css">
+    <title> Login Page </title>
   </head>
+
   <body>
-    <div>
-      <form method="post" action="/log-in">
-        <label>Email</label>
-        <input type="text" name="email" value="<%= h @email %>">
+  <nav id="nav-bar">
+      <div class="nav">
+        <header class="brand">
+        <a href="/landing-page">Badly Brewed Coffee</a>
+        </header>
 
-        <label>Password</label>
-        <input type="text" name="password" value="<%= h @password %>" >
+        <div class="nav-right">
+          <ul class="nav-list">
+              <li><a href="/proxy/4567/sign-up" class="tile">Sign up</a></li>
+              <li><a href="/customer-help" class="tile"> Customer Help</a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+    <div class="login-page">
+      <div class="login-card">
+        <h2> Log In </h2>
+        <form method="post" action="/log-in" class="login-form">
+          <label>Email</label>
+          <input type="text" name="email" value="<%= h @email %>">
 
-        <button type="submit" name="submit">Log in</button>
+          <label>Password</label>
+          <input type="text" name="password" value="<%= h @password %>" >
+
+          <button type="submit" name="submit" class="login-btn">Log in</button>
       </form>
 
       <% if @error %>
-        <p>
+        <p class="error-message">
           <%= @error %>
         </p>
       <% end %>
+      </div>
     </div>
   </body>
 </html>
