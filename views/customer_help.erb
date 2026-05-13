@@ -29,6 +29,22 @@
                         </div>
                     <% end %>
 
+                    <% if @return_label && @external_tracking_id %>
+                        <div class="loyalty-wiget">
+                            <h3> Postal Return Details </h3>
+
+                            <p>
+                                Return Label:
+                                <strong><%= @return_label %></strong>
+                            </p>
+
+                            <p>
+                                External Tracking ID:
+                                <strong><%= @external_tracking_id %></strong>
+                            </p>
+                        </div>
+                    <% end %>
+
                 <form method="post" action="/customer-help">
 
                     <div class="form-group">
