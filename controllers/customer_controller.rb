@@ -138,8 +138,9 @@ end
 
 # favourite item functionality
 post "/customer-dashboard/favourites/toggle" do
+redirect "/log-in" if session[:customer_id].nil?
+
   item_id = params[:item_id].to_i
-  puts "fav id: #{item_id}"
   customer_id = session[:customer_id]
 
   favourite = DB[:Favourites]
