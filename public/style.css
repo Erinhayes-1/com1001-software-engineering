@@ -484,9 +484,3 @@ body {
     border-bottom: 1px solid rgba(201, 138, 74, 0.35);
     text-align: center;
 }
-
-.loyalty-widget {
-    margin-top: 20px;
-    padding: 15px;
-    border: 1px solid rgba(201,138,74,0.35);
-}
