@@ -67,7 +67,7 @@ def calculate_days_elapsed
 end
 
 def sort_barista_tickets
-    status = pararms[:status]
+    status = params[:status]
 
     @barista_tickets = DB[:HelpTickets]
         .where(AssignedQueue: "Barista")
