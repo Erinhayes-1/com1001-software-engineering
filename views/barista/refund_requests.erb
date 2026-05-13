@@ -31,7 +31,7 @@
 
    <main class="main-barista-dashboard">
         <div class="content-container">
-            <h2>Refund Requests (<%= @all_refunds.count%>)</h2>
+            <h2>Refund Requests (<%= @barista_tickets.count %>)</h2>
             <form method="get" action="">
               <div class="filter-container">
                 <select name="status" id="status" class="filter-dropdown-list">
@@ -53,50 +53,46 @@
             <table class="orders-table">
               <thead>
                 <tr>
-                    <th> Refund ID </th>
-                    <th> Order ID </th>
+                    <th> Ticket ID </th>
                     <th> Customer ID </th>
+                    <th> Order ID </th>
+                    <th> Issue Type </th>
+                    <th> Query </th>
+                    <th> Return Method </th>
+                    <th> Return Label </th>
                     <th> Tracking ID </th>
-                    <th> Reason </th>
-                    <th> Refund Amount </th>
-                    <th> Payment Method </th>
                     <th> Status </th>
-                    <th> Time Elapsed </th>
+                    <th> Created At </th>
                 </tr>
               </thead>
               <tbody>
-                <% @all_refunds.each do |refund| %>
-
-                <% days_diff = @days_elapsed[refund.RefundID]%>
+                <% @barista_tickets.each do |ticket| %>
                 <tr>
-                    <td>#<%=refund.RefundID %></td>
-                    <td>#<%=refund.OrderID %></td>
-                    <td>#<%=refund.CustomerID %></td>
-                    <td><%=refund.ExternalTrackID%></td>
-                    <td><%=refund.Reason %></td>
-                    <td>£<%=refund.RefundAmount %></td>
-                    <td><%=refund.order.payment.PaymentMethod%></td>
+                    <td>#<%= ticket[:TicketID] %></td>
+                    <td>#<%= ticket[:CustomerID] %></td>
+                    <td>#<%= ticket[:RelatedOrderID] %></td>
+                    <td>#<%= ticket[:IssueType] %></td>
+                    <td>#<%= ticket[:QueryText] %></td>
+                    <td>#<%= ticket[:ReturnMethod] || "n/a" %></td>
+                    <td>#<%= ticket[:ReturnLabel] || "n/a" %></td>
+                    <td>#<%= ticket[:ExternalTrackingID] || "n/a" %></td>
+                    
                     <td>
-                    <!-- Status dropdown -->
-                    <form method="get" action="">
-                      <input type="hidden" name="refund_id" value="<%= refund.RefundID %>">
-                      <input type="hidden" name="manual_update" value="true">
-                      <!-- sticky filter -->
-                      <input type="hidden" name="status" value="<%= params[:status] %>">
+                      <form method="post" action="/refund-requests/update-status">
+                        <input type="hidden" name="ticket_id" value="<%= ticket[:TicketID] %>">
 
-                      <select name="refund_status" class="status-select-list">
-                        <option value="Pending" <%='selected' if refund.RefundStatus == 'Pending' %>>Pending</option>
-                        <option value="Approved" <%='selected' if refund.RefundStatus == 'Approved' %>>Approved</option>
-                        <option value="Rejected" <%='selected' if refund.RefundStatus == 'Rejected' %>>Rejected</option>
-                      </select>
-                      <button type="submit" class="apply-btn">Apply</button>
-                    </form>
+                        <select>
+                          <option value="Open" <%= 'selected' if ticket[:TicketStatus] == 'Open' %>>Open</option>
+                          <option value="Approved" <%= 'selected' if ticket[:TicketStatus] == 'Approved' %>>Approved</option>
+                          <option value="Rejected" <%= 'selected' if ticket[:TicketStatus] == 'Rejected' %>>Rejected</option>
+                          <option value="Closed" <%= 'selected' if ticket[:TicketStatus] == 'Closed' %>>Closed</option>
+                        </select>
+
+                        <button type="submit" class="apply-btn">Apply</button>
+                      </form>
                     </td>
-                    <!-- time elapsed display -->
-                    <td class="<%= 'expired' if days_diff && days_diff > 14 %>">
-                      <%= days_diff ? "#{days_diff} days" : "n/a" %> 
-                      <%= "(Expired)" if days_diff && days_diff > 14 %>
-                    </td>
+
+                    <td><%= ticket[:CreatedAt] %></td>
                 </tr>
                <%end%>
               </tbody>

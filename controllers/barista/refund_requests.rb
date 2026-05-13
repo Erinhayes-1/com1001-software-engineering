@@ -4,6 +4,7 @@ def handle_refund_requests
     update_refund_status
     filtering_refunds
     calculate_days_elapsed
+    sort_barista_tickets
      
     erb :"barista/refund_requests"
 end
@@ -65,6 +66,31 @@ def calculate_days_elapsed
     end
 end
 
+def sort_barista_tickets
+    status = pararms[:status]
+
+    @barista_tickets = DB[:HelpTickets]
+        .where(AssignedQueue: "Barista")
+
+    if status && status != ""
+        @barista_tickets = @barista_tickets.where(TicketStatus: status)
+    end
+
+    @barista_tickets = @barista_tickets
+        .order(Sequel.desc(:CreatedAt))
+        .all
+end
+
+def update_status 
+    ticket_id = params[:ticket_id]
+    ticket_status = params[:ticket_status]
+
+    DB[:HelpTickets]
+        .where(TicketID: ticket_id)
+        .update(TicketStatus: ticket_status)
+
+    redirect "/barista-dashboard/refund-requests"
+end
 
 #paths
 get "/outgoing-orders/refund-requests" do
@@ -75,6 +101,4 @@ get "/barista-dashboard/refund-requests" do
     handle_refund_requests
 end
 
-get "/customer-search/refund-requests" do
-  handle_refund_requests
-end
+
