@@ -1,0 +1,25 @@
+<html>
+  <head>
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="../admin.css">
+    <link rel="stylesheet" href="../signup.css">
+    <title> Log Details </title>
+  </head>
+  <body>
+    <a href="/admin-log-details?log_id=<%=@refund.RefundID%>&log_type=refund" 
+      class="submit-button" id="back-button">←</a>
+    
+    <form method="post" action="/update-refund?refund_id=<%=@refund.RefundID%>">
+
+      <div class="select-box">
+        <label for="status-update">Refund status</label>
+        <select name="status" id="status-update">
+          <option value="Rejected">Rejected</option>
+          <option value="Pending">Pending</option>
+        </select>
+      </div>
+
+    <button type="submit" class="login-btn" name="button">Update refund</button>
+    </form>
+  </body>
+</html>

@@ -12,12 +12,13 @@
       <div class="log-info-div">
         <p class="card" id="log-info-cards"><b>Refund amount: </b>£<%=@log.RefundAmount%></p>
         <p class="card" id="log-info-cards"><b>Refund status: </b><%=@log.RefundStatus%></p>
-        <p class="card" id="log-info-cards"><b>Refund status: </b><%=@log.RefundStatus%></p>
         <p class="card" id="log-info-cards"><b>Refund date: </b><%=@log.RefundDate.to_date%></p>
         <p class="card" id="log-info-cards"><b>Customer id: </b><%=@log.CustomerID%></p>
         <p class="card" id="log-info-cards"><b>Order id: </b><%=@log.OrderID%></p>
         <p class="card" id="log-info-cards"><b>External tracking id: </b><%=@log.ExternalTrackID%></p>
         <p class="card" id="log-info-cards"><b>Reason: </b><%=@log.Reason%></p>
+        <a class="update-btn" href="/admin-log-details/update-refund?log_id=<%=@log.RefundID%>" 
+          id="update-payments">Update Refund</a>
       </div>
 
     <%elsif session[:log_type] == "payment"%>
@@ -29,7 +30,7 @@
         <p class="card" id="log-info-cards"><b>Store order number: </b><%=@log.StoreOrderNumb%></p>
         <p class="card" id="log-info-cards"><b>Order id: </b><%=@log.OrderID%></p>
         <a class="update-btn" href="/admin-log-details/update-payment?log_id=<%=@log.PaymentID%>" 
-          id="update-payments">Update Payments</a>
+          id="update-payments">Update Payment</a>
       </div>
 
     <%elsif session[:log_type] == "order"%>
