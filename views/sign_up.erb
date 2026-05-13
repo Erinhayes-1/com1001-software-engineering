@@ -14,12 +14,8 @@
 
         <div class="nav-left">
           <ul class="nav-list">
-              <li><a href="/" class="tile" name="Home">Home</a></li>
-              <%if @account_type == "customer"%>
-                <li><a href="/employee-sign-up" class="tile" name="employee-login">Employee Signup</a></li>
-              <%elsif @account_type == "employee"%>
-                <li><a href="/customer-sign-up" class="tile" name="customer-login">Customer Signup</a></li>
-              <%end%>
+            <li><a href="/" class="tile" name="Home">Home</a></li>
+            <li><a href="/customer-log-in" class="tile" name="customer-login">Customer Login</a></li>
           </ul>
         </div>
       </div>
@@ -27,18 +23,24 @@
 
     <div class="login-container">
       <div class="login-box">
-        <%if @account_type == "customer"%>
-          <h1 class="form-title">Customer Signup</h1>
-        <%elsif @account_type == "employee"%>
-          <h1 class="form-title">Employee Signup</h1>
-        <%end%>
-        <form method="post" action="/sign-up?account_type=<%=@account_type%>">
+        <h1 class="form-title">Customer Signup</h1>
+        <form method="post" action="/sign-up">
           <input class="input" type="text" name="name" placeholder="Name" value="<%= h @name %>">
           <input class="input" type="text" name="email" placeholder="Email" value="<%= h @email %>">
           <input class="input" type="text" name="password" placeholder="Password" value="<%= h @password %>">
-          <%if @account_type == "customer"%>
-            <input class="input" type="textarea" name="allergies" placeholder="Allergies" value="<%= h @allergies %>">
-          <%end%>
+          <div class="select-box">
+            <label for="allergy-select">Allergies</label>
+            <select name="allergies" id="allergy-select">
+              <option value="None">None</option>
+              <option value="Nuts">Nuts</option>
+              <option value="Gluten">Gluten</option>
+              <option value="Eggs">Eggs</option>
+              <option value="Shellfish">Shellfish</option>
+              <option value="Fish">Fish</option>
+              <option value="Soy">Soy</option>
+              <option value="Mustard">Mustard</option>
+            </select>
+          </div>
           <button type="submit"  class="login-btn" name="button">Create account</button>
         </form>
 

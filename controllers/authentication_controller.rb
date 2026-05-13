@@ -11,18 +11,6 @@ get "/customer-sign-up" do
     erb :sign_up
 end
 
-get "/employee-sign-up" do
-    # puts session[:user_id]
-
-    # session[:customer_id] = customer.CustomerID
-    @account_type = "employee"
-    if current_user
-        redirect "/customer-dashboard"
-    end
-
-    erb :sign_up
-end
-
 post "/sign-up" do
     puts "post sign up: "
     # puts session["logged_in"]
@@ -49,7 +37,7 @@ post "/sign-up" do
       else 
           @error = "An account with that email already exists"
       end
-    else
+    end
       
 end
 

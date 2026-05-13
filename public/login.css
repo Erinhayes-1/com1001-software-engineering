@@ -74,3 +74,38 @@ form {
   padding-right: 20px;
   background-color: var(--roast);
 }
+
+select {
+  border-radius: 8px;
+  height: 43px;
+  width: 300px;
+  font-size: 20px;
+  color: rgb(53, 53, 53);
+  background: var(--cream);
+  border: none;
+  transition: all 0.5s;
+}
+
+select option {
+  background-color: var(--roast);
+  color: var(--milk);
+  border: 2px solid var(--cream);
+}
+
+select:hover {
+  background: transparent;
+  color: var(--milk);
+  border: 2px solid;
+  border-color: var(--cream);
+}
+
+.select-box {
+  display: flex;
+  flex-direction: column;
+  gap: 0px;
+}
+
+label {
+  color: var(--cream);
+  padding-left: 3px;
+}
