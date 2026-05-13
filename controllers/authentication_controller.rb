@@ -38,11 +38,14 @@ post "/sign-up" do
 end
 
 get "/log-in" do
-    if logged_in?
-        puts "user type"
-        puts session[:user_type]
-        redirect_user(session[:user_type])
-    end
+  if logged_in?
+    puts "user type"
+    puts session[:user_type]
+    redirect_user(session[:user_type])
+  end
+  @account_type = "customer"
+  erb :log_in
+end
 
 get "/employee-log-in" do
   @account_type = "employee"
