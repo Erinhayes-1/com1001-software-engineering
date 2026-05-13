@@ -1,53 +1,59 @@
 <!DOCTYPE html>
 <html>
   <head>
-    <meta charset="UTF-8" />
-    <link rel="stylesheet" href="../barista.css">
     <link rel="stylesheet" href="../style.css">
-    <link rel="stylesheet" href="../loginsignup.css">
-    <title> Create Account </title>
+    <link rel="stylesheet" href="../login.css">
+    <link rel="stylesheet" href="../landingpage.css">
   </head>
 
   <body>
     <nav id="nav-bar">
       <div class="nav">
-          <header class="brand">
-            <a href="/landing-page">Badly Brewed Coffee</a>
-          </header>
+        <header class="brand">
+        <a href="/landing-page">Badly Brewed Coffee</a>
+        </header>
 
-          <div class="nav-right">
-            <ul class="nav-list">
-              <li><a href="/proxy/4567/log-in" class="tile">Log In</a></li>
-              <li><a href="/customer-help" class="tile"> Customer Help</a></li>
-            </ul>
-          </div>
+        <div class="nav-left">
+          <ul class="nav-list">
+            <li><a href="/customer-log-in" class="tile" name="customer-login">Login</a></li>
+            <li><a href="/customer-help" class="tile">Customer Help</a></li>
+          </ul>
         </div>
-      </nav>
+      </div>
+    </nav>  
 
-      <div class="login-page">
-        <div class="login-card">
-          <h2> Create Account </h2>
+    <div class="login-container">
+      <div class="login-box">
+        <h1 class="form-title">Create Account</h1>
+        
+        <form method="post" action="/sign-up">
+          <input class="input" type="text" name="name" placeholder="Name" value="<%= h @name %>">
+          <input class="input" type="text" name="email" placeholder="Email" value="<%= h @email %>">
+          <input class="input" type="text" name="password" placeholder="Password" value="<%= h @password %>">
 
-          <form method="post" action="/sign-up" class="login-form">
-            <label for="name"> Full Name</label>
-            <input type="text" name="name" value="<%= h @name %>">
+          <div class="select-box">
+            <label for="allergy-select">Allergies</label>
+            <select name="allergies" id="allergy-select">
+              <option value="None">None</option>
+              <option value="Nuts">Nuts</option>
+              <option value="Gluten">Gluten</option>
+              <option value="Eggs">Eggs</option>
+              <option value="Shellfish">Shellfish</option>
+              <option value="Fish">Fish</option>
+              <option value="Soy">Soy</option>
+              <option value="Mustard">Mustard</option>
+            </select>
+          </div>
 
-            <label for="email">Email Address</label>
-            <input type="text" name="email" value="<%= h @email %>">
+          <button type="submit"  class="login-btn" name="button">Create account</button>
+        </form>
 
-            <label for="password">Password</label>
-            <input type="text" name="password" value="<%= h @password %>">
-
-            <label for="allergies">Allergies</label>
-            <input type="textarea" name="allergies" value="<%= h @allergies %>">
-
-            <button type="submit" name="button" class="login-btn">Create account</button>
-          </form>
-
-    <% if @error %>
-      <p class="error-message">
-        <%= @error %>
-      </p>
-    <% end %>
+        <% if @error %>
+          <p>
+            <%= @error %>
+          </p>
+        <% end %>
+      </div>
+    </div>
   </body>
 </html>

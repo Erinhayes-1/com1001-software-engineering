@@ -1,6 +1,6 @@
-get "/sign-up" do
+get "/customer-sign-up" do
     puts "get sign up: "
-    puts session["logged_in"]
+    # puts session["logged_in"]
     # puts session[:user_id]
 
     if current_user
@@ -13,8 +13,8 @@ end
 
 post "/sign-up" do
     puts "post sign up: "
-    puts session["logged_in"]
-    puts session[:user_id]
+    # puts session["logged_in"]
+    # puts session[:user_id]
 
     # Check if the user has an account already
     @customers = Customer.where(Email: params.fetch("email", ""))
@@ -25,6 +25,10 @@ post "/sign-up" do
 
         @customer.signup(params)
         @customer.save
+
+        session[:logged_in] = true
+        session[:user_id] = @customer.CustomerID
+        session[:user_type] = "customer"
 
         # Redirect user to their dashboard
         redirect '/customer-dashboard'
@@ -40,7 +44,9 @@ get "/log-in" do
         redirect_user(session[:user_type])
     end
 
-    erb :log_in
+get "/employee-log-in" do
+  @account_type = "employee"
+  erb :log_in
 end
 
 post "/log-in" do
@@ -63,7 +69,7 @@ post "/log-in" do
                 raise "Your account has been suspended"
             end
 
-            session["logged_in"] = true
+            session[:logged_in] = true
             session[:user_id] = @customer.CustomerID
             session[:user_type] = "customer"
 

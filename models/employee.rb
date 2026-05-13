@@ -34,7 +34,7 @@ class Employee < Sequel::Model
     return false if Employee[id].nil?
     true
   end
-
+  
   # Takes in the employees password and returns the hashed password
   def self.encrypt_password(password) 
     return BCrypt::Password.create(password)
