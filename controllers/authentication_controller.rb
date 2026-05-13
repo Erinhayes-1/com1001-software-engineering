@@ -71,6 +71,11 @@ post "/log-in" do
             @employee = Employee.where(Email: params.fetch("email", "")).first
             ## Authenticate employee -- Needs to be done
 
+            if !@employee
+                puts "ArgumentError"
+                raise ArgumentError
+            end
+
             session.clear
 
             session["logged_in"] = true
@@ -84,6 +89,7 @@ post "/log-in" do
             session[:user_type] = @role.downcase
         end
     rescue
+        puts "log in error"
         @error = "Invalid details, please try again"
     end
     
