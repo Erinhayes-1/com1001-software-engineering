@@ -21,6 +21,7 @@
                         <thead>
                             <tr>
                                 <th>Date</th>
+                                <th>Items</th>
                                 <th>Cost Paid</th>
                                 <th>Status</th>
                             </tr>
@@ -30,6 +31,19 @@
                             <% @orders.each do |order| %>
                                 <tr>
                                     <td><%= order[:OrderDate] %></td>
+                                    <td>
+                                        <% (@order_items[order[:OrderID]] || []).each do |item| %>
+                                            <div>
+                                                <%= item[:CoffeeType] || item[:ItemDescription] %>
+                                                x<%= item[:Quantity] %>
+
+                                                <% if item[:MilkType] && item[:Size] %>
+                                                    (<%= item[:Size] %>, <%= item[:MilkType] %>)
+                                                <% end %>
+
+                                            </div>
+                                        <% end %>
+                                    </td>
                                     <td><%= order[:TotalCost].to_f.round(2) %></td>
                                     <td><%= order[:OrderStatus] %></td>
                                 </tr>

@@ -128,7 +128,7 @@ get "/customer-dashboard/cart" do
       .all
 
     @total_cost = @cart_items.sum do |item|
-      item[:Price] * item[:Quantity]
+      item[:Price].to_f * item[:Quantity].to_i
     end
   end
 
@@ -262,7 +262,13 @@ get "/customer-dashboard/payment-confirmation" do
       Discount: free_drink_discount
     )
 
-  final_total = cart[:TotalCost].to_f - free_drink_discount
+  items_total = cart_items.sum do |item|
+    item[:Price].to_f * item[:Quantity].to_i
+  end
+
+  shipping_fee = cart[:OrderType] == "Shipping" ? 3.99 : 0
+
+  final_total = items_total + shipping_fee - free_drink_discount
   final_total = 0 if final_total < 0
 
   DB[:Orders]
@@ -271,6 +277,7 @@ get "/customer-dashboard/payment-confirmation" do
       TotalCost: final_total,
       OrderStatus: "Completed"
     )
+
 
   @order = DB[:Orders].where(OrderID: cart[:OrderID]).first
   @free_drink_discount = free_drink_discount
@@ -318,6 +325,23 @@ get "/customer-dashboard/purchase-history" do
     .exclude(OrderStatus: "Cart")
     .order(Sequel.desc(:OrderDate))
     .all
+
+  @order_items = {}
+
+  @orders.each do |order|
+    @order_items[order[:OrderID]] = DB[:OrderItems]
+      .join(:Items, ItemID: :ItemID)
+      .where(OrderID: order[:OrderID])
+      .select(
+        :CoffeeType,
+        :ItemDescription,
+        :Quantity,
+        Sequel[:OrderItems][:Price],
+        :Milktype,
+        :Size
+      )
+      .all
+  end
 
   erb :purchase_history
 end
