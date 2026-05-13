@@ -29,11 +29,27 @@
                         </div>
                     <% end %>
 
+                    <% if @return_label && @external_tracking_id %>
+                        <div class="loyalty-widget">
+                            <h3> Postal Return Details </h3>
+
+                            <p>
+                                Return Label:
+                                <strong><%= @return_label %></strong>
+                            </p>
+
+                            <p>
+                                External Tracking ID:
+                                <strong><%= @external_tracking_id %></strong>
+                            </p>
+                        </div>
+                    <% end %>
+
                 <form method="post" action="/customer-help">
 
                     <div class="form-group">
                         <label for="issue_type">Issue Type</label>
-                        <select name="issue_type" id="issue_type" class="payment_input" required>
+                        <select name="issue_type" id="issue_type" class="payment-input" required>
                             <option value="">Select Issue Type</option>
                             <option value="Refund">Refund Request</option>
                             <option value="Account">Account Issue</option>
@@ -48,6 +64,15 @@
                             name="related_order_id"
                             class="payment-input"
                             placeholder="Order ID, if relevant">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="return_method">Return Method</label>
+                        <select name="return_method" id="return_method" class="payment-input">
+                            <option value="">Return method, if relevant</option>
+                            <option value="InStore">Return in store</option>
+                            <option value="Postal">Postal return</option>
+                        </select>
                     </div>
 
                     <div class="form-group">

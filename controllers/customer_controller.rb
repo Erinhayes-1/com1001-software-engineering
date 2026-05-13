@@ -306,6 +306,11 @@ post "/customer-dashboard/fullfilment/select" do
 end
 
 get "/customer-dashboard/purchase-history" do
+  
+  if session[:customer_id].nil?
+    redirect "/log-in"
+  end
+
   customer_id = session[:customer_id]
 
   @orders = DB[:Orders]
