@@ -4,7 +4,8 @@ get "/sign-up" do
     # puts session[:user_id]
 
     if current_user
-        
+        @role = session[:user_type]
+        redirect_user(@role)
     end
 
     erb :sign_up
@@ -41,12 +42,12 @@ end
 
 post "/log-in" do
 
-    #Find user type of account
-    @user_type = get_user_type(params.fetch("email", ""))
+    begin 
+        #Find user type of account
+        @user_type = get_user_type(params.fetch("email", ""))
 
-    if @user_type == "customer"
+        if @user_type == "customer"
 
-        begin 
             @customer = Customer.where(Email: params.fetch("email", "")).first
             @customer.authenticate(params.fetch("password", ""))
             
@@ -64,30 +65,28 @@ post "/log-in" do
             session[:user_type] = "customer"
 
             redirect "/customer-dashboard"
-        rescue
-            @error = "Invalid email or password"
-        end
-    elsif @user_type == "employee"
+        elsif @user_type == "employee"
 
-        puts "employee"
-        begin 
+            puts "employee"
             @employee = Employee.where(Email: params.fetch("email", "")).first
             ## Authenticate employee -- Needs to be done
 
+            session.clear
+
             session["logged_in"] = true
-            session[:user_id] = @employee.EmployeeID   
+            session[:user_id] = @employee.EmployeeID
 
             @role = @employee.Role
+            puts "employee:"
+            puts @employee
 
             redirect_user(@role)
             session[:user_type] = @role.downcase
-            
-
-        rescue => e
-            @error = "Invalid details, please try again"
         end
+    rescue
+        @error = "Invalid details, please try again"
     end
-
+    
     erb :log_in
 end
 

@@ -73,17 +73,17 @@ helpers do
 
   def redirect_user(role)
     case role
+    when "Customer"
+        redirect "/customer-dashboard"
     when "Admin"
-        session[:user_type] = "admin"
         redirect "/admin-dashboard/admin-open-accounts"
     when "Manager"
-        session[:user_type] = "manager"
         redirect "/manager-dashboard"
     when "Barista"
-        session[:user_type] = "barista"
         redirect "/barista-dashboard"
     else
-        puts "Error, role is not correct"
+        puts "Invalid user role"
+        raise ArgumentError, "Invalid user role"
     end
   end
 end 
