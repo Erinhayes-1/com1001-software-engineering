@@ -3,10 +3,8 @@ get "/sign-up" do
     puts session["logged_in"]
     # puts session[:user_id]
 
-    session[:customer_id] = customer[:CustomerID]
-
     if current_user
-        redirect "/customer-dashboard"
+        
     end
 
     erb :sign_up
@@ -81,19 +79,9 @@ post "/log-in" do
 
             @role = @employee.Role
 
-            case @role
-            when "Admin"
-                session[:user_type] = "admin"
-                redirect "/admin-dashboard/admin-open-accounts"
-            when "Manager"
-                session[:user_type] = "manager"
-                redirect "/manager-dashboard"
-            when "Barista"
-                session[:user_type] = "barista"
-                redirect "/barista-dashboard"
-            else
-                puts "Error, role is not correct"
-            end
+            redirect_user(@role)
+            session[:user_type] = @role.downcase
+            
 
         rescue => e
             @error = "Invalid details, please try again"

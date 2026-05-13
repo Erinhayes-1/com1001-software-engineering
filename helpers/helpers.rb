@@ -71,4 +71,19 @@ helpers do
     end
   end
 
+  def redirect_user(role)
+    case role
+    when "Admin"
+        session[:user_type] = "admin"
+        redirect "/admin-dashboard/admin-open-accounts"
+    when "Manager"
+        session[:user_type] = "manager"
+        redirect "/manager-dashboard"
+    when "Barista"
+        session[:user_type] = "barista"
+        redirect "/barista-dashboard"
+    else
+        puts "Error, role is not correct"
+    end
+  end
 end 
