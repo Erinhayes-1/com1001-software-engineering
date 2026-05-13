@@ -87,6 +87,8 @@ post "/log-in" do
 
             redirect_user(@role)
             session[:user_type] = @role.downcase
+        else
+            raise ArgumentError
         end
     rescue
         puts "log in error"
