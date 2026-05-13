@@ -1,23 +1,51 @@
+<!DOCTYPE html>
 <html>
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="stylesheet" href="../barista.css">
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="../loginsignup.css">
+    <title> Create Account </title>
+  </head>
+
   <body>
-    <form method="post" action="/sign-up">
-      <label>Name</label>
-      <input type="text" name="name" value="<%= h @name %>">
+    <nav id="nav-bar">
+      <div class="nav">
+          <header class="brand">
+            <a href="/landing-page">Badly Brewed Coffee</a>
+          </header>
 
-      <label>Email</label>
-      <input type="text" name="email" value="<%= h @email %>">
+          <div class="nav-right">
+            <ul class="nav-list">
+              <li><a href="/proxy/4567/log-in" class="tile">Log In</a></li>
+              <li><a href="/customer-help" class="tile"> Customer Help</a></li>
+            </ul>
+          </div>
+        </div>
+      </nav>
 
-      <label>Password</label>
-      <input type="text" name="password" value="<%= h @password %>">
+      <div class="login-page">
+        <div class="login-card">
+          <h2> Create Account </h2>
 
-      <label>Allergies</label>
-      <input type="textarea" name="allergies" value="<%= h @allergies %>">
+          <form method="post" action="/sign-up" class="login-form">
+            <label for="name"> Full Name</label>
+            <input type="text" name="name" value="<%= h @name %>">
 
-      <button type="submit" name="button">Create account</button>
-    </form>
+            <label for="email">Email Address</label>
+            <input type="text" name="email" value="<%= h @email %>">
+
+            <label for="password">Password</label>
+            <input type="text" name="password" value="<%= h @password %>">
+
+            <label for="allergies">Allergies</label>
+            <input type="textarea" name="allergies" value="<%= h @allergies %>">
+
+            <button type="submit" name="button" class="login-btn">Create account</button>
+          </form>
 
     <% if @error %>
-      <p>
+      <p class="error-message">
         <%= @error %>
       </p>
     <% end %>
