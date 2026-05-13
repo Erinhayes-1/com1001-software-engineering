@@ -1,9 +1,8 @@
 get "/customer-sign-up" do
     puts "get sign up: "
-    puts session["logged_in"]
+    # puts session["logged_in"]
     # puts session[:user_id]
 
-    # session[:customer_id] = customer.CustomerID
     @account_type = "customer"
     if current_user
         redirect "/customer-dashboard"
@@ -26,24 +25,32 @@ end
 
 post "/sign-up" do
     puts "post sign up: "
-    puts session["logged_in"]
-    puts session[:user_id]
+    # puts session["logged_in"]
+    # puts session[:user_id]
+    @user_type = params.fetch("account_type", "")
 
     # Check if the user has an account already
-    @customers = Customer.where(Email: params.fetch("email", ""))
-    
-    if @customers.empty?()
-        # Create account
-        @customer = Customer.new
+    if @user_type == "customer"
+      @customers = Customer.where(Email: params.fetch("email", ""))
+      
+      if @customers.empty?()
+          # Create account
+          @customer = Customer.new
 
-        @customer.signup(params)
-        @customer.save
+          @customer.signup(params)
+          @customer.save
 
-        # Redirect user to their dashboard
-        redirect '/customer-dashboard'
-    else 
-        @error = "An account with that email already exists"
-    end
+          session[:logged_in] = true
+          session[:user_id] = @customer.CustomerID
+          session[:user_type] = "customer"
+
+          # Redirect user to their dashboard
+          redirect '/customer-dashboard'
+      else 
+          @error = "An account with that email already exists"
+      end
+    else
+      
 end
 
 get "/customer-log-in" do
@@ -74,7 +81,7 @@ post "/log-in" do
                 raise "Your account has been suspended"
             end
 
-            session["logged_in"] = true
+            session[:logged_in] = true
             session[:user_id] = @customer.CustomerID
             session[:user_type] = "customer"
 
@@ -91,14 +98,13 @@ post "/log-in" do
             ## Authenticate employee -- Needs to be done
 
             session["logged_in"] = true
-            session[:user_id] = @employee.EmployeeID   
-
+            session[:user_id] = @employee.EmployeeID  
             @role = @employee.Role
 
             case @role
             when "Admin"
                 session[:user_type] = "admin"
-                redirect "/admin-dashboard/admin-open-accounts"
+                redirect "/admin-dashboard"
             when "Manager"
                 session[:user_type] = "manager"
                 redirect "/manager-dashboard"

@@ -32,11 +32,13 @@
         <%elsif @account_type == "employee"%>
           <h1 class="form-title">Employee Signup</h1>
         <%end%>
-        <form method="post" action="/sign-up">
+        <form method="post" action="/sign-up?account_type=<%=@account_type%>">
           <input class="input" type="text" name="name" placeholder="Name" value="<%= h @name %>">
           <input class="input" type="text" name="email" placeholder="Email" value="<%= h @email %>">
           <input class="input" type="text" name="password" placeholder="Password" value="<%= h @password %>">
-          <input class="input" type="textarea" name="allergies" placeholder="Allergies" value="<%= h @allergies %>">
+          <%if @account_type == "customer"%>
+            <input class="input" type="textarea" name="allergies" placeholder="Allergies" value="<%= h @allergies %>">
+          <%end%>
           <button type="submit"  class="login-btn" name="button">Create account</button>
         </form>
 

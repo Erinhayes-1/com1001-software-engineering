@@ -16,9 +16,9 @@ form {
 
 .input {
   border-radius: 8px;
-  height: 30px;
+  height: 40px;
   width: 300px;
-  font-size: 20px;
+  font-size: 25px;
   background: var(--cream);
   border: none;
   transition: all 0.5s;
@@ -54,6 +54,7 @@ form {
 .login-btn:hover {
     background: transparent;
     color: var(--milk);
+    border-color: var(--milk);
     transform: translateY(-2px);
 }
 
