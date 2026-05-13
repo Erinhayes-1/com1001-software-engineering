@@ -15,30 +15,26 @@ post "/sign-up" do
     puts "post sign up: "
     # puts session["logged_in"]
     # puts session[:user_id]
-    @user_type = params.fetch("account_type", "")
 
     # Check if the user has an account already
-    if @user_type == "customer"
-      @customers = Customer.where(Email: params.fetch("email", ""))
-      
-      if @customers.empty?()
-          # Create account
-          @customer = Customer.new
+    @customers = Customer.where(Email: params.fetch("email", ""))
+    
+    if @customers.empty?()
+        # Create account
+        @customer = Customer.new
 
-          @customer.signup(params)
-          @customer.save
+        @customer.signup(params)
+        @customer.save
 
-          session[:logged_in] = true
-          session[:user_id] = @customer.CustomerID
-          session[:user_type] = "customer"
+        session[:logged_in] = true
+        session[:user_id] = @customer.CustomerID
+        session[:user_type] = "customer"
 
-          # Redirect user to their dashboard
-          redirect '/customer-dashboard'
-      else 
-          @error = "An account with that email already exists"
-      end
+        # Redirect user to their dashboard
+        redirect '/customer-dashboard'
+    else 
+        @error = "An account with that email already exists"
     end
-      
 end
 
 get "/customer-log-in" do

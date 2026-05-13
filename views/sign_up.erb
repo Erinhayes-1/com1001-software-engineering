@@ -9,13 +9,13 @@
     <nav id="nav-bar">
       <div class="nav">
         <header class="brand">
-        <a>Badly Brewed Coffee</a>
+        <a href="/landing-page">Badly Brewed Coffee</a>
         </header>
 
         <div class="nav-left">
           <ul class="nav-list">
-            <li><a href="/" class="tile" name="Home">Home</a></li>
-            <li><a href="/customer-log-in" class="tile" name="customer-login">Customer Login</a></li>
+            <li><a href="/customer-log-in" class="tile" name="customer-login">Login</a></li>
+            <li><a href="/customer-help" class="tile">Customer Help</a></li>
           </ul>
         </div>
       </div>
@@ -23,11 +23,13 @@
 
     <div class="login-container">
       <div class="login-box">
-        <h1 class="form-title">Customer Signup</h1>
+        <h1 class="form-title">Create Account</h1>
+        
         <form method="post" action="/sign-up">
           <input class="input" type="text" name="name" placeholder="Name" value="<%= h @name %>">
           <input class="input" type="text" name="email" placeholder="Email" value="<%= h @email %>">
           <input class="input" type="text" name="password" placeholder="Password" value="<%= h @password %>">
+
           <div class="select-box">
             <label for="allergy-select">Allergies</label>
             <select name="allergies" id="allergy-select">
@@ -41,6 +43,7 @@
               <option value="Mustard">Mustard</option>
             </select>
           </div>
+
           <button type="submit"  class="login-btn" name="button">Create account</button>
         </form>
 
