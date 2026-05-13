@@ -72,6 +72,8 @@ helpers do
   end
 
   def redirect_user(role)
+    puts role
+
     case role
     when "Customer"
         redirect "/customer-dashboard"

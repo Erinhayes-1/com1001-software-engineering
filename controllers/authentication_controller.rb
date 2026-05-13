@@ -34,8 +34,11 @@ post "/sign-up" do
 end
 
 get "/log-in" do
-    puts "get log in: "
-    puts logged_in?
+    if logged_in?
+        puts "user type"
+        puts session[:user_type]
+        redirect_user(session[:user_type])
+    end
 
     erb :log_in
 end
@@ -71,27 +74,19 @@ post "/log-in" do
             @employee = Employee.where(Email: params.fetch("email", "")).first
             ## Authenticate employee -- Needs to be done
 
-            if !@employee
-                puts "ArgumentError"
-                raise ArgumentError
-            end
-
             session.clear
 
             session["logged_in"] = true
             session[:user_id] = @employee.EmployeeID
 
             @role = @employee.Role
-            puts "employee:"
-            puts @employee
 
+            session[:user_type] = @role
             redirect_user(@role)
-            session[:user_type] = @role.downcase
         else
             raise ArgumentError
         end
     rescue
-        puts "log in error"
         @error = "Invalid details, please try again"
     end
     
