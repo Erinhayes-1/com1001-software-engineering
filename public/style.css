@@ -484,3 +484,23 @@ body {
     border-bottom: 1px solid rgba(201, 138, 74, 0.35);
     text-align: center;
 }
+
+/* log out btn */
+
+.log-out {
+    padding: 1rem 2.5rem;
+    background: rgba(255, 255, 255, 0.08);
+    color: #f4eee8;
+    text-decoration: none;
+    font-weight: 600;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+    border: 2px solid #c98a4a;
+    cursor: pointer;
+}
+
+.log-out:hover {
+    background-color: rgba(206, 169, 133, 0.261);
+    color: #f4eee8;
+    transform: translateY(-2px);
+}
