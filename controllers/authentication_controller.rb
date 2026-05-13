@@ -1,4 +1,4 @@
-get "/customer-sign-up" do
+get "/sign-up" do
     puts "get sign up: "
     # puts session["logged_in"]
     # puts session[:user_id]
@@ -43,12 +43,6 @@ get "/log-in" do
     puts session[:user_type]
     redirect_user(session[:user_type])
   end
-  @account_type = "customer"
-  erb :log_in
-end
-
-get "/employee-log-in" do
-  @account_type = "employee"
   erb :log_in
 end
 
