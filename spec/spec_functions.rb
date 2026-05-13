@@ -282,6 +282,7 @@ def refunds_acceptance_tests
     RefundStatus: "Pending",
     RefundDate: "2026-03-25"
   )
+  return customer
 end
 
 #outgoing orders test data
