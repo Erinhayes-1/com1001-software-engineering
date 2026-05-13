@@ -52,6 +52,8 @@ post "/log-in" do
             @customer = Customer.where(Email: params.fetch("email", "")).first
             @customer.authenticate(params.fetch("password", ""))
             
+            session.clear
+
             # Handle deleted/suspended accounts
             if @customer.AccountStatus == "deleted"
                 raise "Your account has been deleted"
