@@ -42,6 +42,7 @@ end
 post "/update-refund" do
   id = params.fetch("refund_id", nil)
   status = params.fetch("status", "").to_s
+  @reason = params.fetch("reason", "").to_s.strip
 
   refund = Refund[id]
 
@@ -49,6 +50,10 @@ post "/update-refund" do
 
   if status == "Refunded"
     refund.RefundDate = Date.Today
+  end
+
+  if !@reason.nil? && !@reason.empty?
+    refund.Reason = @reason
   end
 
   refund.save
