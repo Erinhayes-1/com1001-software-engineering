@@ -1,3 +1,13 @@
+:root {
+    --espresso: #1c1008;
+    --roast:  #3d200e;
+    --caramel: #c47f2e;
+    --cream: #f5ead8;
+    --milk: #fdf8f0;
+    --steam:  #fdf8f0;
+
+}
+
 .dashboard-container {
   display: grid;
   grid-template-columns: 1fr 3fr 1fr;
@@ -360,3 +370,23 @@ a.submit-button {
 #view-manager {
   margin-top: 50px;
 }
+
+.update-btn {
+    padding: 1rem 2.5rem;
+    background: var(--cream);
+    color: var(--roast);
+    text-decoration: none;
+    font-weight: 600;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+    border: 2px solid var(--espresso);
+    margin-top: 20px;
+}
+
+.update-btn:hover {
+    background: transparent;
+    color: var(--milk);
+    border-color: var(--milk);
+    transform: translateY(-2px);
+}
+

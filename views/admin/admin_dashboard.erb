@@ -14,13 +14,13 @@
           <a class="tab-button" <%= 'id="selected-button"' if session[:selected_tab] == 'deleted'%> href="/admin-dashboard/admin-deleted-accounts">Deleted accounts</a>
         </div>
 
+        <form method="post" action="/log-out">
+            <button type="submit" class="log-out">Log out</button>
+        </form>
+
         <form method="post" action="/admin-dashboard/account-search" class="search-bar-form">
           <input type="text" class="search-bar" name="account_search_field" placeholder="Enter account name" value="<%= h @search_term %>">
           <input type="submit" value="Search" class="submit-button">
-        </form>
-
-        <form method="post" action="/log-out">
-            <button type="submit" class="log-out">Log out</button>
         </form>
 
         <div class="dashboard-container">

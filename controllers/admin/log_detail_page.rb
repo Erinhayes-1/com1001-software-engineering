@@ -13,3 +13,22 @@ get "/admin-log-details" do
     erb :"admin/admin_log_details"
   end
 end
+
+get "/admin-log-details/update-payment" do
+  id = params.fetch("log_id", nil)
+  @payment = Payment[id]
+  erb :"admin/update_payment"
+end
+
+post "/update-payment" do
+  id = params.fetch("payment_id", nil)
+  status = params.fetch("status", "").to_s
+  method = params.fetch("method", "").to_s
+
+  payment = Payment[id]
+
+  payment.PaymentStatus = status
+  payment.PaymentMethod = method
+  payment.save
+  redirect "/admin-log-details?log_id=#{payment.PaymentID}&log_type=payment"
+end

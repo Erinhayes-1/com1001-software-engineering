@@ -1,0 +1,34 @@
+<html>
+  <head>
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="../admin.css">
+    <link rel="stylesheet" href="../signup.css">
+    <title> Log Details </title>
+  </head>
+  <body>
+    <a href="/admin-log-details?log_id=<%=@payment.PaymentID%>&log_type=payment" 
+      class="submit-button" id="back-button">←</a>
+    
+    <form method="post" action="/update-payment?payment_id=<%=@payment.PaymentID%>">
+
+      <div class="select-box">
+        <label for="status-update">Payment status</label>
+        <select name="status" id="status-update">
+          <option value="Paid">Paid</option>
+          <option value="Pending">Pending</option>
+          <option value="Pay In Store">Pay In Store</option>
+        </select>
+      </div>
+
+      <div class="select-box">
+        <label for="method-update">Payment method</label>
+        <select name="method" id="method-update">
+          <option value="Cash">Cash</option>
+          <option value="Card">Card</option>
+        </select>
+      </div>
+
+    <button type="submit" class="login-btn" name="button">Update payment</button>
+    </form>
+  </body>
+</html>

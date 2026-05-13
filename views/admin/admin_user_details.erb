@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html>
     <head>
-        <link rel="stylesheet" href="../style.css">
-        <link rel="stylesheet" href="../admin.css">
+        <link rel="stylesheet" href="/style.css">
+        <link rel="stylesheet" href="/admin.css">
         <title> User Details </title>
     </head>
 
@@ -16,6 +16,7 @@
               <%if get_account_type(@selected_account) == "employee"%>
                 <p class="card" id="user-information-cards"><b>ID: </b> <%=@selected_account.EmployeeID%></p>
                 <p class="card" id="user-information-cards"><b>Account type: </b> <%=@selected_account.Role%></p>
+
               <%elsif get_account_type(@selected_account) == "customer"%>
                 <p class="card" id="user-information-cards"><b>ID: </b> <%=@selected_account.CustomerID%></p>
                 <p class="card" id="user-information-cards"><b>Account type: </b> Customer</p>
@@ -25,49 +26,79 @@
               <p class="card" id="user-information-cards"><b>Account Status: </b> <%=@selected_account.AccountStatus%></p>
               <p class="card" id="user-information-cards"><b>Last Login: </b> <%="#{@selected_account.LastLoginTime.to_date} at #{@selected_account.LastLoginTime.strftime("%H:%M")}"%></p>
               <p class="card" id="user-information-cards"><b>Account creation date: </b> <%=@selected_account.AccountCreationDate.to_date%></p>
+              
               <div class="password-info">
                 <p class="card" id="password-cards"><b>Password: </b> <%=@selected_account.Password.first(10)%>...</p>
+                
                 <%if !session[:reset_password]%>
                   <a href="/reset-password" class="submit-button" id="reset-password"><b>Reset</b></a>
+
                 <%else%>
                   <a href="" class="submit-button" id="password-reset"><b>✔</b></a>
-                <%end%>
+                  <%end%>
               </div>
+
+
               <%if get_account_type(@selected_account) == "employee" && @selected_account.Role == "Manager"%>
                 <br>
                 <a href="/view-manager" class="submit-button" id="view-manager"><b>View manager account</b></a>
+
               <%elsif get_account_type(@selected_account) == "employee" && @selected_account.Role == "Barista"%>
                 <br>
                 <a href="/view-barista" class="submit-button" id="view-barista"><b>View barista account</b></a>
               <%end%>
+
           </div>
 
           <div>
               <h1 class="heading">Activity Logs</h1>
+
               <div class="tab">
                 <a class="tab-button" <%= 'id="selected-button"' if session[:selected_tab] == 'refunds'%> href="/admin-user-detail-page/refund-logs">Refunds</a>
                 <a class="tab-button" <%= 'id="selected-button"' if session[:selected_tab] == 'payments'%> href="/admin-user-detail-page/payments">Payments</a>
                 <a class="tab-button" <%= 'id="selected-button"' if session[:selected_tab] == 'orders'%> href="/admin-user-detail-page/order-logs">Orders</a>
               </div>
+
+              <%if session[:selected_tab] == "payments"%>
+
+                <form method="post" action="/admin-user-detail-page/payments/search" class="search-bar-form">
+                  <input type="text" class="search-bar" 
+                  name="payment_search_field" placeholder="Enter payment ID" value="<%= h @search_term %>">
+                  <input type="submit" value="Search" class="submit-button">
+                </form>
+
+              <%end%>
+
               <div class="accounts-div">
                   <div class="card">
+                  
                     <%if @logs[session[:selected_tab].to_sym].nil? || @logs[session[:selected_tab].to_sym].empty?%>
                       <p>No logs to display</p>
                     <%else%>
+                    
                       <%@logs.each do |log_key, log_array| %>
                           <div class="tile-div">
+
                               <%log_array.each do |log| %>
+
                                 <%if log_key == :orders%>
-                                  <a class="tile" id="logs" href="/admin-log-details?log_id=<%=log.OrderID%>&log_type=order"><%="<b>Order:</b> id=#{log.OrderID} | Date=#{log.OrderDate.to_date}"%></a>
+                                  <a class="tile" id="logs" href="/admin-log-details?log_id=<%=log.OrderID%>&log_type=order">
+                                    <%="<b>Order:</b> id=#{log.OrderID} | Date=#{log.OrderDate.to_date}"%></a>
+
                                 <%elsif log_key == :refunds%>
-                                  <a class="tile" id="logs" href="/admin-log-details?log_id=<%=log.RefundID%>&log_type=refund"><%="<b>Refund:</b> id=#{log.RefundID} | Date=#{log.RefundDate.to_date}"%></a>
+                                  <a class="tile" id="logs" href="/admin-log-details?log_id=<%=log.RefundID%>&log_type=refund">
+                                    <%="<b>Refund:</b> id=#{log.RefundID} | Date=#{log.RefundDate.to_date}"%></a>
+
                                 <%elsif log_key == :payments%>
-                                  <a class="tile" id="logs" href="/admin-log-details?log_id=<%=log.PaymentID%>&log_type=payment"><%="<b>Payment:</b> id=#{log.PaymentID} | Payment Status=#{log.PaymentStatus}"%></a>
+                                  <a class="tile" id="logs" href="/admin-log-details?log_id=<%=log.PaymentID%>&log_type=payment">
+                                    <%="<b>Payment:</b> id=#{log.PaymentID} | Payment Status=#{log.PaymentStatus}"%></a>
                                 <%end%>
+
                               <%end%>
                           </div>
                       <%end%>
                     <%end%>
+
                   </div>
               </div>
           </div>
