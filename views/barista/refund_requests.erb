@@ -81,7 +81,7 @@
                       <form method="post" action="/refund-requests/update-status">
                         <input type="hidden" name="ticket_id" value="<%= ticket[:TicketID] %>">
 
-                        <select>
+                        <select name="ticket_status" class="status-select-list">
                           <option value="Open" <%= 'selected' if ticket[:TicketStatus] == 'Open' %>>Open</option>
                           <option value="Approved" <%= 'selected' if ticket[:TicketStatus] == 'Approved' %>>Approved</option>
                           <option value="Rejected" <%= 'selected' if ticket[:TicketStatus] == 'Rejected' %>>Rejected</option>
