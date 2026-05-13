@@ -55,22 +55,25 @@ post "/log-in" do
         if @user_type == "customer"
 
             @customer = Customer.where(Email: params.fetch("email", "")).first
-            @customer.authenticate(params.fetch("password", ""))
+            if @customer.authenticate(params.fetch("password", ""))
             
             session.clear
 
-            # Handle deleted/suspended accounts
-            if @customer.AccountStatus == "deleted"
-                raise "Your account has been deleted"
-            elsif @customer.AccountStatus == "suspended"
-                raise "Your account has been suspended"
+              # Handle deleted/suspended accounts
+              if @customer.AccountStatus == "deleted"
+                  raise "Your account has been deleted"
+              elsif @customer.AccountStatus == "suspended"
+                  raise "Your account has been suspended"
+              else 
+                session[:logged_in] = true
+                session[:user_id] = @customer.CustomerID
+                session[:user_type] = "customer"
+
+                redirect "/customer-dashboard"
+              end
             end
 
-            session[:logged_in] = true
-            session[:user_id] = @customer.CustomerID
-            session[:user_type] = "customer"
-
-            redirect "/customer-dashboard"
+            
         elsif @user_type == "employee"
 
             puts "employee"
