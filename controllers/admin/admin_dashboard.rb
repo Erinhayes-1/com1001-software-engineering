@@ -48,7 +48,7 @@ end
 
 post "/admin-dashboard/account-search" do
   set_checks
-search_term = params[:account_search_field].to_s.strip
+  search_term = params[:account_search_field].to_s.strip
   @accounts = []
 
   # Get all customers depending on selected tab

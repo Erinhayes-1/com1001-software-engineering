@@ -26,6 +26,27 @@ get "/admin-user-detail-page/payments" do
   erb :"admin/admin_user_details"
 end
 
+post "/admin-user-detail-page/payments/search" do
+  search_term = params[:payment_search_field].to_s.strip
+  @logs = {payments: []}
+
+  all_payments = get_logs
+
+  if search_term.nil? || search_term.empty?
+    @logs = all_payments
+  else
+    all_payments[:payments].each do |payment|
+      if payment.PaymentID.to_s.include?(search_term.to_s)
+        @logs[:payments] << payment
+      end
+
+    end
+  end
+
+  @search_term = search_term
+  erb :"admin/admin_user_details"
+end
+
 get "/admin-user-detail-page/order-logs" do
   session[:selected_tab] = "orders"
   @logs = get_logs
@@ -38,11 +59,13 @@ get "/reset-password" do
   elsif session[:account_type] == "employee"
     selected_account = Employee[session[:selected_account_id]]
   end
+
   session[:reset_password] = true
   if selected_account && selected_account.valid?
     selected_account.Password = Customer.encrypt_password("password")
     selected_account.save_changes
   end
+
   redirect "/admin-user-detail-page?account_type=#{session[:account_type]}"
 end
 
@@ -60,24 +83,30 @@ def setup_user_detail
     session[:selected_account_id] = @selected_account_id
     session[:reset_password] = false
   end
+
   if !@account_type.empty?
     session[:account_type] = @account_type
   end
+
 end
 
 def get_logs()
   logs = {}
   @selected_account = get_account(session[:account_type], session[:selected_account_id])
   orders = Order.where(CustomerID: session[:selected_account_id]).all
+
   if session[:selected_tab] == "orders"
     logs[:orders] = orders
+
   elsif session[:selected_tab] == "refunds"
     logs[:refunds] = Refund.where(CustomerID: session[:selected_account_id]).all
+
   elsif session[:selected_tab] == "payments"
     orders.each do |order|
       id = order.OrderID
       logs[:payments] = Payment.where(OrderID: id).all
     end
   end
+
   return logs
 end
