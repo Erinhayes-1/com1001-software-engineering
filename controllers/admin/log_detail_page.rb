@@ -14,6 +14,7 @@ get "/admin-log-details" do
   end
 end
 
+
 get "/admin-log-details/update-payment" do
   id = params.fetch("log_id", nil)
   @payment = Payment[id]
@@ -32,6 +33,7 @@ post "/update-payment" do
   payment.save
   redirect "/admin-log-details?log_id=#{payment.PaymentID}&log_type=payment"
 end
+
 
 get "/admin-log-details/update-refund" do
   id = params.fetch("log_id", nil)

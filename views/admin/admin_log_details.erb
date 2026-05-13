@@ -5,7 +5,8 @@
     <title> Log Details </title>
   </head>
   <body>
-    <a href="/admin-user-detail-page?account_id=" class="submit-button" id="back-button">←</a>
+    <a href="/admin-user-detail-page?account_id=<%=session[:selected_account_id]%>&account_type=<%=session[:account_type]%>" 
+      class="submit-button" id="back-button">←</a>
 
     <%if session[:log_type] == "refund"%>
       <h1 class="heading"><u>Refund: id = <%=@log.RefundID%></u></h1>
