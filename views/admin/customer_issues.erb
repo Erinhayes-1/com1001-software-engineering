@@ -74,14 +74,14 @@
                       <form method="post" action="/admin/help-tickets/update-status">
                         <input type="hidden" name="ticket_id" value="<%= ticket[:TicketID] %>">
 
-                        <select name="ticket_status" class="status-select-list">
+                        <select name="ticket_status" class="status-select-list" id="ticket-<%= ticket[:TicketID]%>">
                           <option value="Open" <%= 'selected' if ticket[:TicketStatus] == 'Open' %>>Open</option>
                           <option value="Approved" <%= 'selected' if ticket[:TicketStatus] == 'Approved' %>>Approved</option>
                           <option value="Rejected" <%= 'selected' if ticket[:TicketStatus] == 'Rejected' %>>Rejected</option>
                           <option value="Closed" <%= 'selected' if ticket[:TicketStatus] == 'Closed' %>>Closed</option>
                         </select>
 
-                        <button type="submit" class="apply-btn">Apply</button>
+                        <button type="submit" class="apply-btn" id="apply-<%= ticket[:TicketID]%>">Apply</button>
                       </form>
                     </td>
 

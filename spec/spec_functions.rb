@@ -8,7 +8,7 @@ end
 def empty_database()
   Loyalty.dataset.delete
   OrderItem.dataset.delete
-  DB[:HelpTickets].delete
+  HelpTicket.dataset.delete
   Refund.dataset.delete
   Payment.dataset.delete
   Order.dataset.delete

@@ -440,5 +440,61 @@ a.submit-button {
     transition: 0s;
 }
 
+body {
+    margin: 0;
+    font-family: system-ui;
+    color: #f4eee8;
+    background: linear-gradient(
+        135deg,
+        #0f0c0a 0%,
+        #1b1410 40%,
+        #241a15 100%
+    );
+}
 
+.card {
+    background-color: rgba(255, 248, 240, 0.05);
+    border: 1px solid rgba(255, 248, 240, 0.10);
+    border-radius: 20px;
+    padding: 40px 32px;
+    box-shadow: 0 25px 70px rgba(0,0,0,0.6);
+    backdrop-filter: blur(12px);
+    text-align: center;
+}
 
+.tile {
+    display: grid;
+    text-decoration: none;
+    place-content: center;
+    height: 50px;
+    border-radius: 10px;
+    color: #c98a4a;
+    font-weight: 700;
+    background: rgba(255, 248, 240, 0.06);
+    border: 1px solid rgba(255, 248, 240, 0.10);
+
+}
+
+.tile:hover {
+    transform: translateY(-1px);
+    background: rgba(255, 248, 240, 0.08);
+    box-shadow: 0 12px 28px rgba(0,0,0,0.35);
+}
+
+.log-out {
+    padding: 1rem 2.5rem;
+    background: rgba(255, 255, 255, 0.08);
+    color: #f4eee8;
+    text-decoration: none;
+    font-weight: 600;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+    border: 2px solid #c98a4a;
+    cursor: pointer;
+}
+
+.log-out:hover {
+    background-color: rgba(206, 169, 133, 0.261);
+    color: #f4eee8;
+    transform: translateY(-2px);
+}
