@@ -53,6 +53,7 @@ CREATE TABLE OrderItems (
   FOREIGN KEY (ItemID) REFERENCES Items(ItemID)
 );
 
+
 CREATE TABLE Stocks (
   StockID INTEGER PRIMARY KEY,
   ItemID INTEGER,
@@ -92,11 +93,46 @@ CREATE TABLE Refunds (
   FOREIGN KEY (CustomerID) REFERENCES Customers(CustomerID)
 );
 
-
 CREATE TABLE Accessibility (
   AccessID INTEGER PRIMARY KEY,
   CustomerID INTEGER,
   FontSize INTEGER,
   DarkMode BOOLEAN,
   FOREIGN KEY (CustomerID) REFERENCES Customers(CustomerID)
+);
+
+CREATE TABLE Favourites (
+  CustomerID INTEGER,
+  ItemID INTEGER,
+  PRIMARY KEY (CustomerID, ItemID),
+  FOREIGN KEY (CustomerID) REFERENCES Customers(CustomerID),
+  FOREIGN KEY (ItemID) REFERENCES Items(ItemID)
+);
+
+CREATE TABLE HelpTickets (
+  TicketID INTEGER PRIMARY KEY AUTOINCREMENT,
+  CustomerID INTEGER,
+  QueryText TEXT,
+  IssueType TEXT,
+  AssignedQueue TEXT,
+  RelatedOrderID INTEGER,
+  TicketStatus TEXT DEFAULT 'Open',
+  CreatedAt DATETIME DEFAULT CURRENT_TIMESTAMP, ReturnMethod TEXT, ReturnLabel TEXT, ExternalTrackingID TEXT,
+
+  FOREIGN KEY (CustomerID) REFERENCES Customers(CustomerID)
+);
+
+CREATE TABLE sqlite_sequence(name,seq);
+CREATE TABLE OrderItems (
+  OrderID INTEGER,
+  ItemID INTEGER,
+  Quantity INTEGER,
+  Price REAL,
+  MilkType TEXT,
+  Size TEXT,
+
+  PRIMARY KEY (OrderID, ItemID, MilkType, Size),
+
+  FOREIGN KEY (OrderID) REFERENCES Orders(OrderID),
+  FOREIGN KEY (ItemID) REFERENCES Items(ItemID)
 );
