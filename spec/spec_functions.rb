@@ -8,7 +8,7 @@ end
 def empty_database()
   Loyalty.dataset.delete
   OrderItem.dataset.delete
-  # DB[:HelpTickets].delete
+  DB[:HelpTickets].delete
   Refund.dataset.delete
   Payment.dataset.delete
   Order.dataset.delete
@@ -193,7 +193,7 @@ end
 
 
 def add_test_payment_to_db(
-  payment_id: ,
+  payment_id: nil,
   order_id:,
   store_order_numb: "ONL-500",
   shipping_id: 7001,
@@ -203,7 +203,7 @@ def add_test_payment_to_db(
 
   #create an empty payment object
   payment = Payment.new
-  payment.PaymentID = payment_id
+  payment.PaymentID = payment_id if payment_id
   payment.OrderID = order_id
   payment.StoreOrderNumb = store_order_numb
   payment.PaymentStatus = payment_status
@@ -233,28 +233,28 @@ def add_test_order_item_to_db(
   order_item
 end
 
-# def add_test_ticket_to_db(
-#   customer_id: ,
-#   related_order_id: nil,
-#   query: "query",
-#   issue_type: "Account Issue",
-#   assigned_queue: "Admin",
-#   ticket_status: "Open"
-#   )
-#   #create an empty ticket object
-#   help_ticket = HelpTicket.new
-#   help_ticket.CustomerID = customer_id
-#   help_ticket.QueryText = query
-#   help_ticket.IssueType = issue_type
-#   help_ticket.AssignedQueue = assigned_queue
-#   help_ticket.RelatedOrderID = related_order_id if !related_order_id.nil?
-#   help_ticket.TicketStatus = ticket_status
-#   help_ticket.CreatedAt = Time.now
-#   #add to test db
-#   help_ticket.save_changes
-#   #return
-#   help_ticket
-# end
+def add_test_ticket_to_db(
+  customer_id: ,
+  related_order_id: nil,
+  query: "query",
+  issue_type: "Account Issue",
+  assigned_queue: "Admin",
+  ticket_status: "Open"
+  )
+  #create an empty ticket object
+  help_ticket = HelpTicket.new
+  help_ticket.CustomerID = customer_id
+  help_ticket.QueryText = query
+  help_ticket.IssueType = issue_type
+  help_ticket.AssignedQueue = assigned_queue
+  help_ticket.RelatedOrderID = related_order_id if !related_order_id.nil?
+  help_ticket.TicketStatus = ticket_status
+  help_ticket.CreatedAt = Time.now
+  #add to test db
+  help_ticket.save_changes
+  #return
+  help_ticket
+end
 
 #FOR ACCEPTANCE
 #refund requests test data

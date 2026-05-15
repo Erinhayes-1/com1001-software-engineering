@@ -10,7 +10,7 @@ RSpec.describe "Checks if function to view and close customer tickets works as i
     @ticket_4 = add_test_ticket_to_db(customer_id: @customer.CustomerID, assigned_queue: "Barista")
 
     visit "/admin-dashboard"
-    click_link "Customer_issues"
+    click_link "Customer issues"
   end
 
   describe "Test issue filtering" do
