@@ -43,15 +43,15 @@ CREATE TABLE Orders (
   FOREIGN KEY (CustomerID) REFERENCES Customers(CustomerID)
 );
 
-CREATE TABLE OrderItems (
-  OrderID INTEGER,
-  ItemID INTEGER,
-  Quantity INTEGER,
-  Price REAL,
-  PRIMARY KEY (OrderID, ItemID),
-  FOREIGN KEY (OrderID) REFERENCES Orders(OrderID),
-  FOREIGN KEY (ItemID) REFERENCES Items(ItemID)
-);
+-- CREATE TABLE OrderItems (
+--   OrderID INTEGER,
+--   ItemID INTEGER,
+--   Quantity INTEGER,
+--   Price REAL,
+--   PRIMARY KEY (OrderID, ItemID),
+--   FOREIGN KEY (OrderID) REFERENCES Orders(OrderID),
+--   FOREIGN KEY (ItemID) REFERENCES Items(ItemID)
+-- );
 
 
 CREATE TABLE Stocks (
@@ -122,7 +122,6 @@ CREATE TABLE HelpTickets (
   FOREIGN KEY (CustomerID) REFERENCES Customers(CustomerID)
 );
 
-CREATE TABLE sqlite_sequence(name,seq);
 CREATE TABLE OrderItems (
   OrderID INTEGER,
   ItemID INTEGER,
