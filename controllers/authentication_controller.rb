@@ -82,19 +82,26 @@ post "/log-in" do
             if @employee.authenticate(params.fetch("password", ""))
                 session.clear
 
-                session["logged_in"] = true
-                session[:user_id] = @employee.EmployeeID
+                # Handle deleted/suspended accounts
+                if @employee.AccountStatus == "deleted"
+                    raise "Your account has been deleted"
+                elsif @employee.AccountStatus == "suspended"
+                    raise "Your account has been suspended"
+                else 
+                    session["logged_in"] = true
+                    session[:user_id] = @employee.EmployeeID
+                    
+                    @role = @employee.Role
 
-                @role = @employee.Role
-
-                session[:user_type] = @role
-                redirect_user(@role)
+                    session[:user_type] = @role
+                    redirect_user(@role)
+                end
             end
         else
             raise ArgumentError
         end
-    rescue
-        @error = "Invalid details, please try again"
+    rescue => e
+        @error = e.message
     end
     
     erb :log_in
