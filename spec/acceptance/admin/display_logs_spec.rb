@@ -35,11 +35,20 @@ RSpec.describe "Checks if activity logs are correctly displayed on the user deta
   context "When there are refund logs for customer" do
     it "Should display the refund log id on the refunds tab" do
       order = add_test_order_to_db(customer_id: @customer.CustomerID, order_id: 1)
-      # payment = add_test_payment_to_db(order_id: order.OrderID)
       refund = add_test_refund_to_db(order_id: order.OrderID, customer_id: @customer.CustomerID)
       click_link "customer1"
       click_link "Refunds"
       expect(page).to have_link "Refund: id=#{refund.RefundID} | Date=#{refund.RefundDate.to_date}"
+    end
+  end
+
+  context "When the wrong tab is picked (check tab filtering)" do
+    it "Should display correct error message" do
+      order = add_test_order_to_db(customer_id: @customer.CustomerID, order_id: 1)
+      refund = add_test_refund_to_db(order_id: order.OrderID, customer_id: @customer.CustomerID)
+      click_link "customer1"
+      click_link "Payments"
+      expect(page).to_not have_link "Refund: id=#{refund.RefundID} | Date=#{refund.RefundDate.to_date}"
     end
   end
 end

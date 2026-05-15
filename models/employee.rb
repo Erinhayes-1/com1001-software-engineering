@@ -42,7 +42,11 @@ class Employee < Sequel::Model
 
   # Returns true if the user's password attempt was correct
   def authenticate(password_attempt)
-    BCrypt::Password.new(self.Password) == password_attempt
+    begin 
+      return BCrypt::Password.new(self.Password) == password_attempt
+    rescue
+      raise "Wrong password, please try again"
+    end
   end
 
 end
