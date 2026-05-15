@@ -292,4 +292,9 @@ body {
 
 }
 
+.expired {
+    color: #ff6b6b;
+    font-weight: 700;
+}
+
 

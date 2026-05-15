@@ -2,6 +2,8 @@
 # helper method for refund requests
 def handle_refund_requests
     sort_barista_tickets
+    calculate_ticket_days_elapsed
+    sort_barista_tickets
      
     erb :"barista/refund_requests"
 end
