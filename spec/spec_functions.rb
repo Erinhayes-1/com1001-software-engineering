@@ -282,6 +282,7 @@ def refunds_acceptance_tests
     RefundStatus: "Pending",
     RefundDate: "2026-03-25"
   )
+  return customer
 end
 
 #outgoing orders test data
@@ -387,3 +388,10 @@ def dashboard_acceptance_tests
   stock2 = add_test_stock_to_db(stock_id: 2, item_id: 4, stock_num: 10, low_threshold: 25)
 end
 
+def login_as_customer(customer)
+  visit "/log-in"
+
+  fill_in "email", with: customer.Email
+  fill_in "password", with: customer.Password
+  click_button "Log in"
+end

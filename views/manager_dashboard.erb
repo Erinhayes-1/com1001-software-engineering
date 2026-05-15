@@ -24,7 +24,7 @@
             <li><a href="manager-dashboard/manager-account-details" class ="tile">Account</a></li>
 
             <form method="post" action="/log-out">
-                <button type="submit">Log out</button>
+                <button type="submit" class="log-out">Log out</button>
             </form>
             
           </ul>
@@ -36,6 +36,29 @@
           
         </div>
       </nav>
+      <main class="main-barista-dashboard">
+        <div class="content-container">
+
+          <div class="dashboard-cards">
+            <div class="dashboard-card">
+              <div class="card-label">Total Revenue Today</div>
+              <div class="card-value">£<%= @instore_orders.sum(&:TotalCost).round(2)%></div>
+            </div>
+            <div class="dashboard-card">
+              <div class="card-label"> Pending Refunds</div>
+              <div class="card-value"><%= @refund_requests.count%></div>
+            </div>
+            <div class="dashboard-card">
+              <div class="card-label"> Orders To Fulfil</div>
+              <div class="card-value"><%= @outgoing_orders.count%></div>
+            </div>
+            <div class="dashboard-card">
+              <div class="card-label">Free Cofees redeemed</div>
+              <div class="card-value"><%=@total_free_coffees%></div>
+            </div>
+          </div>
+        </div>
+      </main>
  
 </body>
 </html>

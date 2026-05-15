@@ -48,7 +48,7 @@ end
 
 post "/admin-dashboard/account-search" do
   set_checks
-search_term = params[:account_search_field].to_s.strip
+  search_term = params[:account_search_field].to_s.strip
   @accounts = []
 
   # Get all customers depending on selected tab
@@ -117,6 +117,34 @@ end
 
 get "/admin-orders" do
   erb :"admin/admin_view_orders"
+end
+
+get "/customer-issues" do
+  status = params[:status]
+
+  @admin_tickets = DB[:HelpTickets]
+    .where(AssignedQueue: "Admin")
+
+  if status && status != ""
+    @admin_tickets = @admin_tickets.where(TicketStatus: status)
+  end
+
+  @admin_tickets = @admin_tickets
+    .order(Sequel.desc(:CreatedAt))
+    .all
+
+  erb :"admin/customer_issues"
+end
+
+post "/admin/help-tickets/update-status" do
+  ticket_id = params[:ticket_id]
+  ticket_status = params[:ticket_status]
+
+  DB[:HelpTickets]
+    .where(TicketID: ticket_id.to_i)
+    .update(TicketStatus: ticket_status)
+
+  redirect "/customer-issues"
 end
 
 post "/filter-accounts" do

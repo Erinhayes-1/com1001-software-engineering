@@ -2,19 +2,20 @@
 <html>
 <head>
     <meta charset="UTF=8">
-    <link rel="stylesheet" href="/style.css">
+    <link rel="stylesheet" href="/customerhelp.css">
     <title>customer help page</title>
 </head>
 
-    <body>
+    <body class="customer-help">
 
         <div class="page">
             <div class="shell">
                 <div class="card">
 
-                    <h1>Customer Help</h1>
-
-                    <p> Submit a query and we will create a support ticket </p>
+                    <div class="card-header">
+                        <h1>Customer Help</h1>
+                         <p> Submit a query and we will create a support ticket </p>
+                    </div>
 
                     <% if @error %>
                         <p style="color: #ff6b6b;"><%= @error %></p>
@@ -28,42 +29,70 @@
                         </div>
                     <% end %>
 
-                    <form method="post" action="/customer-help">
+                    <% if @return_label && @external_tracking_id %>
+                        <div class="loyalty-widget">
+                            <h3> Postal Return Details </h3>
 
-                        <select name="issue_type" class="payment_input" required>
+                            <p>
+                                Return Label:
+                                <strong><%= @return_label %></strong>
+                            </p>
+
+                            <p>
+                                External Tracking ID:
+                                <strong><%= @external_tracking_id %></strong>
+                            </p>
+                        </div>
+                    <% end %>
+
+                <form method="post" action="/customer-help">
+
+                    <div class="form-group">
+                        <label for="issue_type">Issue Type</label>
+                        <select name="issue_type" id="issue_type" class="payment-input" required>
                             <option value="">Select Issue Type</option>
                             <option value="Refund">Refund Request</option>
                             <option value="Account">Account Issue</option>
                             <option value="Payment">Payment Issue</option>
                         </select>
+                    </div>
 
+                    <div class="form-group">
+                        <label for="related_order_id"> Order ID (if revelant)</label>
                         <input
                             type="number"
                             name="related_order_id"
                             class="payment-input"
                             placeholder="Order ID, if relevant">
+                    </div>
 
+                    <div class="form-group">
+                        <label for="return_method">Return Method</label>
+                        <select name="return_method" id="return_method" class="payment-input">
+                            <option value="">Return method, if relevant</option>
+                            <option value="InStore">Return in store</option>
+                            <option value="Postal">Postal return</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="query_text"> Your Query</label>
                         <textarea
                             name="query_text"
                             class="payment_input"
                             placeholder="Write your query here"
                             required></textarea>
+                    </div>
 
-                        <br><br>
+                    <div class="form-actions">
+                        <button class="tab-button" type="submit"> Submit query </button>
+                        <a href="/" class="tab-button"> Back to home </a>
+                    </div>
 
-                        <button class="tab-button" type="submit">
-                            Submit query
-                        </button>
-                        
-                    </form>
+                </form>
 
-                    <br>
-
-                    <a href="/" class="tab-button"> Back to home </a>
-
-                </div>
             </div>
-        <div>
-
-    </body>
+        </div>
+     <div>
+</body>
 </html>

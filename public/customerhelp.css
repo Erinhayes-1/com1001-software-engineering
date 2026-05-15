@@ -1,0 +1,172 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: system-ui, -apple-system, sans-serif;
+    background: #1a110c;
+    color: #f4eee8;
+    min-height: 100vh;
+}
+
+.page {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem 1rem;
+}
+
+.shell {
+    width: 100%;
+    max-width: 600px;
+}
+
+.card {
+    background: #241a14;
+    border: 1px solid rgba(201, 138, 74, 0.25);
+    border-radius: 16px;
+    padding: 2.5rem 2rem;
+}
+
+.card-header {
+    text-align: center;
+    margin-bottom: 2rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid rgba(201, 138, 74, 0.15);
+}
+
+.card-header h1 {
+    font-family: Georgia, serif;
+    font-size: 1.8rem;
+    font-weight: 600;
+    color: #c98a4a;
+    margin-bottom: 0.5rem;
+}
+
+.card-header p {
+    font-size: 0.9rem;
+    color: rgba(244, 238, 232, 0.55);
+}
+
+.loyalty_widget {
+    background: rgba(201, 138, 74, 0.1);
+    border: 1px solid rgba(201, 138, 74, 0.3);
+    border-radius: 10px;
+    padding: 1.2rem 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.loyalty-widget h3 {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #c98a4a;
+    margin-bottom: 0.75rem;
+}
+
+.loyalty-widget p {
+    font-size: 0.875rem;
+    color: rgba(244, 238, 232, 0.8);
+    margin-bottom: 0.35rem;
+}
+
+.loyalty-widget p:last-child {
+    margin-bottom: 0;
+}
+
+.error-msg {
+    background: rgba(224, 75, 74, 0.1);
+    border: 1px solid rgba(224, 75, 74, 0.3);
+    border-radius: 10px;
+    padding: 0.9rem 1.2rem;
+    margin-bottom: 1.5rem;
+    font-size: 0.875rem;
+    color: #f09595;
+}
+
+.form-group {
+    margin-bottom: 1.2rem;
+}
+
+.form-group label {
+    display: block;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: rgba(244, 238, 232, 0.5);
+    margin-bottom: 0.5rem;
+}
+
+.payment_input,
+.payment-input {
+    width: 100%;
+    padding: 0.7rem 0.9rem;
+    background: rgba(255, 255, 255, 0.05);
+    color: #f4eee8;
+    border: 1px solid rgba(201, 138, 74, 0.3);
+    border-radius: 8px;
+    font-size: 0.9rem;
+    font-family: system-ui, sans-serif;
+    outline: none;
+    transition: border-color 0.15s;
+}
+
+.payment_input:focus,
+.payment-input:focus {
+    border-color: #c98a4a;
+}
+
+textarea.payment_input {
+    min-height: 110px;
+    resize: vertical;
+}
+
+select.payment_input {
+    background: #1e1510;
+    cursor: pointer;
+}
+
+.form-actions {
+    margin-top: 1.8rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.tab-button {
+    display: block;
+    width: 100%;
+    padding: 0.75rem 1.5rem;
+    border-radius: 8px;
+    border: 1.5px solid #c98a4a;
+    background: #c98a4a;
+    color: #1a110c;
+    font-weight: 600;
+    font-size: 0.9rem;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background 0.15s, color 0.15s;
+}
+
+.tab-button:hover {
+    background: transparent;
+    color: #c98a4a;
+}
+
+.tab-button.secondary {
+    background: transparent;
+    color: rgba(244, 238, 232, 0.6);
+    border-color: rgba(244, 238, 232, 0.15);
+    font-weight: 400;
+}
+
+.tab-button.secondary:hover {
+    border-color: rgba(244, 238, 232, 0.35);
+    color: #f4eee8;
+}

@@ -1,6 +1,6 @@
 get "/sign-up" do
     puts "get sign up: "
-    puts session["logged_in"]
+    # puts session["logged_in"]
     # puts session[:user_id]
 
     if current_user
@@ -13,8 +13,8 @@ end
 
 post "/sign-up" do
     puts "post sign up: "
-    puts session["logged_in"]
-    puts session[:user_id]
+    # puts session["logged_in"]
+    # puts session[:user_id]
 
     # Check if the user has an account already
     @customers = Customer.where(Email: params.fetch("email", ""))
@@ -26,6 +26,10 @@ post "/sign-up" do
         @customer.signup(params)
         @customer.save
 
+        session[:logged_in] = true
+        session[:user_id] = @customer.CustomerID
+        session[:user_type] = "customer"
+
         # Redirect user to their dashboard
         redirect '/customer-dashboard'
     else 
@@ -34,13 +38,12 @@ post "/sign-up" do
 end
 
 get "/log-in" do
-    if logged_in?
-        puts "user type"
-        puts session[:user_type]
-        redirect_user(session[:user_type])
-    end
-
-    erb :log_in
+  if logged_in?
+    puts "user type"
+    puts session[:user_type]
+    redirect_user(session[:user_type])
+  end
+  erb :log_in
 end
 
 post "/log-in" do
@@ -52,22 +55,25 @@ post "/log-in" do
         if @user_type == "customer"
 
             @customer = Customer.where(Email: params.fetch("email", "")).first
-            @customer.authenticate(params.fetch("password", ""))
+            if @customer.authenticate(params.fetch("password", ""))
             
             session.clear
 
-            # Handle deleted/suspended accounts
-            if @customer.AccountStatus == "deleted"
-                raise "Your account has been deleted"
-            elsif @customer.AccountStatus == "suspended"
-                raise "Your account has been suspended"
+              # Handle deleted/suspended accounts
+              if @customer.AccountStatus == "deleted"
+                  raise "Your account has been deleted"
+              elsif @customer.AccountStatus == "suspended"
+                  raise "Your account has been suspended"
+              else 
+                session[:logged_in] = true
+                session[:user_id] = @customer.CustomerID
+                session[:user_type] = "customer"
+
+                redirect "/customer-dashboard"
+              end
             end
 
-            session["logged_in"] = true
-            session[:user_id] = @customer.CustomerID
-            session[:user_type] = "customer"
-
-            redirect "/customer-dashboard"
+            
         elsif @user_type == "employee"
 
             puts "employee"

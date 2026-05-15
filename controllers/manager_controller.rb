@@ -1,4 +1,10 @@
 get "/manager-dashboard" do
+    @instore_orders = []
+    @instore_orders = Order.all.select {|o| o.OrderType == 'In-Store'}
+    @outgoing_orders = Order.all.select { |o| o.OrderType == 'Online' && o.OrderStatus == "To Fulfil" }
+    @refund_requests = Refund.all.select { |r| r.RefundStatus == 'Pending'}
+    @total_free_coffees = @instore_orders.count { |o| o.DiscountApplied == true}
+    @stocks = Stock.all
     erb :manager_dashboard
 end
 
