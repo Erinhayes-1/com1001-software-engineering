@@ -1,4 +1,8 @@
 get "/manager-dashboard" do
+
+    # Uncomment the line below to secure manager dashboard
+    # secure_dashboard("manager")
+
     @instore_orders = []
     @instore_orders = Order.all.select {|o| o.OrderType == 'In-Store'}
     @outgoing_orders = Order.all.select { |o| o.OrderType == 'Online' && o.OrderStatus == "To Fulfil" }

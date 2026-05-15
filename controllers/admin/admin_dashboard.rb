@@ -1,6 +1,9 @@
 require 'bcrypt'
 
 get "/admin-dashboard" do
+
+  secure_dashboard("admin")
+
   accounts = Customer.all
   accounts += Employee.all
 

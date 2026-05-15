@@ -6,6 +6,8 @@ end
 
 # Barista Dashboard
  get "/barista-dashboard" do
+    secure_dashboard("barista")
+
     @instore_orders = []
     @instore_orders = Order.all.select {|o| o.OrderType == 'In-Store'}
     @outgoing_orders = Order.all.select { |o| o.OrderType == 'Online' && o.OrderStatus == "To Fulfil" }

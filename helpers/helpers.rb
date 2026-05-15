@@ -18,6 +18,32 @@ helpers do
     end
   end
 
+  def secure_dashboard(dashboard)
+    if !logged_in?
+      redirect "/"
+    end
+
+    @user_type = session[:user_type].downcase
+
+    case dashboard
+    when "admin"
+      if @user_type != "admin"
+        redirect "/"
+      end
+    when "manager"
+      if @user_type != "admin" || @user_type != "manager"
+        redirect "/"
+      end
+    when "barista"
+      if @user_type == "customer"
+        redirect "/"
+      end
+    else
+      redirect "/"
+    end
+
+  end
+
   # Get account id for customer or employee
   def get_id(account)
     if account.is_a?(Customer)
@@ -72,7 +98,6 @@ helpers do
   end
 
   def redirect_user(role)
-    puts role
 
     case role.downcase
     when "customer"
@@ -84,7 +109,6 @@ helpers do
     when "barista"
         redirect "/barista-dashboard"
     else
-        puts "Invalid user role"
         raise ArgumentError, "Invalid user role"
     end
   end
