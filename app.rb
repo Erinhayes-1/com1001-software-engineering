@@ -13,8 +13,6 @@ require_relative "helpers/helpers"
 require_all "models"
 require_all "controllers"
 
-require_relative "controllers/customer_controller"
-
 enable :sessions
 
 

@@ -1,11 +1,9 @@
 get "/sign-up" do
-    puts "get sign up: "
-    # puts session["logged_in"]
-    # puts session[:user_id]
 
-    if current_user
-        @role = session[:user_type]
-        redirect_user(@role)
+    if logged_in?
+        puts "user type"
+        puts session[:user_type]
+        redirect_user(session[:user_type])
     end
 
     erb :sign_up
@@ -35,6 +33,8 @@ post "/sign-up" do
     else 
         @error = "An account with that email already exists"
     end
+
+    erb :sign_up
 end
 
 get "/log-in" do
