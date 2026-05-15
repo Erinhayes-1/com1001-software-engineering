@@ -168,3 +168,22 @@ body {
     padding: 15px;
     border: 1px solid rgba(201,138,74,0.35);
 }
+
+.tile {
+    display: grid;
+    text-decoration: none;
+    place-content: center;
+    height: 50px;
+    border-radius: 10px;
+    color: #c98a4a;
+    font-weight: 700;
+    background: rgba(255, 248, 240, 0.06);
+    border: 1px solid rgba(255, 248, 240, 0.10);
+
+}
+
+.tile:hover {
+    transform: translateY(-1px);
+    background: rgba(255, 248, 240, 0.08);
+    box-shadow: 0 12px 28px rgba(0,0,0,0.35);
+}
