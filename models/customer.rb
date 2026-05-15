@@ -29,16 +29,20 @@ class Customer < Sequel::Model
   end
 
   def permanently_delete
-    ::Order.where(CustomerID: self.CustomerID).each do |order|
-      DB[:OrderItems].where(OrderID: order.OrderID).delete
-      DB[:Payments].where(OrderID: order.OrderID).delete
-      DB[:Refunds].where(OrderID: order.OrderID).delete
+    DB.transaction do
+      ::Order.where(CustomerID: self.CustomerID).each do |order|
+        ::OrderItem.where(OrderID: order.OrderID).delete
+        ::Payment.where(OrderID: order.OrderID).delete
+        ::Refund.where(OrderID: order.OrderID).delete
+      end
+      ::Order.where(CustomerID: self.CustomerID).delete
+      DB[:Accessibility].where(CustomerID: self.CustomerID).delete
+      ::Loyalty.where(CustomerID: self.CustomerID).delete
+      ::Refund.where(CustomerID: self.CustomerID).delete
+      DB[:Favourites].where(CustomerID: self.CustomerID).delete
+      ::HelpTicket.where(CustomerID: self.CustomerID).delete
+      self.destroy
     end
-    DB[:Orders].where(CustomerID: self.CustomerID).delete
-    DB[:Accessibility].where(CustomerID: self.CustomerID).delete
-    DB[:Loyalty].where(CustomerID: self.CustomerID).delete
-    DB[:Refunds].where(CustomerID: self.CustomerID).delete
-    DB[:Customers].where(CustomerID: self.CustomerID).delete
   end
 
 
