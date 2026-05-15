@@ -94,6 +94,8 @@ helpers do
       "employee"
     elsif @is_customer
       "customer"
+    else
+      raise "User does not exist"
     end
   end
 

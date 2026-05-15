@@ -17,21 +17,27 @@ post "/sign-up" do
     # Check if the user has an account already
     @customers = Customer.where(Email: params.fetch("email", ""))
     
-    if @customers.empty?()
-        # Create account
-        @customer = Customer.new
+    begin 
+        if @customers.empty?()
+            # Create account
+            @customer = Customer.new
 
-        @customer.signup(params)
-        @customer.save
+            if !@customer.signup(params)
+                raise "Invalid email or password"
+            end
+            @customer.save
 
-        session[:logged_in] = true
-        session[:user_id] = @customer.CustomerID
-        session[:user_type] = "customer"
+            session[:logged_in] = true
+            session[:user_id] = @customer.CustomerID
+            session[:user_type] = "customer"
 
-        # Redirect user to their dashboard
-        redirect '/customer-dashboard'
-    else 
-        @error = "An account with that email already exists"
+            # Redirect user to their dashboard
+            redirect '/customer-dashboard'
+        else 
+            raise "An account with that email already exists"
+        end
+    rescue => e
+        @error = e.message
     end
 
     erb :sign_up
@@ -59,18 +65,18 @@ post "/log-in" do
             
                 session.clear
 
-              # Handle deleted/suspended accounts
-              if @customer.AccountStatus == "deleted"
-                  raise "Your account has been deleted"
-              elsif @customer.AccountStatus == "suspended"
-                  raise "Your account has been suspended"
-              else 
-                session[:logged_in] = true
-                session[:user_id] = @customer.CustomerID
-                session[:user_type] = "customer"
+                # Handle deleted/suspended accounts
+                if @customer.AccountStatus == "deleted"
+                    raise "Your account has been deleted"
+                elsif @customer.AccountStatus == "suspended"
+                    raise "Your account has been suspended"
+                else 
+                    session["logged_in"] = true
+                    session[:user_id] = @customer.CustomerID
+                    session[:user_type] = "customer"
 
-                redirect "/customer-dashboard"
-              end
+                    redirect "/customer-dashboard"
+                end
             else
                 raise "Wrong password, please try again"
             end
