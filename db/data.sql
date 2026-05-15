@@ -142,14 +142,3 @@ INSERT INTO Refunds VALUES(3, 504, 5, 'RA745754504UK', 18.25, 'Beans tasted off'
 INSERT INTO Refunds VALUES(4, 506, 7, 'RA745755506UK', 14.00, 'Late delivery: arrived 3 days late', 'Pending', '2026-03-29 11:42:27');
 INSERT INTO Refunds VALUES(5, 508, 9, 'RA745756508UK', 25.00, 'Ordered by mistake', 'Pending', '2026-03-30 16:20:47');
 
--- Accessibility settings --
--- Format: AccessID, CustomerID, FontSize, DarkMode
-INSERT INTO Accessibility Values (1, 1, 22, 0);
-INSERT INTO Accessibility Values (2, 2, 16, 1);
-INSERT INTO Accessibility Values (3, 3, 16, 0);
-INSERT INTO Accessibility Values (4, 4, 14, 0);
-INSERT INTO Accessibility Values (5, 5, 18, 1);
-INSERT INTO Accessibility Values (6, 6, 16, 0);
-INSERT INTO Accessibility Values (7, 7, 16, 1);
-INSERT INTO Accessibility Values (8, 8, 20, 0);
-INSERT INTO Accessibility Values (9, 9, 16, 1);

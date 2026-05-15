@@ -6,7 +6,6 @@ end
 
 #empty database before each test
 def empty_database()
-  DB[:Accessibility].delete
   Loyalty.dataset.delete
   OrderItem.dataset.delete
   # DB[:HelpTickets].delete
