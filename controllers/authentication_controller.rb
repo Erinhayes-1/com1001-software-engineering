@@ -33,6 +33,8 @@ post "/sign-up" do
     else 
         @error = "An account with that email already exists"
     end
+
+    erb :sign_up
 end
 
 get "/log-in" do

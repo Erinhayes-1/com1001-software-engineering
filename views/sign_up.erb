@@ -48,11 +48,14 @@
           <button type="submit"  class="login-btn" name="button">Create account</button>
         </form>
 
-        <% if @error %>
-          <p>
-            <%= @error %>
-          </p>
-        <% end %>
+        <div class="error-message">
+          <% if @error %>
+            <p style="color: white;">
+              <%= @error %>
+            </p>
+          <% end %>
+        </div>
+        
       </div>
     </div>
   </body>
