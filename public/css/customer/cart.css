@@ -1,0 +1,33 @@
+.cart-total {
+    margin: 20px auto;
+    width: 80%;
+    padding-top: 15px;
+
+    border-top: 1px solid rgba(201, 138, 74, 0.34);
+
+    text-align: right;
+    color: #f4eee8;
+    font-size: 20px;
+    font-weight: 800;
+}
+
+.remove-cart-button {
+    border: 1px solid #c98a4a;
+    border-radius: 8px;
+    padding: 6px 10px;
+
+    background: transparent;
+    color: #c98a4a;
+}
+
+.remove-cart-button:hover {
+    background: #c98a4a;
+    color: #1a140f;
+}
+
+.cart-empty {
+    text-align: center;
+    color: #c98a4a;
+    font-size: 18px;
+    opacity: 0.8;
+}
