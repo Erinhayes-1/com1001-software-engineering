@@ -75,12 +75,12 @@ post "/log-in" do
                     session[:user_id] = @customer.CustomerID
                     session[:user_type] = "customer"
 
+                    puts "redirecting"
                     redirect "/customer-dashboard"
                 end
             else
                 raise "Wrong password, please try again"
             end
-
             
         elsif @user_type == "employee"
 
@@ -105,10 +105,11 @@ post "/log-in" do
                     redirect_user(@role)
                 end
             else
+                puts "wrong password"
                 raise "Wrong password, please try again"
             end
         else
-            raise ArgumentError
+            raise "User does not exist"
         end
     rescue => e
         @error = e.message

@@ -20,6 +20,7 @@ helpers do
 
   def secure_dashboard(dashboard)
     if !logged_in?
+      puts "not logged in"
       redirect "/"
     end
 
@@ -38,8 +39,6 @@ helpers do
       if @user_type == "customer"
         redirect "/"
       end
-    else
-      redirect "/"
     end
 
   end
