@@ -1,5 +1,5 @@
 post "/customer-dashboard/favourites/toggle" do
-redirect "/log-in" if session[:customer_id].nil?
+  require_customer_login
 
   item_id = params[:item_id].to_i
   customer_id = session[:customer_id]

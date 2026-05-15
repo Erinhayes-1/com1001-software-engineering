@@ -1,8 +1,6 @@
 get "/customer-dashboard/checkout" do
 
-  if session[:customer_id].nil?
-    redirect "/log-in"
-  end
+  require_customer_login
 
   customer_id = session[:customer_id]
 
@@ -74,9 +72,7 @@ get "/customer-dashboard/payment-confirmation" do
       Discount: free_drink_discount
     )
 
-  items_total = cart_items.sum do |item|
-    item[:Price].to_f * item[:Quantity].to_i
-  end
+  items_total = calculate_cart_total(cart_items)
 
   shipping_fee = cart[:OrderType] == "Shipping" ? 3.99 : 0
 
