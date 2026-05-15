@@ -74,14 +74,14 @@ helpers do
   def redirect_user(role)
     puts role
 
-    case role
-    when "Customer"
+    case role.downcase
+    when "customer"
         redirect "/customer-dashboard"
-    when "Admin"
+    when "admin"
         redirect "/admin-dashboard/admin-open-accounts"
-    when "Manager"
+    when "manager"
         redirect "/manager-dashboard"
-    when "Barista"
+    when "barista"
         redirect "/barista-dashboard"
     else
         puts "Invalid user role"
