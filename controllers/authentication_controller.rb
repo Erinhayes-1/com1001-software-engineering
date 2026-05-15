@@ -57,7 +57,7 @@ post "/log-in" do
             @customer = Customer.where(Email: params.fetch("email", "")).first
             if @customer.authenticate(params.fetch("password", ""))
             
-            session.clear
+                session.clear
 
               # Handle deleted/suspended accounts
               if @customer.AccountStatus == "deleted"
@@ -78,17 +78,18 @@ post "/log-in" do
 
             puts "employee"
             @employee = Employee.where(Email: params.fetch("email", "")).first
-            ## Authenticate employee -- Needs to be done
 
-            session.clear
+            if @employee.authenticate(params.fetch("password", ""))
+                session.clear
 
-            session["logged_in"] = true
-            session[:user_id] = @employee.EmployeeID
+                session["logged_in"] = true
+                session[:user_id] = @employee.EmployeeID
 
-            @role = @employee.Role
+                @role = @employee.Role
 
-            session[:user_type] = @role
-            redirect_user(@role)
+                session[:user_type] = @role
+                redirect_user(@role)
+            end
         else
             raise ArgumentError
         end
