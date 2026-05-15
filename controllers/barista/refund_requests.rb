@@ -30,6 +30,10 @@ get "/barista-dashboard/refund-requests" do
     handle_refund_requests
 end
 
+get "/customer-search/refund-requests" do
+    handle_refund_requests
+end
+
 post "/refund-requests/update-status" do
     ticket_id = params[:ticket_id]
     ticket_status = params[:ticket_status]

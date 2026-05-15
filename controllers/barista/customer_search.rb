@@ -80,6 +80,7 @@ def normalise_search_term
     end
 end
 
+#paths
 get "/barista-dashboard/customer-search" do
     handle_customer_search(params[:customer_text_field])
 end
