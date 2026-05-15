@@ -3,11 +3,11 @@ RSpec.describe "Checks if function to view and close customer tickets works as i
     @customer = add_test_customer_to_db()
 
     #Create different tickets
-    # @ticket_1 = add_test_ticket_to_db(customer_id: @customer.CustomerID, assigned_queue: "Admin", issue_type: "Payment Issue")
-    # @ticket_2 = add_test_ticket_to_db(customer_id: @customer.CustomerID, assigned_queue: "Admin", ticket_status: "Rejected")
-    # @ticket_3 = add_test_ticket_to_db(customer_id: @customer.CustomerID, assigned_queue: "Admin", ticket_status: "Approved")
-    # @ticket_3 = add_test_ticket_to_db(customer_id: @customer.CustomerID, assigned_queue: "Admin", ticket_status: "Closed")
-    # @ticket_4 = add_test_ticket_to_db(customer_id: @customer.CustomerID, assigned_queue: "Barista")
+    @ticket_1 = add_test_ticket_to_db(customer_id: @customer.CustomerID, assigned_queue: "Admin", issue_type: "Payment Issue")
+    @ticket_2 = add_test_ticket_to_db(customer_id: @customer.CustomerID, assigned_queue: "Admin", ticket_status: "Rejected")
+    @ticket_3 = add_test_ticket_to_db(customer_id: @customer.CustomerID, assigned_queue: "Admin", ticket_status: "Approved")
+    @ticket_3 = add_test_ticket_to_db(customer_id: @customer.CustomerID, assigned_queue: "Admin", ticket_status: "Closed")
+    @ticket_4 = add_test_ticket_to_db(customer_id: @customer.CustomerID, assigned_queue: "Barista")
 
     visit "/admin-dashboard"
     click_link "Customer_issues"
@@ -20,11 +20,11 @@ RSpec.describe "Checks if function to view and close customer tickets works as i
         select("All", from: "status")
         click_link "Apply Filter"
 
-        # # Have all 4 tickets (from ticket ID)
-        # expect(page).to have_content(1)
-        # expect(page).to have_content(2)
-        # expect(page).to have_content(3)
-        # expect(page).to have_content(4)
+        # Have all 4 tickets (from ticket ID)
+        expect(page).to have_content(1)
+        expect(page).to have_content(2)
+        expect(page).to have_content(3)
+        expect(page).to have_content(4)
       end
     end
 
