@@ -71,6 +71,8 @@ post "/log-in" do
 
                 redirect "/customer-dashboard"
               end
+            else
+                raise "Wrong password, please try again"
             end
 
             
@@ -96,6 +98,8 @@ post "/log-in" do
                     session[:user_type] = @role
                     redirect_user(@role)
                 end
+            else
+                raise "Wrong password, please try again"
             end
         else
             raise ArgumentError
