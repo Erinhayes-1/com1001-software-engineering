@@ -3,6 +3,7 @@ get "/admin-user-detail-page" do
   @account_type = params.fetch("account_type","").strip
   setup_user_detail
 
+  #Redirect to correct tab
   if session[:selected_tab] == "refunds"
     redirect "/admin-user-detail-page/refund-logs?account_type=#{session[:account_type]}"
   elsif session[:selected_tab] == "payments"
@@ -28,6 +29,7 @@ end
 
 post "/admin-user-detail-page/payments/search" do
   search_term = params[:payment_search_field].to_s.strip
+  #Start with no payments in hash set logs
   @logs = {payments: []}
 
   all_payments = get_logs
@@ -35,6 +37,7 @@ post "/admin-user-detail-page/payments/search" do
   if search_term.nil? || search_term.empty?
     @logs = all_payments
   else
+    #Add all logs that match search term
     all_payments[:payments].each do |payment|
       if payment.PaymentID.to_s.include?(search_term.to_s)
         @logs[:payments] << payment
@@ -54,17 +57,19 @@ get "/admin-user-detail-page/order-logs" do
 end
 
 get "/reset-password" do
+
+  #Get account
   if session[:account_type] == "customer"
     selected_account = Customer[session[:selected_account_id]]
   elsif session[:account_type] == "employee"
     selected_account = Employee[session[:selected_account_id]]
   end
 
-  session[:reset_password] = true
   if selected_account && selected_account.valid?
     selected_account.Password = Customer.encrypt_password("password")
     selected_account.save_changes
   end
+  session[:reset_password] = true
 
   redirect "/admin-user-detail-page?account_type=#{session[:account_type]}"
 end
@@ -78,6 +83,8 @@ get "/view-barista" do
 end
 
 # Helpers
+
+#Setup sessions for user detail
 def setup_user_detail
   if !@selected_account_id.empty?
     session[:selected_account_id] = @selected_account_id
@@ -91,10 +98,12 @@ def setup_user_detail
 end
 
 def get_logs()
+  #Empty hash set for logs
   logs = {}
   @selected_account = get_account(session[:account_type], session[:selected_account_id])
   orders = Order.where(CustomerID: session[:selected_account_id]).all
 
+  #Add correct logs based on selected tab
   if session[:selected_tab] == "orders"
     logs[:orders] = orders
 

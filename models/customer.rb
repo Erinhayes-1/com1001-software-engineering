@@ -22,6 +22,7 @@ class Customer < Sequel::Model
 
   def delete_account
     self.AccountStatus = "deleted"
+    self.LastLoginTime = Time.now
   end
 
   def reactivate_account
