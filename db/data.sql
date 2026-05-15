@@ -66,28 +66,28 @@ INSERT INTO Orders VALUES(609, 16, datetime('now','+3 hours', '+5 minutes'), 12.
 -- OrderItems --
 -- Format: OrderID, ItemID, Quantity, Price --
 -- ONLINE ORDERS --
-INSERT INTO OrderItems VALUES(500,101,1,12.50); -- 1x Ethiopian Beans
-INSERT INTO OrderItems VALUES(501,101,2,12.50); -- 2x Ethiopian Beans
-INSERT INTO OrderItems VALUES(502,102,1,15.00); -- 1x Arabic Beans
-INSERT INTO OrderItems VALUES(503,102,2,15.00); -- 2x Arabic Beans
-INSERT INTO OrderItems Values(504,103,1,18.25); -- 1x Sumatran Beans
-INSERT INTO OrderItems Values(505,103,2,18.25); -- 2x Sumatran Beans
-INSERT INTO OrderItems VALUES(506,104,1,14.00); -- 1x Brazilian Beans
-INSERT INTO OrderItems VALUES(507,104,2,14.00); -- 2x Brazilian Beans
-INSERT INTO OrderItems VALUES(508,101,2,12.50); -- 2x Ethiopian Beans
-INSERT INTO OrderItems VALUES(509,102,1,15.00); -- 1x Arabic Beans
+INSERT INTO OrderItems VALUES(500,101,1,12.50, NULL, NULL); -- 1x Ethiopian Beans
+INSERT INTO OrderItems VALUES(501,101,2,12.50, NULL, NULL); -- 2x Ethiopian Beans
+INSERT INTO OrderItems VALUES(502,102,1,15.00, NULL, NULL); -- 1x Arabic Beans
+INSERT INTO OrderItems VALUES(503,102,2,15.00, NULL, NULL); -- 2x Arabic Beans
+INSERT INTO OrderItems Values(504,103,1,18.25, NULL, NULL); -- 1x Sumatran Beans
+INSERT INTO OrderItems Values(505,103,2,18.25, NULL, NULL); -- 2x Sumatran Beans
+INSERT INTO OrderItems VALUES(506,104,1,14.00, NULL, NULL); -- 1x Brazilian Beans
+INSERT INTO OrderItems VALUES(507,104,2,14.00, NULL, NULL); -- 2x Brazilian Beans
+INSERT INTO OrderItems VALUES(508,101,2,12.50, NULL, NULL); -- 2x Ethiopian Beans
+INSERT INTO OrderItems VALUES(509,102,1,15.00, NULL, NULL); -- 1x Arabic Beans
 -- IN-STORE --
-INSERT INTO OrderItems VALUES(600,201,1,3.50); -- 1x Flat White
-INSERT INTO OrderItems VALUES(601,202,1,3.80); -- 1x Cappucino
-INSERT INTO OrderItems VALUES(602,203,2,3.80); -- 2x Lattes
-INSERT INTO OrderItems VALUES(603,204,1,2.50); -- 1x Americano
-INSERT INTO OrderItems VALUES(604,201,1,3.50); -- 1x Flat White
-INSERT INTO OrderItems VALUES(605,205,1,4.20); -- 1x Mocha
-INSERT INTO OrderItems VALUES(606,202,1,3.80); -- 1x Cappucino
-INSERT INTO OrderItems VALUES(607,202,3,3.80); -- 3x Cappucinos
-INSERT INTO OrderItems VALUES(608,203,2,3.80); -- 2x Lattes (mixed order)
-INSERT INTO OrderItems VALUES(608,205,1,4.20); -- 1x Cortado (mixed order)
-INSERT INTO OrderItems VALUES(609,205,3,4.20); -- 3x Cortado
+INSERT INTO OrderItems VALUES(600,201,1,3.50, 'Whole milk', 'Regular'); -- 1x Flat White
+INSERT INTO OrderItems VALUES(601,202,1,3.80, 'Soy milk', 'Regular'); -- 1x Cappucino
+INSERT INTO OrderItems VALUES(602,203,2,3.80, 'Oat milk', 'Large'); -- 2x Lattes
+INSERT INTO OrderItems VALUES(603,204,1,2.50, 'Whole milk', 'Large'); -- 1x Americano
+INSERT INTO OrderItems VALUES(604,201,1,3.50, 'Soy milk', 'Regular'); -- 1x Flat White
+INSERT INTO OrderItems VALUES(605,205,1,4.20, 'Oat milk', 'Large'); -- 1x Mocha
+INSERT INTO OrderItems VALUES(606,202,1,3.80, 'Oat milk', 'Large'); -- 1x Cappucino
+INSERT INTO OrderItems VALUES(607,202,3,3.80, 'Whole milk', 'Regular'); -- 3x Cappucinos
+INSERT INTO OrderItems VALUES(608,203,2,3.80, 'Oat milk', 'Large'); -- 2x Lattes (mixed order)
+INSERT INTO OrderItems VALUES(608,205,1,4.20, 'Soy milk', 'Regular'); -- 1x Cortado (mixed order)
+INSERT INTO OrderItems VALUES(609,205,3,4.20, 'Whole milk', 'Regular'); -- 3x Cortado
 
 -- Stock --
 -- Format: StockID, ItemID, StockNum, LowThreshold

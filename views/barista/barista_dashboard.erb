@@ -116,7 +116,7 @@
               <th> Item Name </th>
               <th> Stock Num </th>
               <th> Low Threshold</th>
-              <th> Needs Restock?</th>
+              <th> Stock Levels</th>
             </tr>
           </thead>
 
@@ -129,10 +129,16 @@
                 <td><%= s.StockNum %></td>
                 <td><%= s.LowThreshold %></td>
                 <td>
-                  <% if s.low? %>
-                    <span style="color:red;">Yes</span>
+                  <% if s.StockNum == 0 %>
+                    <span style="color:red;">Out of Stock</span>
+                  <% elsif s.low? %>
+                    <span style="color:orange;">Low</span>
+                    <form method="post" action="/barista-dashboard/mark-out-of-stock">
+                      <input type="hidden" name="item_id" value="<%= s.ItemID %>">
+                      <button type="submit" class="apply-btn"> Mark Out of Stock</button>
+                    </form>
                   <% else %>
-                    <span style="color:green;">No</span>
+                    <span style="color:green;"> In Stock </span>
                   <% end %>
                 </td>
               </tr>
