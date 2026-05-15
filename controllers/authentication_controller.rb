@@ -17,21 +17,27 @@ post "/sign-up" do
     # Check if the user has an account already
     @customers = Customer.where(Email: params.fetch("email", ""))
     
-    if @customers.empty?()
-        # Create account
-        @customer = Customer.new
+    begin 
+        if @customers.empty?()
+            # Create account
+            @customer = Customer.new
 
-        @customer.signup(params)
-        @customer.save
+            if !@customer.signup(params)
+                raise "Invalid email or password"
+            end
+            @customer.save
 
-        session[:logged_in] = true
-        session[:user_id] = @customer.CustomerID
-        session[:user_type] = "customer"
+            session[:logged_in] = true
+            session[:user_id] = @customer.CustomerID
+            session[:user_type] = "customer"
 
-        # Redirect user to their dashboard
-        redirect '/customer-dashboard'
-    else 
-        @error = "An account with that email already exists"
+            # Redirect user to their dashboard
+            redirect '/customer-dashboard'
+        else 
+            raise "An account with that email already exists"
+        end
+    rescue => e
+        @error = e.message
     end
 
     erb :sign_up
@@ -57,43 +63,56 @@ post "/log-in" do
             @customer = Customer.where(Email: params.fetch("email", "")).first
             if @customer.authenticate(params.fetch("password", ""))
             
-            session.clear
+                session.clear
 
-              # Handle deleted/suspended accounts
-              if @customer.AccountStatus == "deleted"
-                  raise "Your account has been deleted"
-              elsif @customer.AccountStatus == "suspended"
-                  raise "Your account has been suspended"
-              else 
-                session[:logged_in] = true
-                session[:user_id] = @customer.CustomerID
-                session[:user_type] = "customer"
+                # Handle deleted/suspended accounts
+                if @customer.AccountStatus == "deleted"
+                    raise "Your account has been deleted"
+                elsif @customer.AccountStatus == "suspended"
+                    raise "Your account has been suspended"
+                else 
+                    session["logged_in"] = true
+                    session[:user_id] = @customer.CustomerID
+                    session[:user_type] = "customer"
 
-                redirect "/customer-dashboard"
-              end
+                    puts "redirecting"
+                    redirect "/customer-dashboard"
+                end
+            else
+                raise "Wrong password, please try again"
             end
-
             
         elsif @user_type == "employee"
 
             puts "employee"
             @employee = Employee.where(Email: params.fetch("email", "")).first
-            ## Authenticate employee -- Needs to be done
 
-            session.clear
+            if @employee.authenticate(params.fetch("password", ""))
+                session.clear
 
-            session["logged_in"] = true
-            session[:user_id] = @employee.EmployeeID
+                # Handle deleted/suspended accounts
+                if @employee.AccountStatus == "deleted"
+                    raise "Your account has been deleted"
+                elsif @employee.AccountStatus == "suspended"
+                    raise "Your account has been suspended"
+                else 
+                    session["logged_in"] = true
+                    session[:user_id] = @employee.EmployeeID
+                    
+                    @role = @employee.Role
 
-            @role = @employee.Role
-
-            session[:user_type] = @role
-            redirect_user(@role)
+                    session[:user_type] = @role
+                    redirect_user(@role)
+                end
+            else
+                puts "wrong password"
+                raise "Wrong password, please try again"
+            end
         else
-            raise ArgumentError
+            raise "User does not exist"
         end
-    rescue
-        @error = "Invalid details, please try again"
+    rescue => e
+        @error = e.message
     end
     
     erb :log_in
