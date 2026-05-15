@@ -390,3 +390,55 @@ a.submit-button {
     transform: translateY(-2px);
 }
 
+.tab {
+    display: flex;
+    width: 100%;
+    gap: 12px;
+}
+
+.tab-button {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    user-select: none;
+    
+    background-color: inherit;
+    border: 1px solid #c98a4a;
+    padding: 6px 12px;
+    border-radius: 6px;
+    height: 50px;
+    
+    font-family: inherit;
+    color: inherit;
+    font-weight: 700;
+    font-size: 25px;
+    text-decoration: none;
+}
+
+.tab-button#selected-button {
+    border-bottom: 8px solid;
+    background: rgba(255, 248, 240, 0.08);
+    box-shadow: 0 12px 28px rgba(0,0,0,0.35);
+}
+
+.tab-button:hover {
+    transform: translateY(-1px);
+    background: rgba(255, 248, 240, 0.08);
+    box-shadow: 0 12px 28px rgba(0,0,0,0.35);
+    transition: 0.2s;
+}
+
+.tab-button#selected-button:hover {
+    transform: translateY(0px);
+    background: rgba(255, 248, 240, 0.08);
+    box-shadow: 0 12px 28px rgba(0,0,0,0.35);
+}
+
+.tab-button:active {
+    border-bottom: 8px solid;
+    transition: 0s;
+}
+
+
+
