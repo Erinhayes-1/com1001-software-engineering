@@ -8,7 +8,7 @@ get "/admin-dashboard" do
   accounts.each do |account|
     if account.AccountStatus == "open" && account.LastLoginTime.to_date < Date.today << 6
       account.suspend_account
-    elsif account.AccountStatus == "deleted"
+    elsif account.AccountStatus == "deleted" && account.LastLoginTime.to_date < Date.today << 1
       account.permanently_delete
     end
   end
@@ -209,7 +209,7 @@ get "/delete" do
   account_type = params.fetch("account_type","").strip
 
   account = get_account(account_type, id)
-  if account.valid?
+  if !account.nil? && account.valid?
     account.delete_account
     account.LastLoginTime = Time.now
   end
