@@ -88,9 +88,7 @@ get "/customer-dashboard/cart" do
       )
       .all
 
-    @total_cost = @cart_items.sum do |item|
-      item[:Price].to_f * item[:Quantity].to_i
-    end
+    @total_cost = calculate_cart_total(@cart_items)
   end
 
   erb :shopping_cart

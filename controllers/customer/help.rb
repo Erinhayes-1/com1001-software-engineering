@@ -11,12 +11,7 @@ post "/customer-help" do
 
 
     #route issues to either barista or admin side
-    assigned_queue = 
-        if issue_type == "Refund"
-            "Barista"
-        else
-            "Admin"
-        end
+    assigned_queue = assign_help_queue(issue_type)
 
     if issue_type == "Refund" && related_order_id && related_order_id != ""
         has_bean = DB[:OrderItems]

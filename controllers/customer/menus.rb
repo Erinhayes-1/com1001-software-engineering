@@ -6,10 +6,7 @@ get "/customer-dashboard/in-store-item-menu" do
     .order(:ItemID)
     .all
 
-  @favourite_item_ids = DB[:Favourites]
-  .where(CustomerID: customer_id)
-  .select_map(:ItemID)
-  .map(&:to_i)
+  @favourite_item_ids = favourite_item_ids(customer_id)
 
   erb :in_store_items_menu
 end
@@ -22,10 +19,7 @@ get "/customer-dashboard/beans-menu" do
     .order(:ItemID)
     .all
 
-  @favourite_item_ids = DB[:Favourites]
-  .where(CustomerID: customer_id)
-  .select_map(:ItemID)
-  .map(&:to_i)
+  @favourite_item_ids = favourite_item_ids(customer_id)
 
   erb :beans_menu
 end
