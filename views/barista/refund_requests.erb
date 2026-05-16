@@ -72,10 +72,10 @@
                     <td>#<%=refund.RefundID %></td>
                     <td>#<%=refund.OrderID %></td>
                     <td>#<%=refund.CustomerID %></td>
-                    <td><%=refund.ExternalTrackID%></td>
+                    <td><%= refund.ExternalTrackID || refund.order&.TrackingID || "n/a" %></td>
                     <td><%=refund.Reason %></td>
                     <td>£<%=refund.RefundAmount %></td>
-                    <td><%=refund.order.payment.PaymentMethod%></td>
+                    <td><%= refund.order&.payment&.PaymentMethod || "n/a" %></td>
                     <td>
                     <!-- Status dropdown -->
                     <form method="get" action="">

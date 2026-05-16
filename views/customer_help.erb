@@ -21,6 +21,29 @@
                         <p style="color: #ff6b6b;"><%= @error %></p>
                     <% end %>
 
+                    <% if @refund_id %>
+                        <div class="loyalty-widget">
+                            <h3> Refund Request Created </h3>
+
+                            <p>
+                                Your refund request number is:
+                                <strong><%= @refund_id %></strong>
+                            </p>
+
+                            <p>
+                                Assigned to: Barista queue
+                            </p>
+
+                            <% if @external_tracking_id %>
+                                <p>
+                                    External Tracking ID:
+                                    <strong><%= @external_tracking_id %></strong>
+                                </p>
+                            <% end %>
+
+                        </div>
+                    <% end %>
+
                     <% if @ticket_id %>
                         <div class="loyalty-widget">
                             <h3>Ticket Created</h3>

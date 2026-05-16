@@ -9,9 +9,11 @@ post "/customer-help" do
     query_text = params[:query_text]
     return_method = params[:return_method]
 
+    assigned_queue = issue_type == "Refund" ? "Barista" : "Admin"
+
     if issue_type == "Refund" 
 
-        if related_order_id.nil> || related_order_id == ""
+        if related_order_id.nil? || related_order_id == ""
             @error = "Please enter an order ID for refund requests."
             return erb:customer_help
         end
@@ -35,7 +37,7 @@ post "/customer-help" do
             .where(OrderID: related_order_id.to_i, Category: "Drink")
             .count > 0
 
-        if has_bean && !has_drink
+        if has_drink
             @error = "Drinks cannot be refunded, only beans are eligible for refunds"
             return erb :customer_help
         end
@@ -60,6 +62,8 @@ post "/customer-help" do
         @external_tracking_id = external_tracking_id
 
     else
+
+        return_label = params[:return_label] if params[:return_label] && !params[:return_label].empty?
 
         ticket_id = DB[:HelpTickets].insert(
             CustomerID: session[:customer_id],
