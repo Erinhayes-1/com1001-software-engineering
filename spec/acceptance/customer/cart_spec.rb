@@ -11,7 +11,7 @@ RSpec.describe "Checks if cart functionality for both beans and coffee works as 
     click_button "Log in"
   end
 
-  describe "Add to cart functionality" do
+  describe "Add to cart functionality for coffee" do
 
     before(:each) do
       click_on "In-Store"
@@ -58,4 +58,27 @@ RSpec.describe "Checks if cart functionality for both beans and coffee works as 
     end
 
   end
+  
+  # describe "Add to cart functionality for beans" do
+  #   context "When a bean is added to cart" do
+  #     it "Should store the item correctly in the orders table and display it in the cart" do
+
+  #       #Check if it correctly shows in cart
+  #       click_link "View Cart"
+  #       expect(page).to have_content("Latte")
+  #       expect(page).to have_content("Quantity: 1 | £#{@item.Price}")
+  #       expect(page).to have_content("Milk: Oat | Size: Large")
+        
+  #       #Check if it correctly shows in the database
+  #       # order = order
+  #       # order = Order.where(CustomerID: @customer.CustomerID).first
+  #       # order_item = OrderItem.where(OrdeID: order.OrderID).first
+
+  #       # expect(order.OrderStatus).to eq("Cart")
+  #       # expect(order_item.OrderID).to eq(order.OrderID)
+  #       # expect(order_item.MilkType).to eq("Oat milk")
+  #       # expect(order_item.Size).to eq("Large")
+  #     end
+  #   end
+  # end
 end
