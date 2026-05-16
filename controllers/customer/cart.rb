@@ -84,7 +84,8 @@ get "/customer-dashboard/cart" do
         Sequel[:OrderItems][:Price],
         :Quantity,
         :MilkType,
-        :Size
+        :Size,
+        :Category
       )
       .all
 

@@ -23,7 +23,11 @@
                             <div class="menu-tile small">
 
                                 <div class="menu-tile-name">
-                                    <%= item[:ItemDescription] %>
+                                    <%if item[:Category] == "Drink"%>
+                                      <%= item[:CoffeeType] %>
+                                    <%else%>
+                                      <%= item[:ItemDescription] %>
+                                    <%end%>
                                 </div>
 
                                 <div class="menu-tile-description">
