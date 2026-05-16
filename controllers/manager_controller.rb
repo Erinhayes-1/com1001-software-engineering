@@ -25,10 +25,33 @@ get "/manager-dashboard/manager-menu" do
 end
 
 get "/manager-dashboard/manager-stock-page" do
-    @stocks = Stock.all
+    @filter = params.fetch("filter_option", "")
+  
+  # Start with a base query joining Stocks to Items
+  query = Stock.join(:Items, ItemID: :ItemID)
 
+  @stocks = case @filter
+            when "stock_desc"
+              query.order(Sequel.desc(:StockNum)).all
+            when "stock_asc"
+              query.order(:StockNum).all
+            when "customer_bags"
+              # Filter by Item Category (assuming 'Coffee Bags' or similar exists)
+              query.where(Sequel.like(:Category, '%Bag%')).all
+            when "barista_bags"
+              # Filter for items used by baristas
+              query.where(Category: 'Barista Use').all
+            when "popularity"
+              # Join with OrderItems to sum total quantities sold
+              query.left_join(:OrderItems, ItemID: :Items__ItemID)
+                   .group(:StockID)
+                   .order(Sequel.desc(Sequel.function(:sum, :Quantity)))
+                   .all
+            else
+              query.all
+            end
 
-    erb :manager_stock_page
+  erb :manager_stock_page
 end
 
 get "/manager-dashboard/manager-customer-search" do
@@ -96,4 +119,12 @@ post "/add" do
     else
         erb :manager_add_item_view
     end
+end
+
+post "/update-threshold" do
+  # Using your schema's StockID and LowThreshold
+  Stock.where(StockID: params[:StockID]).update(
+    LowThreshold: params[:LowThreshold].to_i
+  )
+  redirect "/manager-dashboard/manager-stock-page"
 end

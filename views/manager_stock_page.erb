@@ -29,8 +29,20 @@
          </div> 
         </div>
       </nav>
-
+      <main class="main-barista-dashboard">
+        <div class="content-container">
       <h2> Current Stock Levels</h2>
+
+      <form method="get" action="/manager-dashboard/manager-stock-page" style="margin-bottom: 20px;">
+      <select name="filter_option" onchange="this.form.submit()">
+        <option value="" <%= 'selected' if @filter == "" %>>Select Filter...</option>
+        <option value="stock_desc" <%= 'selected' if @filter == "stock_desc" %>>Most → Least Stock</option>
+        <option value="stock_asc" <%= 'selected' if @filter == "stock_asc" %>>Least → Most Stock</option>
+        <option value="customer_bags" <%= 'selected' if @filter == "customer_bags" %>>Customer Bags</option>
+        <option value="barista_bags" <%= 'selected' if @filter == "barista_bags" %>>Barista Bags</option>
+        <option value="popularity" <%= 'selected' if @filter == "popularity" %>>Most Popular</option>
+      </select>
+    </form>
 
         <table class="orders-table">
           <thead>
@@ -45,25 +57,31 @@
           </thead>
 
           <tbody>
-            <% @stocks.each do |s| %>
-              <tr>
-                <td>#<%= s.StockID %></td>
-                <td>#<%= s.ItemID%></td>
-                <td><%= s.item.ItemDescription %></td>
-                <td><%= s.StockNum %></td>
-                <td><%= s.LowThreshold %></td>
-                <td>
-                  <% if s.low? %>
-                    <span style="color:red;">Yes</span>
-                  <% else %>
-                    <span style="color:green;">No</span>
-                  <% end %>
-                </td>
-              </tr>
-            <%end%>
-          </tbody>
+        <% @stocks.each do |s| %>
+          <tr>
+            <td><%= s.item.ItemDescription %></td>
+            <td><%= s.StockNum %></td>
+            <td>
+              <form action="/update-threshold" method="post">
+                <input type="hidden" name="StockID" value="<%= s.StockID %>">
+                <input type="number" name="LowThreshold" value="<%= s.LowThreshold %>" style="width: 60px;">
+                <input type="submit" value="Save" class="tile" style="padding: 2px 5px; font-size: 12px;">
+              </form>
+            </td>
+            <td>
+              <% if s.StockNum <= 0 %>
+                <span style="color: white; background: black; padding: 3px;">OUT OF STOCK</span>
+              <% elsif s.StockNum <= s.LowThreshold %>
+                <span style="color: red; font-weight: bold;">LOW STOCK</span>
+              <% else %>
+                <span style="color: green;">OK</span>
+              <% end %>
+            </td>
+          </tr>
+        <% end %>
+      </tbody>
         </table>
-
+      </div>
     
     </main>
 </body>

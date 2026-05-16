@@ -37,4 +37,12 @@ class Stock < Sequel::Model(:Stocks)
     def low?
         self.StockNum.to_i <= self.LowThreshold.to_i 
     end
+
+    def low_stock?
+        !out_of_stock? && self.StockNum <= self.LowThreshold
+    end
+
+    def out_of_stock?
+        self.StockNum <= 0
+    end
 end
