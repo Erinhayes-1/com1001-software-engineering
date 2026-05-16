@@ -2,13 +2,17 @@ get "/manager-dashboard" do
 
     # Uncomment the line below to secure manager dashboard
     # secure_dashboard("manager")
+    @instore_orders = Order.where(OrderType: 'In-Store').all
+    @outgoing_orders = Order.where(OrderType: 'Online', OrderStatus: "To Fulfil").all
+    @refund_requests = Refund.where(RefundStatus: 'Pending').all
+    @total_customers = Customer.count
+    @total_free_coffees = Order.where(DiscountApplied: true).count
+    @processed_refunds = Refund.where(RefundStatus: 'Processed').count
+    @top_products = OrderItem.join(:Items, ItemID: :ItemID)
+                             .group_and_count(:ItemDescription)
+                             .order(Sequel.desc(:count))
+                             .limit(5).all
 
-    @instore_orders = []
-    @instore_orders = Order.all.select {|o| o.OrderType == 'In-Store'}
-    @outgoing_orders = Order.all.select { |o| o.OrderType == 'Online' && o.OrderStatus == "To Fulfil" }
-    @refund_requests = Refund.all.select { |r| r.RefundStatus == 'Pending'}
-    @total_free_coffees = @instore_orders.count { |o| o.DiscountApplied == true}
-    @stocks = Stock.all
     erb :manager_dashboard
 end
 
