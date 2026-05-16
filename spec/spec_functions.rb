@@ -4,6 +4,7 @@ def spec_before
   empty_database
 end
 
+
 #empty database before each test
 def empty_database()
   Loyalty.dataset.delete

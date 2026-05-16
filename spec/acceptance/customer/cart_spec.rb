@@ -10,6 +10,21 @@ RSpec.describe "Checks if cart functionality for both beans and coffee works as 
     click_button "Log in"
   end
 
+
+  describe "Card UI when empty" do
+
+    context "When cart is empty" do
+      it "Displays correct error message" do
+        click_on "In-Store"
+        click_link "View Cart"
+
+        expect(page).to have_content("Your cart is empty")
+      end
+    end
+
+  end
+
+
   describe "Add to cart functionality for coffee" do
 
     before(:each) do
@@ -54,6 +69,7 @@ RSpec.describe "Checks if cart functionality for both beans and coffee works as 
         click_link "View Cart"
         expect(page).to have_content("Latte")
         expect(page).to have_content("Quantity: 2 | £#{@item.Price * 2}")
+        expect(page).to have_content("Total: £#{@item.Price * 2}")
         expect(page).to have_content("Milk: Oat | Size: Large")
       end
     end
@@ -69,7 +85,7 @@ RSpec.describe "Checks if cart functionality for both beans and coffee works as 
       click_button "Add to cart"
     end
 
-    context "When a bean is added to cart" do
+    context "When multiple beans are added to cart" do
       it "Should store the item correctly in the orders table and display it in the cart" do
 
         #Check if it correctly shows in cart
