@@ -7,13 +7,15 @@ end
 
 #empty database before each test
 def empty_database()
-  Loyalty.dataset.delete
   OrderItem.dataset.delete
+  DB[:Favourites].delete
   HelpTicket.dataset.delete
   Refund.dataset.delete
   Payment.dataset.delete
-  Order.dataset.delete
   Stock.dataset.delete
+  Loyalty.dataset.delete
+  DB[:Accessibility].delete
+  Order.dataset.delete
   Item.dataset.delete
   Employee.dataset.delete
   Customer.dataset.delete
