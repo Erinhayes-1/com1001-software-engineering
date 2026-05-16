@@ -35,39 +35,45 @@
         <div class="content-container">
 
         <h2> Search for a customer <h2>
-          <form>
-            <p>Enter the name of a customer:
-            <input type="text" name="customer_search" value="<%= h @customer_search %>"/>
-            <input type="submit" value="Submit" /></p>
-          </form>
+          <form method="get" style="margin-bottom: 20px;">
+      <input type="text" name="customer_search" value="<%= @customer_search %>" placeholder="Name or Email...">
+      <select name="filter_option" onchange="this.form.submit()">
+        <option value="">Sort by...</option>
+        <option value="discount_desc" <%= 'selected' if @filter == "discount_desc" %>>Highest Discount</option>
+        <option value="discount_asc" <%= 'selected' if @filter == "discount_asc" %>>Lowest Discount</option>
+      </select>
+      <input type="submit" value="Search" />
+    </form>
 
-            <% if @Customers.count > 0 %>
-            <table class="orders-table">
-              <thead>
-                <tr>
-                  <th>ID</th>
-                  <th>Name</th>
-                  <th>Email</th>
-                  <th>AccountCreationDate</th>
-                </tr>
-              </thead>
-              <tbody>
-                <% @Customers.each do |customer| %>
-                <tr>
-                  <td><%= h customer.CustomerID  %></td>
-                  <td><%= h customer.Name %></td>
-                  <td><%= h customer.Email %></td>
-                  <td><%= h customer.AccountCreationDate %></td>
-                  <td><a href ="/edit?id=<%= h customer.CustomerID %>">Edit</a></td>
-                </tr>
-            <% end %>
-            </tbody>
-            </table>
-            <% else %>
-              <p> There are no customers called this. </p>
-            <% end %>
-          </div>
-          </main>
+    <table class="orders-table">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Name</th>
+          <th>Email</th>
+          <th>Loyalty Discount </th>
+        </tr>
+      </thead>
+      <tbody>
+        <% @Customers.each do |customer| %>
+        <tr>
+          <td><%= customer.CustomerID %></td>
+          <td><%= customer.Name %></td>
+          <td><%= customer.Email %></td>
+          
+          <td>
+            <form action="/update-customer-discount" method="post">
+              <input type="hidden" name="CustomerID" value="<%= customer.CustomerID %>">
+              <input type="number" name="Discount" value="<%= customer[:Discount] || 0 %>" step="0.1" min="0" style="width: 60px;">
+              <input type="submit" value="Save" class="btn-small">
+            </form>
+          </td>
+        </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+</main>
      
 
         
