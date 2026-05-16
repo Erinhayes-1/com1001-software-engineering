@@ -1,5 +1,5 @@
 get "/customer-dashboard/in-store-item-menu" do
-  customer_id = session[:customer_id]
+  customer_id = session[:user_id]
 
   @items = DB[:Items]
     .where(Category: "Drink")
@@ -12,7 +12,7 @@ get "/customer-dashboard/in-store-item-menu" do
 end
 
 get "/customer-dashboard/beans-menu" do
-  customer_id = session[:customer_id]
+  customer_id = session[:user_id]
 
   @items = DB[:Items]
     .where(Category: "Bean")

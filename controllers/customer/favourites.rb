@@ -2,7 +2,7 @@ post "/customer-dashboard/favourites/toggle" do
   require_customer_login
 
   item_id = params[:item_id].to_i
-  customer_id = session[:customer_id]
+  customer_id = session[:user_id]
 
   favourite = DB[:Favourites]
     .where(CustomerID: customer_id, ItemID: item_id)

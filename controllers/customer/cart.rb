@@ -1,6 +1,6 @@
 post "/customer-dashboard/cart/add" do
   item_id = params[:item_id].to_i #take out item id from the post, convert to int
-  customer_id = session[:customer_id]
+  customer_id = session[:user_id]
   milk_type = params[:milk_type]
   size = params[:size]
 
@@ -64,7 +64,7 @@ post "/customer-dashboard/cart/add" do
 end
 
 get "/customer-dashboard/cart" do
-  customer_id = session[:customer_id]
+  customer_id = session[:user_id]
 
   cart = DB[:Orders]
     .where(CustomerID: customer_id, OrderStatus: "Cart")
@@ -100,7 +100,7 @@ post "/customer-dashboard/cart/remove" do
   puts "route hit"
 
   item_id = params[:item_id].to_i
-  customer_id = session[:customer_id]
+  customer_id = session[:user_id]
 
   cart = DB[:Orders]
     .where(CustomerID: customer_id, OrderStatus: "Cart")

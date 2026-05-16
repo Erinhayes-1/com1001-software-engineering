@@ -1,6 +1,6 @@
 get "/" do
 
-    customer_id = session[:customer_id] || 1
+    customer_id = session[:user_id] || 1
 
     if session[:customer_id]
         loyalty = DB[:Loyalty]

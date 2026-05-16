@@ -2,7 +2,7 @@ get "/customer-dashboard/checkout" do
 
   require_customer_login
 
-  customer_id = session[:customer_id]
+  customer_id = session[:user_id]
 
   cart = DB[:Orders]
     .where(CustomerID: customer_id, OrderStatus: "Cart")
@@ -17,7 +17,7 @@ end
 
 #payment proccesses
 get "/customer-dashboard/payment-confirmation" do
-  customer_id = session[:customer_id]
+  customer_id = session[:user_id]
 
   cart = DB[:Orders]
     .where(CustomerID: customer_id, OrderStatus: "Cart")
@@ -99,7 +99,7 @@ get "/customer-dashboard/fullfilment" do
 end
 
 post "/customer-dashboard/fullfilment/select" do
-  customer_id = session[:customer_id]
+  customer_id = session[:user_id]
   order_type = params[:order_type]
 
   shipping_fee = order_type == "Shipping" ? 3.99 : 0
