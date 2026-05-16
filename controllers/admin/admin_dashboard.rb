@@ -4,17 +4,21 @@ get "/admin-dashboard" do
 
   #secure_dashboard("admin")
 
+  # Return all accounts in db
   accounts = Customer.all
   accounts += Employee.all
 
-  # Suspend all accounts inactive for over 6 months
   accounts.each do |account|
+    # Suspend all accounts inactive for over 6 months
     if account.AccountStatus == "open" && account.LastLoginTime.to_date < Date.today << 6
       account.suspend_account
+    # Remove all accounts from database deleted over 1 month ago
     elsif account.AccountStatus == "deleted" && account.LastLoginTime.to_date < Date.today << 1
       account.permanently_delete
     end
   end
+
+  #Redirect to correct tab
   session[:reset_password] = false
   if session[:selected_tab] == "open"
     redirect "/admin-dashboard/admin-open-accounts"
@@ -31,7 +35,6 @@ get "/admin-dashboard/admin-open-accounts" do
   set_checks
   session[:selected_tab] = "open"
   get_accounts
-
   erb :"admin/admin_dashboard"
 end
 
@@ -61,6 +64,7 @@ post "/admin-dashboard/account-search" do
   if search_term.nil? || search_term.empty?
     @accounts = all_customers
   else
+    #Get all accounts with name matching search term
     @accounts = all_customers.select do |customer|
       customer[:Name].to_s.downcase.include?(search_term.downcase)
     end
@@ -159,6 +163,7 @@ post "/filter-accounts" do
 
     @accounts = []
 
+    # Filter acccounts based on checkboxes
     if @customer_check == "on"
       @accounts += Customer.where(AccountStatus: session[:selected_tab]).all
     end
@@ -193,14 +198,15 @@ get "/suspend" do
   redirect "/admin-dashboard"
 end
 
-# Re open account after suspension
+# Re open account after suspension/deletion
 get "/reactivate" do
   id = params.fetch("id","").strip
   account_type = params.fetch("account_type","").strip
 
   account = get_account(account_type, id)
-  if account.valid?
+  if !account.nil? && account.valid?
     account.reactivate_account
+    puts account.AccountStatus
   end
 
   account.save_changes
@@ -214,7 +220,6 @@ get "/delete" do
   account = get_account(account_type, id)
   if !account.nil? && account.valid?
     account.delete_account
-    account.LastLoginTime = Time.now
   end
 
   account.save_changes
@@ -242,20 +247,22 @@ get "/cancel-select-all" do
   redirect "/admin-dashboard"
 end
 
+#Suspend/delete/reactivate multiple accounts at once
 post "/admin-dashboard/modify-all-selected" do
   accounts_checked = params.fetch("accounts",[])
   action = params.fetch("action","").strip
 
+  # Go through each chceked account
   accounts_checked.each do |account_info|
     id, account_type = account_info.split("/")
     account = get_account(account_type, id)
-      
+    
+    #Complete correct action
     if account.valid?
       if action == "suspend"
         account.suspend_account
       elsif action == "delete"
         account.delete_account
-        account.LastLoginTime = Time.now
       elsif action == "reactivate" || action == "restore"
         account.reactivate_account
       end

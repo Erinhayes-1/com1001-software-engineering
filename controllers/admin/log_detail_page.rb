@@ -1,6 +1,8 @@
 get "/admin-log-details" do
   id = params.fetch("log_id", nil)
   session[:log_type] = params.fetch("log_type", nil)
+
+  #Get correct log based on session
   case session[:log_type]
   when "order"
     @log = Order[id]
@@ -14,13 +16,13 @@ get "/admin-log-details" do
   end
 end
 
-
 get "/admin-log-details/update-payment" do
   id = params.fetch("log_id", nil)
   @payment = Payment[id]
   erb :"admin/update_payment"
 end
 
+#Update payment status and method based on user input
 post "/update-payment" do
   id = params.fetch("payment_id", nil)
   status = params.fetch("status", "").to_s
@@ -41,6 +43,7 @@ get "/admin-log-details/update-refund" do
   erb :"admin/update_refund"
 end
 
+#Update refund status and reason based on user input
 post "/update-refund" do
   id = params.fetch("refund_id", nil)
   status = params.fetch("status", "").to_s
