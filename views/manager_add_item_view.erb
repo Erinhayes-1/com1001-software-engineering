@@ -1,1 +1,45 @@
-<% unless @
+
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <title> Menu Item Edit </title>
+        <link rel="stylesheet" href="../style.css">
+        <link rel="stylesheet" href="../css/barista/barista.css">
+    </head>
+
+    <body>
+    <nav id="nav-bar">
+        <div class="nav">
+          <header class ="brand"> 
+            <a href="../landing-page">
+            Badly Brewed Coffee </a>
+          </header>
+      
+          <div class="nav-right">
+            <ul class="nav-list">
+              <li><a href="../outgoing-orders/refund-requests" class="tile">Refund Requests</a></li>
+              <li><a href="../manager-dashboard" class="tile">Main Dashboard</a></li>
+              <li><a href="../outgoing-orders/customer-search" class ="tile">Customer Search</a></li>
+            </ul>
+    
+          <div class="bar-area-date">
+            Logged in: <%=Time.now.strftime("%B %d %Y") %>
+          </div>
+         </div> 
+        </div>
+      </nav>
+
+      <h2> Add a new menu item </h2>
+      <% if @Item && !@Item.errors.size.zero? %>
+          <p>< strong class="error">Correct errors</strong></p>
+      <% end %>
+
+          <form action="/add" method = "post">
+              <%= erb :"common/item_form" %>
+          </form>
+
+          <div class="warning">
+            <p><strong>Warning! Deleting a record cannot be undone.</strong></p>
+
+          </div>

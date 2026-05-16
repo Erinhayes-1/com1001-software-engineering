@@ -36,7 +36,7 @@
               <div class="filter-container">
                 <select name="status" id="status" class="filter-dropdown-list">
                   <option value ="">All</option>
-                  <option value="Pending" <%= 'selected' if params[:status] == 'Pending' %>>Pending</option>
+                  <option value="Open" <%= 'selected' if params[:status] == 'Pending' %>>Pending</option>
                   <option value="Approved"  <%= 'selected' if params[:status] == 'Approved' %>>Approved</option>
                   <option value="Rejected"  <%= 'selected' if params[:status] == 'Rejected' %>>Rejected</option>
                 </select>
@@ -62,7 +62,7 @@
                     <th> Return Label </th>
                     <th> Tracking ID </th>
                     <th> Status </th>
-                    <th> Created At </th>
+                    <th> Time Elapsed </th>
                 </tr>
               </thead>
               <tbody>
@@ -92,7 +92,16 @@
                       </form>
                     </td>
 
-                    <td><%= ticket[:CreatedAt] %></td>
+                    <% days = @days_elapsed[ticket[:TicketID]] %>
+
+                    <td class="<%= 'expired' if days && days > 14 %>">
+                      <% if days %>
+                        <%= days %> days
+                        <%= "(Closed)" if days > 14 %>
+                      <% else %>
+                        n/a
+                      <% end %>
+                    </td>
                 </tr>
                <%end%>
               </tbody>

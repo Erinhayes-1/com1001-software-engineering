@@ -17,3 +17,12 @@ end
 
     erb :"barista/barista_dashboard"
 end
+
+post "/barista-dashboard/mark-out-of-stock" do
+  #handle out of stock
+    DB[:Stocks]
+        .where(ItemID: params[:item_id].to_i)
+        .update(StockNum: 0)
+    redirect "/barista-dashboard"
+
+end

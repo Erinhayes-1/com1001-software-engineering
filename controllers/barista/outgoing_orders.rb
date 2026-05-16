@@ -58,7 +58,7 @@ def load_online_orders
     end
 end
 
-
+#paths
 get "/barista-dashboard/outgoing-orders" do
    handle_outgoing_orders
 end
