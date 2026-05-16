@@ -27,7 +27,7 @@
                                 </div>
 
                                 <div class="menu-tile-description">
-                                    Quantity: <%= item[:Quantity] %> | £<%= item[:Price] %>
+                                    Quantity: <%= item[:Quantity] %> | £<%= item[:Price] * item[:Quantity] %>
 
                                     <% if item[:MilkType] && item[:Size] %>
                                         <br>
