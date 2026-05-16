@@ -142,3 +142,11 @@ INSERT INTO Refunds VALUES(3, 504, 5, 'RA745754504UK', 18.25, 'Beans tasted off'
 INSERT INTO Refunds VALUES(4, 506, 7, 'RA745755506UK', 14.00, 'Late delivery: arrived 3 days late', 'Pending', '2026-03-29 11:42:27');
 INSERT INTO Refunds VALUES(5, 508, 9, 'RA745756508UK', 25.00, 'Ordered by mistake', 'Pending', '2026-03-30 16:20:47');
 
+-- HelpTickets data converted from old Refunds data
+-- Format: TicketID, CustomerID, QueryText, IssueType, AssignedQueue, RelatedOrderID, TicketStatus, CreatedAt, ReturnMethod, ReturnLabel, ExternalTrackingID
+
+-- INSERT INTO HelpTickets VALUES(1, 1, 'Damaged Packaging', 'Refund', 'Barista', 500, 'Pending', '2026-04-02 09:01:34', 'Postal return', 'LBL-847291', 'RA745752500UK');
+-- INSERT INTO HelpTickets VALUES(2, 2, 'Wrong item sent', 'Refund', 'Barista', 501, 'Pending', '2026-03-25 10:32:51', 'Postal return', 'LBL-502184', 'RA745753501UK');
+-- INSERT INTO HelpTickets VALUES(3, 5, 'Beans tasted off', 'Refund', 'Barista', 504, 'Pending', '2026-03-28 14:12:09', 'Return in store', NULL, NULL);
+-- INSERT INTO HelpTickets VALUES(4, 7, 'Late delivery: arrived 3 days late', 'Refund', 'Barista', 506, 'Pending', '2026-03-29 11:42:27', 'Postal return', 'LBL-502184', 'RA745755506UK');
+-- INSERT INTO HelpTickets VALUES(5, 9, 'Ordered by mistake', 'Refund', 'Barista', 508, 'Pending', '2026-03-30 16:20:47', 'Return in store', NULL, NULL); 
