@@ -17,7 +17,7 @@ RSpec.describe "Checks if cart functionality for both beans and coffee works as 
       click_on "In-Store"
 
       select("Oat milk", from: "milk_type")
-      select("Large milk", from: "size")
+      select("Large", from: "size")
       click_button "Add to cart"
     end
     
@@ -31,14 +31,14 @@ RSpec.describe "Checks if cart functionality for both beans and coffee works as 
         expect(page).to have_content("Milk: Oat | Size: Large")
         
         #Check if it correctly shows in the database
-        # order = order
-        # order = Order.where(CustomerID: @customer.CustomerID).first
-        # order_item = OrderItem.where(OrdeID: order.OrderID).first
+        order = order
+        order = Order.where(CustomerID: @customer.CustomerID).first
+        order_item = OrderItem.where(OrdeID: order.OrderID).first
 
-        # expect(order.OrderStatus).to eq("Cart")
-        # expect(order_item.OrderID).to eq(order.OrderID)
-        # expect(order_item.MilkType).to eq("Oat milk")
-        # expect(order_item.Size).to eq("Large")
+        expect(order.OrderStatus).to eq("Cart")
+        expect(order_item.OrderID).to eq(order.OrderID)
+        expect(order_item.MilkType).to eq("Oat milk")
+        expect(order_item.Size).to eq("Large")
       end
     end
 
@@ -46,7 +46,7 @@ RSpec.describe "Checks if cart functionality for both beans and coffee works as 
       it "Should increase the quantity shown on the cart and increase the price accordingly" do
 
         select("Oat milk", from: "milk_type")
-        select("Large milk", from: "size")
+        select("Large", from: "size")
         click_button "Add to cart"
 
         #Check if it correctly shows in cart
@@ -58,7 +58,7 @@ RSpec.describe "Checks if cart functionality for both beans and coffee works as 
     end
 
   end
-  
+
   # describe "Add to cart functionality for beans" do
   #   context "When a bean is added to cart" do
   #     it "Should store the item correctly in the orders table and display it in the cart" do
