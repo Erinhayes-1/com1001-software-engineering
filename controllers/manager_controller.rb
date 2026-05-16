@@ -74,3 +74,26 @@ post "/edit" do
     redirect "/manager-dashboard/manager-menu"
 
 end
+
+get "/add" do
+    @Item = Item.new
+    erb :manager_add_item_view
+end
+
+post "/add" do
+    @Item = Item.new(
+        ItemDescription: params[:ItemDescription],
+        Price: params[:Price],
+        CoffeeType: params[:CoffeeType],
+        BeanType: params[:BeanType],
+        Roastlvl: params[:Roastlvl],
+        Origin: params[:Origin],
+        Category: params[:Category]
+    )
+
+    if @Item.save
+        redirect "/manager-dashboard/manager-menu"
+    else
+        erb :manager_add_item_view
+    end
+end
