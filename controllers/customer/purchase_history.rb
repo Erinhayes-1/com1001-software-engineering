@@ -1,10 +1,10 @@
 get "/customer-dashboard/purchase-history" do
   
-  if session[:customer_id].nil?
+  if session[:user_id].nil?
     redirect "/log-in"
   end
 
-  customer_id = session[:customer_id]
+  customer_id = session[:user_id]
 
   @orders = DB[:Orders]
     .where(CustomerID: customer_id)

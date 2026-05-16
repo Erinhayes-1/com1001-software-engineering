@@ -1,9 +1,9 @@
 def current_customer_id
-    session[:customer_id]
+    session[:user_id]
 end
 
 def require_customer_login
-    redirect "/log-in" if session[:customer_id].nil?
+    redirect "/log-in" if session[:user_id].nil?
 end
 
 def calculate_cart_total(cart_items)

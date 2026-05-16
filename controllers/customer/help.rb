@@ -3,7 +3,7 @@ get "/customer-help" do
 end
 
 post "/customer-help" do
-    customer_id = session[:customer_id]
+    customer_id = session[:user_id]
     issue_type = params[:issue_type]
     related_order_id = params[:related_order_id]
     query_text = params[:query_text]
