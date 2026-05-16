@@ -204,8 +204,9 @@ get "/reactivate" do
   account_type = params.fetch("account_type","").strip
 
   account = get_account(account_type, id)
-  if account.valid?
+  if !account.nil? && account.valid?
     account.reactivate_account
+    puts account.AccountStatus
   end
 
   account.save_changes

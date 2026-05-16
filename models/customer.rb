@@ -18,15 +18,19 @@ class Customer < Sequel::Model
   # Change account status methods
   def suspend_account
     self.AccountStatus = "suspended"
+    self.save_changes
   end
 
   def delete_account
     self.AccountStatus = "deleted"
     self.LastLoginTime = Time.now
+    self.save_changes
   end
 
   def reactivate_account
     self.AccountStatus = "open"
+    self.LastLoginTime = Time.now
+    self.save_changes
   end
 
   def permanently_delete

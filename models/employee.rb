@@ -21,6 +21,7 @@ class Employee < Sequel::Model
 
   def reactivate_account
     self.AccountStatus = "open"
+    self.LastLoginTime = Time.now
     self.save_changes
   end
 
