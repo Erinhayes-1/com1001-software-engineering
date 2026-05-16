@@ -25,10 +25,10 @@ get "/manager-dashboard/manager-menu" do
 end
 
 get "/manager-dashboard/manager-stock-page" do
-    @filter = params.fetch("filter_option", "")
+  @filter = params.fetch("filter_option", "")
   
-  # Start with a base query joining Stocks to Items
-  query = Stock.join(:Items, ItemID: :ItemID)
+  # Base query with eager loading to allow s.item.ItemDescription to work
+  query = Stock.eager(:item)
 
   @stocks = case @filter
             when "stock_desc"
@@ -36,14 +36,13 @@ get "/manager-dashboard/manager-stock-page" do
             when "stock_asc"
               query.order(:StockNum).all
             when "customer_bags"
-              # Filter by Item Category (assuming 'Coffee Bags' or similar exists)
-              query.where(Sequel.like(:Category, '%Bag%')).all
+              # Filtering based on your item naming convention in the DB
+              query.join(:Items, ItemID: :ItemID).where(Sequel.like(:ItemDescription, '%250g%')).all
             when "barista_bags"
-              # Filter for items used by baristas
-              query.where(Category: 'Barista Use').all
+              query.join(:Items, ItemID: :ItemID).exclude(Sequel.like(:ItemDescription, '%250g%')).all
             when "popularity"
-              # Join with OrderItems to sum total quantities sold
-              query.left_join(:OrderItems, ItemID: :Items__ItemID)
+              query.join(:Items, ItemID: :ItemID)
+                   .left_join(:OrderItems, ItemID: :Items__ItemID)
                    .group(:StockID)
                    .order(Sequel.desc(Sequel.function(:sum, :Quantity)))
                    .all
