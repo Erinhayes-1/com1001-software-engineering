@@ -56,11 +56,19 @@ end
 get "/manager-dashboard/manager-customer-search" do
     @customer_search = params.fetch("customer_search", "").strip
 
-    @Customers = if @customer_search.empty?
-                    Customer.all
-                 else
-                    Customer.where(Sequel.ilike(:Name, "%#{@customer_search}%"))
-                 end
+    @filter = params.fetch("filter_option", "")
+
+    query = Customer.left_join(:Loyalty, CustomerID: :CustomerID)
+
+    unless @customer_search.empty?
+    query = query.where(Sequel.ilike(:Name, "%#{@customer_search}%") | Sequel.ilike(:Email, "%#{@customer_search}%"))
+  end
+
+  @Customers = case @filter
+               when "discount_desc" then query.order(Sequel.desc(:Discount)).all
+               when "discount_asc"  then query.order(:Discount).all
+               else query.order(:Name).all
+               end
     erb :manager_customer_search
 end
 
@@ -126,4 +134,20 @@ post "/update-threshold" do
     LowThreshold: params[:LowThreshold].to_i
   )
   redirect "/manager-dashboard/manager-stock-page"
+end
+
+post "/update-customer-discount" do
+  cust_id = params[:CustomerID]
+  new_discount = params[:Discount].to_f
+
+  # Check if a loyalty record exists; if not, create one. If yes, update it.
+  loyalty = Loyalty.where(CustomerID: cust_id).first
+  
+  if loyalty
+    loyalty.update(Discount: new_discount)
+  else
+    Loyalty.create(CustomerID: cust_id, Discount: new_discount, StampCount: 0)
+  end
+
+  redirect "/manager-dashboard/manager-customer-search"
 end
