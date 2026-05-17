@@ -5,9 +5,10 @@ RSpec.describe "Create a new account" do
         it "allows user to create one" do
             visit "/sign-up"
 
-            fill_in 'email', with: 'Test'
+            fill_in 'name', with: 'Test'
+            fill_in 'email', with: 'Test@test.com'
             fill_in 'password', with: 'TestPassword'
-            fill_in 'allergies', with: 'Nuts'
+            select 'Nuts', from: 'allergy-select'
 
             click_button 'button'
 
