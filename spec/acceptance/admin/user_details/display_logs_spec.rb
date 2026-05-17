@@ -1,9 +1,10 @@
 RSpec.describe "Checks if activity logs are correctly displayed on the user detail page" do
 
   before(:each) do
+    empty_database
     @customer = add_test_customer_to_db(name:"customer1")
     @employee = add_test_employee_to_db(name:"employee1")
-    visit "/admin-dashboard"
+    login(account_type: "Admin")
   end
 
   context "When there are no logs" do
