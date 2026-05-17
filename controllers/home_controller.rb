@@ -1,8 +1,8 @@
 get "/" do
 
-    customer_id = session[:user_id] || 1
+    customer_id = session[:customer_id]
 
-    if session[:customer_id]
+    if customer_id
         loyalty = DB[:Loyalty]
             .where(CustomerID: customer_id)
             .first
@@ -19,13 +19,3 @@ get "/" do
     erb :all_user_landing_page
 end
 
-#THESE ARE HERE TO SHOW STAMP COUNT WORKS IN SCRUM MEETING DELETE AFTER IF I FORGOT - Matthew :)
-get "/fake-customer-login" do
-    session[:customer_id] = 1
-    redirect "/"
-end
-
-get "/fake-logout" do
-    session.clear
-    redirect "/"
-end
