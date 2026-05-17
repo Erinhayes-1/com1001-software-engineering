@@ -5,7 +5,7 @@ RSpec.describe "Check if modification of payment/refund status and payment type 
     @order = Order.where(CustomerID: @customer.CustomerID).first
     @refund = Refund.where(CustomerID: @customer.CustomerID).first
     @payment = Payment.where(OrderID: @order.OrderID).first
-    visit "/admin-dashboard"
+    login(account_type: "Admin")
     click_link "Name: #{@customer.Name}"
   end
 

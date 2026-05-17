@@ -1,4 +1,9 @@
 RSpec.describe "Check if accounts are correctly displayed on admin dashboard when filtered" do
+
+  before(:each) do
+    login(account_type: "Admin")
+  end
+
   context "When no filters are selected" do
     it "shows no accounts" do
       date = Date.current

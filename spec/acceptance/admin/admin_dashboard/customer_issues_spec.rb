@@ -1,7 +1,7 @@
 RSpec.describe "Checks if function to view and close customer tickets works as intended" do
   before(:each) do
     @customer = add_test_customer_to_db()
-
+    
     #Create different tickets
     @ticket_1 = add_test_ticket_to_db(customer_id: @customer.CustomerID, 
     assigned_queue: "Admin", 
@@ -23,7 +23,7 @@ RSpec.describe "Checks if function to view and close customer tickets works as i
       issue_type: "Refund Request",
       query: "ticket4")
 
-    visit "/admin-dashboard"
+    login(account_type: "Admin")
     click_link "Customer Issues"
   end
 

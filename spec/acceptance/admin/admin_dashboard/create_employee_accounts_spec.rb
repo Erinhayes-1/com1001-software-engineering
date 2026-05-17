@@ -1,6 +1,7 @@
 RSpec.describe "Checks if function to create an employee account as an admin correctly works" do
 
   before(:each) do
+    login(account_type: "Admin")
     visit "/admin-dashboard"
     click_on "Create Employee Account"
   end
