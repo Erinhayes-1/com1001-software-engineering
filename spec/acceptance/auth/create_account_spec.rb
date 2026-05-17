@@ -2,8 +2,6 @@ require_relative '../../spec_helper'
 
 RSpec.describe "Create a new account" do
 
-
-
     context "when user doesn't already have an account" do
         it "allows user to create one" do
             visit "/sign-up"
@@ -32,9 +30,23 @@ RSpec.describe "Create a new account" do
             fill_in 'password', with: 'password'
             select 'Nuts', from: 'allergy-select'
 
-            click_button
+            click_button 'button'
 
             expect(current_path).to eq("/sign-up")
+        end
+    end
+
+    context "when a user doesn't put in enough details" do
+        it "doesn't allow them to sign up" do
+            visit '/sign-up'
+
+            fill_in 'email', with: 'Test'
+            fill_in 'password', with: 'Password'
+            select 'Nuts', from: 'allergy-select'
+
+            click_button 'button'
+
+            expect(current_path).to eq('/sign-up')
         end
     end
 end
