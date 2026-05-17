@@ -112,9 +112,10 @@ def get_logs()
     logs[:refunds] = Refund.where(CustomerID: session[:selected_account_id]).all
 
   elsif session[:selected_tab] == "payments"
+    logs[:payments] = []
     orders.each do |order|
       id = order.OrderID
-      logs[:payments] = Payment.where(OrderID: id).all
+      logs[:payments] += Payment.where(OrderID: id).all
     end
   end
 

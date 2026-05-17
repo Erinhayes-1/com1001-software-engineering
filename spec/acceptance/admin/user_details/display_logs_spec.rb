@@ -33,6 +33,27 @@ RSpec.describe "Checks if activity logs are correctly displayed on the user deta
     end
   end
 
+  context "Ability to search for payments by id" do
+    it "Should display the payment log id on the orders tab" do
+      order = add_test_order_to_db(customer_id: @customer.CustomerID, order_id: 1)
+      order1 = add_test_order_to_db(customer_id: @customer.CustomerID, order_id: 2)
+      order2 = add_test_order_to_db(customer_id: @customer.CustomerID, order_id: 3)
+      payment = add_test_payment_to_db(order_id: order.OrderID)
+      payment1 = add_test_payment_to_db(order_id: order1.OrderID)
+      payment2 = add_test_payment_to_db(order_id: order2.OrderID)
+
+      click_link "customer1"
+      click_link "Payments"
+      fill_in "payment_search_field", with: payment.PaymentID
+      click_button "Search"
+
+      puts page.html
+      expect(page).to have_link "Payment: id=#{payment.PaymentID}"
+      expect(page).to_not have_link "Payment: id=#{payment1.PaymentID}"
+      expect(page).to_not have_link "Payment: id=#{payment2.PaymentID}"
+    end
+  end
+
   context "When there are refund logs for customer" do
     it "Should display the refund log id on the refunds tab" do
       order = add_test_order_to_db(customer_id: @customer.CustomerID, order_id: 1)
