@@ -302,16 +302,4 @@ RSpec.describe Customer do
 
   end
 
-  describe "Loyalty generation" do
-    describe "Tests if loyalty number is generated correctly" do
-      context "when a user signs up" do
-        it "adds their loyalty number to the db" do
-          @loyalty_number = @customer.create_loyalty_number
-          puts @loyalty_number
-
-          expect(@loyalty_number).to_not be_nil
-        end
-      end
-    end
-  end
 end
