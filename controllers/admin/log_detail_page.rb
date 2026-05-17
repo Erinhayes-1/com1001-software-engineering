@@ -54,7 +54,7 @@ post "/update-refund" do
   refund.RefundStatus = status
 
   if status == "Refunded"
-    refund.RefundDate = Date.Today
+    refund.RefundDate = Date.today
   end
 
   if !@reason.nil? && !@reason.empty?
