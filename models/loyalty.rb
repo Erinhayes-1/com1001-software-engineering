@@ -27,7 +27,7 @@ class Loyalty < Sequel::Model(:Loyalty)
         return false if params.nil? || params.empty?
 
         puts params
-        puts self.CustomerID
+        puts params.fetch("CustomerID", self.CustomerID)
 
         #.fetch ensures app doesn't crash and .to_s.strip removes unecessary spaces
         # use self.attribute so data is preserved
@@ -36,11 +36,6 @@ class Loyalty < Sequel::Model(:Loyalty)
         self.CustomerID = params.fetch("CustomerID", self.CustomerID)
         self.Discount = params.fetch("Discount", self.Discount)
         self.StampCount = params.fetch("StampCount", self.StampCount)
-
-        puts self.LoyaltyID
-        puts self.CustomerID
-        puts self.Discount
-        puts self.StampCount
     end
 end
     
