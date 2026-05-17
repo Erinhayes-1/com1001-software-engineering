@@ -32,7 +32,7 @@ helpers do
         redirect "/"
       end
     when "manager"
-      if @user_type != "admin" || @user_type != "manager"
+      if @user_type != "admin" && @user_type != "manager"
         redirect "/"
       end
     when "barista"
@@ -69,6 +69,7 @@ helpers do
   end
 
   def logged_in?
+    puts "logged in?"
     return !!session[:user_id]
   end
 

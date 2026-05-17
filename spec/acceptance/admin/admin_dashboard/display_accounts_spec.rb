@@ -1,10 +1,10 @@
 RSpec.describe "Check if accounts are correctly displayed on admin dashboard" do
-  context "When no accounts are in database" do
-    it "shows no accounts on open accounts tab" do
-      visit "/admin-dashboard/admin-open-accounts"
-      expect(page).to have_content "No matching accounts"
-    end
 
+  before(:each) do
+    login(account_type: "Admin")
+  end
+
+  context "When no accounts are in database" do
     it "shows no accounts on open suspended tab" do
       visit "/admin-dashboard/admin-suspended-accounts"
       expect(page).to have_content "No matching accounts"

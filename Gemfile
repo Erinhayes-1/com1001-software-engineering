@@ -10,4 +10,5 @@ group :test do
     gem 'capybara'
     gem 'rack-test'
     gem 'bcrypt'
+    gem 'simplecov'
 end

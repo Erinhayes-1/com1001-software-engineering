@@ -59,4 +59,18 @@ RSpec.describe "Log into existing account" do
             expect(current_path).to eq("/barista-dashboard")
         end
     end
+
+    context "when a customer enters their details incorrectly" do
+        it "doesn't log them in" do
+            empty_database
+            @customer = add_test_customer_to_db
+
+            visit 'log-in'
+            fill_in 'email', with: @customer.Email
+            fill_in 'password', with: "TheWrongPassword"
+
+            click_button 'submit'
+            expect(current_path).to eq('/log-in')
+        end
+    end
 end

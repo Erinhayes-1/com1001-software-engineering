@@ -1,5 +1,9 @@
 RSpec.describe "Tests the ability for admins to reset user passwords" do
 
+  before(:each) do
+    login(account_type: "Admin")
+  end
+
   context "When reset password button is pressed for customer" do
     it "Should set the password to 'password' and encrypt it correctly" do
       customer = add_test_customer_to_db(name:"customer1")

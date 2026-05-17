@@ -1,8 +1,6 @@
 get "/sign-up" do
 
     if logged_in?
-        puts "user type"
-        puts session[:user_type]
         redirect_user(session[:user_type])
     end
 
@@ -10,9 +8,6 @@ get "/sign-up" do
 end
 
 post "/sign-up" do
-    puts "post sign up: "
-    # puts session["logged_in"]
-    # puts session[:user_id]
 
     # Check if the user has an account already
     @customers = Customer.where(Email: params.fetch("email", ""))
@@ -45,8 +40,6 @@ end
 
 get "/log-in" do
   if logged_in?
-    puts "user type"
-    puts session[:user_type]
     redirect_user(session[:user_type])
   end
   erb :log_in
@@ -75,7 +68,6 @@ post "/log-in" do
                     session[:user_id] = @customer.CustomerID
                     session[:user_type] = "customer"
 
-                    puts "redirecting"
                     redirect "/customer-dashboard"
                 end
             else
@@ -84,7 +76,6 @@ post "/log-in" do
             
         elsif @user_type == "employee"
 
-            puts "employee"
             @employee = Employee.where(Email: params.fetch("email", "")).first
 
             if @employee.authenticate(params.fetch("password", ""))
@@ -105,7 +96,6 @@ post "/log-in" do
                     redirect_user(@role)
                 end
             else
-                puts "wrong password"
                 raise "Wrong password, please try again"
             end
         else
@@ -119,7 +109,6 @@ post "/log-in" do
 end
 
 post "/log-out" do
-    puts "logging out...."
     session.clear
     redirect '/'
 end

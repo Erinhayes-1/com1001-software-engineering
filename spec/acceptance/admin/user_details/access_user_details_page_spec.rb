@@ -1,4 +1,8 @@
 RSpec.describe "Checks if an account link is pressed on admin dashboard will correctly visit user details page" do
+
+  before(:each) do
+    login(account_type: "Admin")
+  end
   
   context "When customer link is pressed" do
     it "Take the customer to user details page that will have their details" do

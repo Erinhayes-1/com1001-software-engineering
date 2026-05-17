@@ -3,7 +3,7 @@ RSpec.describe "Checks if log information correctly shows on logs details page" 
   before(:each) do
     @customer = add_test_customer_to_db(name:"customer1")
     @order = add_test_order_to_db(customer_id: @customer.CustomerID, order_id: 1)
-    visit "/admin-dashboard"
+    login(account_type: "Admin")
     click_link "customer1"
   end
   

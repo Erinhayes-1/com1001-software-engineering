@@ -20,6 +20,30 @@ def empty_database()
   Customer.dataset.delete
 end
 
+# Logs in as a customer if any issues occur
+def login(account_type: "customer")
+
+  # Create new account
+  case account_type.downcase
+  when "admin"
+    account = add_test_employee_to_db(role: "Admin", password: "pass", name: "admin1", email: "email")
+  when "barista"
+    account = add_test_employee_to_db(role: "Barista", password: "pass", email: "email")
+  when "manager"
+    account = add_test_employee_to_db(role: "Manager", password: "pass", email: "email")
+  when "customer"
+    account = add_test_customer_to_db(email: "email", password: "pass")
+  else
+    account = add_test_customer_to_db(email: "email", password: "pass")
+  end
+
+  # Log in
+  visit "/log-in"
+  fill_in("email", with: account.Email)
+  fill_in("password", with: "pass")
+  click_button "Log in"
+end
+
 #FOR MODELS
 def add_test_customer_to_db(
   id: nil,

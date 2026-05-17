@@ -22,7 +22,7 @@ RSpec.describe Refund do
 
     context "When refund_id input exists (valid)" do
       it "returns true" do
-        expect(Refund.Reid_existsfundID_exists?(@refund.RefundID)).to eq(true)
+        expect(Refund.RefundID_exists?(@refund.RefundID)).to eq(true)
       end
     end
 

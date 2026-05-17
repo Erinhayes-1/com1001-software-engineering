@@ -1,5 +1,9 @@
 RSpec.describe "Checks if function to change account status for multiple accounts work correctly" do
 
+  before(:each) do
+    login(account_type: "Admin")
+  end
+
   context "When select all button is pressed and accounts are suspended" do
     it "Should suspend all accounts on the open accounts page" do
       customer = add_test_customer_to_db(name:"customer1")

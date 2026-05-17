@@ -1,4 +1,9 @@
 RSpec.describe "Check if accounts are correctly displayed on admin dashboard when searched" do
+
+  before(:each) do
+    login(account_type: "Admin")
+  end
+
   context "When nothing is input into search bar" do
     it "shows all accounts" do
       date = Date.current
