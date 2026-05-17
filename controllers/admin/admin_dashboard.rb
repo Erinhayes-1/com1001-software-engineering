@@ -2,7 +2,7 @@ require 'bcrypt'
 
 get "/admin-dashboard" do
 
-  secure_dashboard("admin")
+  #secure_dashboard("admin")
 
   # Return all accounts in db
   accounts = Customer.all

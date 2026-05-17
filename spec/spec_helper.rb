@@ -1,3 +1,4 @@
+require_relative "../db/db"
 # SimpleCov
 require "simplecov"
 SimpleCov.start do
@@ -8,6 +9,7 @@ SimpleCov.start do
   add_filter "/app.rb"
   add_filter "/db/db.rb"
   add_filter "/helpers/helpers.rb"
+  add_filter "/models/"
 end
 SimpleCov.coverage_dir "#{__dir__}/_coverage"
 

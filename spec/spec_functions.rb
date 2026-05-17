@@ -14,7 +14,6 @@ def empty_database()
   Payment.dataset.delete
   Stock.dataset.delete
   Loyalty.dataset.delete
-  DB[:Accessibility].delete
   Order.dataset.delete
   Item.dataset.delete
   Employee.dataset.delete
@@ -319,7 +318,7 @@ def refunds_acceptance_tests
     CustomerID: customer.CustomerID,
     RefundAmount: 8.0,
     Reason: "Normal 2",
-    RefundStatus: "Pending",
+    RefundStatus: "Approved",
     RefundDate: "2026-03-06"
   )
 
@@ -442,6 +441,6 @@ def login_as_customer(customer)
   visit "/log-in"
 
   fill_in "email", with: customer.Email
-  fill_in "password", with: customer.Password
+  fill_in "password", with: "password"
   click_button "Log in"
 end

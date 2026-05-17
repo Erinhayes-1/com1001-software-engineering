@@ -2,6 +2,7 @@
 # helper method for refund requests
 def handle_refund_requests
     update_refund_status
+    generate_refund_label
     filtering_refunds
     calculate_days_elapsed
      
@@ -64,6 +65,29 @@ def calculate_days_elapsed
         end
     end
 end
+
+def generate_refund_label 
+    return unless params[:generate_refund_label] == "true" && params[:refund_id]
+    refund_id = params[:refund_id].to_i
+    existing_refund = Refund.where(RefundID: refund_id).first
+
+    #only generate if refund exists and doesnt already have a tracking ID
+    if existing_refund && (existing_refund[:ExternalTrackID].nil? || existing_refund[:ExternalTrackID] == 0)
+        loop do
+            @random_tracking = "RA#{rand(100000000...999999999)}UK"
+            break unless Refund.where(ExternalTrackID: @random_tracking).first
+        end
+
+        #update db
+        Refund.where(RefundID: refund_id).update(
+            ExternalTrackID: @random_tracking
+        )
+
+        #show the success message
+        @success_message = "Return label generated (#{@random_tracking}). Customer has been notified."
+    end
+end
+
 
 
 #paths

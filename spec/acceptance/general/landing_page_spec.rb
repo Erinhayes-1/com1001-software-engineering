@@ -40,7 +40,7 @@ RSpec.describe "Landing Page" do
     context "loyalty widget" do
 
         it "prompts the user to log in when not authenticated" do
-            expect(page).to have_content("Log in to see your stamp count")
+            expect(page).to have_content("Log in to see your stamp count.")
         end
 
         it "shows stamp count when logged in" do
@@ -52,7 +52,7 @@ RSpec.describe "Landing Page" do
             visit "/"
 
             expect(page).to have_content("4 / 10 stamps")
-            expect(page).to have_content("6 more until a free drink")
+            expect(page).to have_content("6 more until a free drink.")
         end
 
         it "shows free drink message when stamp count is 10" do

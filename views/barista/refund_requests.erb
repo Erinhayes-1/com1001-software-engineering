@@ -32,6 +32,13 @@
    <main class="main-barista-dashboard">
         <div class="content-container">
             <h2>Refund Requests (<%= @all_refunds.count%>)</h2>
+
+            <% if @success_message %>
+              <br>
+              <p class="success-message"><%= @success_message %></p>
+              <br>
+            <% end %>
+
             <form method="get" action="">
               <div class="filter-container">
                 <select name="status" id="status" class="filter-dropdown-list">
@@ -56,12 +63,12 @@
                     <th> Refund ID </th>
                     <th> Order ID </th>
                     <th> Customer ID </th>
-                    <th> Tracking ID </th>
                     <th> Reason </th>
                     <th> Refund Amount </th>
                     <th> Payment Method </th>
-                    <th> Status </th>
+                    <th> Refund Status </th>
                     <th> Time Elapsed </th>
+                    <th> Tracking ID </th>
                 </tr>
               </thead>
               <tbody>
@@ -72,7 +79,6 @@
                     <td>#<%=refund.RefundID %></td>
                     <td>#<%=refund.OrderID %></td>
                     <td>#<%=refund.CustomerID %></td>
-                    <td><%= refund.ExternalTrackID || refund.order&.TrackingID || "n/a" %></td>
                     <td><%=refund.Reason %></td>
                     <td>£<%=refund.RefundAmount %></td>
                     <td><%= refund.order&.payment&.PaymentMethod || "n/a" %></td>
@@ -96,6 +102,21 @@
                     <td class="<%= 'expired' if days_diff && days_diff > 14 %>">
                       <%= days_diff ? "#{days_diff} days" : "n/a" %> 
                       <%= "(Expired)" if days_diff && days_diff > 14 %>
+                    </td>
+                    <!-- generate label functionality -->
+                    <td>
+                      <% if refund.ExternalTrackID && refund.ExternalTrackID != 0 %>
+                        <%= refund.ExternalTrackID %>
+                      <% elsif refund.RefundStatus == 'Approved' %>
+                        <form method="get" action="">
+                          <input type="hidden" name="refund_id" value="<%= refund.RefundID %>">
+                          <input type="hidden" name="generate_refund_label" value="true">
+                          <input type="hidden" name="status" value="<%= params[:status] %>">
+                          <button type="submit" class="apply-btn">Generate Label</button>
+                        </form>
+                      <% else %>
+                        <%= refund.order&.TrackingID || "n/a" %>
+                      <% end %>
                     </td>
                 </tr>
                <%end%>
