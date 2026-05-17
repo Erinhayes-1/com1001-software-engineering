@@ -1,8 +1,8 @@
 get "/sign-up" do
 
     if logged_in?
-        puts "user type"
-        puts session[:user_type]
+        # puts "user type"
+        # puts session[:user_type]
         redirect_user(session[:user_type])
     end
 
@@ -45,8 +45,8 @@ end
 
 get "/log-in" do
   if logged_in?
-    puts "user type"
-    puts session[:user_type]
+    # puts "user type"
+    # puts session[:user_type]
     redirect_user(session[:user_type])
   end
   erb :log_in
@@ -84,7 +84,7 @@ post "/log-in" do
             
         elsif @user_type == "employee"
 
-            puts "employee"
+            # puts "employee"
             @employee = Employee.where(Email: params.fetch("email", "")).first
 
             if @employee.authenticate(params.fetch("password", ""))
