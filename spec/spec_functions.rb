@@ -418,6 +418,6 @@ def login_as_customer(customer)
   visit "/log-in"
 
   fill_in "email", with: customer.Email
-  fill_in "password", with: customer.Password
+  fill_in "password", with: "password"
   click_button "Log in"
 end
