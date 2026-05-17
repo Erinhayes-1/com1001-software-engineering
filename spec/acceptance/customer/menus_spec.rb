@@ -52,18 +52,28 @@ RSpec.describe "Checks if coffee and beans menus are displayed and work correctl
       it "Add item and customer to favorites database" do
 
         item = add_test_item_to_db(coffee_type: "Latte")
-        customer = add_test_customer_to_db(email: "email", password: "pass")
-
-        visit "/log-in"
-        fill_in("email", with: "email")
-        fill_in("password", with: "pass")
-        click_button "Log in"
+        customer = login(account_type: "customer")
 
         visit "/customer-dashboard/in-store-item-menu"
 
         #Click favorite button
         click_button "♥"
-        expect(DB[:Favourites].where(CustomerID: customer.CustomerID, ItemID: item.ItemID)).to_not eq(nil)
+        expect(DB[:Favourites].where(CustomerID: customer.CustomerID, ItemID: item.ItemID).first).to_not eq(nil)
+      end
+    end
+
+    context "When an item is favourited and then unfavourited" do
+      it "Item should be removed from favourited database" do
+
+        item = add_test_item_to_db(coffee_type: "Latte")
+        customer = login(account_type: "customer")
+
+        visit "/customer-dashboard/in-store-item-menu"
+
+        #Click favorite button
+        click_button "♥"
+        click_button "♥"
+        expect(DB[:Favourites].where(CustomerID: customer.CustomerID, ItemID: item.ItemID).first).to eq(nil)
       end
     end
 
@@ -122,12 +132,7 @@ RSpec.describe "Checks if coffee and beans menus are displayed and work correctl
       it "Add item and customer to favorites database" do
 
         item = add_test_item_to_db(item_description: "Ethiopian Yirgacheffe 270g", category: "Bean")
-        customer = add_test_customer_to_db(email: "email", password: "pass")
-
-        visit "/log-in"
-        fill_in("email", with: "email")
-        fill_in("password", with: "pass")
-        click_button "Log in"
+        customer = login(account_type: "customer")
 
         visit "/customer-dashboard/beans-menu"
 

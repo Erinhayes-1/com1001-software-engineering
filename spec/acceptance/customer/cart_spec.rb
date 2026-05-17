@@ -1,13 +1,7 @@
 RSpec.describe "Checks if cart functionality for both beans and coffee works as intended" do
 
   before(:each) do
-    @customer = add_test_customer_to_db(email: "email", password: "pass")
-
-    #Log in
-    visit "/log-in"
-    fill_in("email", with: "email")
-    fill_in("password", with: "pass")
-    click_button "Log in"
+    @customer = login(account_type: "customer")
   end
 
 
@@ -71,6 +65,16 @@ RSpec.describe "Checks if cart functionality for both beans and coffee works as 
         expect(page).to have_content("Quantity: 2 | £#{@item.Price * 2}")
         expect(page).to have_content("Total: £#{@item.Price * 2}")
         expect(page).to have_content("Milk: Oat | Size: Large")
+      end
+    end
+
+    context "When a coffee is removed from cart" do
+      it "Should correctly empty the cart" do
+
+        click_link "View Cart"
+        click_button "Remove"
+        
+        expect(page).to have_content("Your cart is empty")
       end
     end
 
