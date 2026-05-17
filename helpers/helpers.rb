@@ -32,7 +32,7 @@ helpers do
         redirect "/"
       end
     when "manager"
-      if @user_type != "admin" || @user_type != "manager"
+      if @user_type != "admin" && @user_type != "manager"
         redirect "/"
       end
     when "barista"
