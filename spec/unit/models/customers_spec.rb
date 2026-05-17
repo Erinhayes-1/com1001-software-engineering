@@ -217,10 +217,10 @@ RSpec.describe Customer do
         end
       end
 
-    context "When an input is a string (invalid)" do
-      it "returns false" do
-        expect(Customer.id_exists?("test")).to eq(false)
-      end
+      context "When an input is a string (invalid)" do
+        it "returns false" do
+          expect(Customer.id_exists?("test")).to eq(false)
+        end
     end
 
     context "When an input is nil (invalid)" do
@@ -300,5 +300,18 @@ RSpec.describe Customer do
 
     end
 
+  end
+
+  describe "Loyalty generation" do
+    describe "Tests if loyalty number is generated correctly" do
+      context "when a user signs up" do
+        it "adds their loyalty number to the db" do
+          @loyalty_number = @customer.create_loyalty_number
+          puts @loyalty_number
+
+          expect(@loyalty_number).to_not be_nil
+        end
+      end
+    end
   end
 end

@@ -94,8 +94,6 @@ class Customer < Sequel::Model
 
     @loyalty = Loyalty.new
 
-    puts "My customer id:"
-    puts self.CustomerID
     @loyalty.CustomerID = self.CustomerID
     
     @loyalty.load(
@@ -103,10 +101,8 @@ class Customer < Sequel::Model
       "Discount" => 0,
       "StampCount" => 0
     )
-
-    puts "loyalty id:"
-    puts @loyalty.CustomerID
     @loyalty.save
+    return @loyalty_number
   end
 
   def set_errors(name, email, password, invalid_form)
