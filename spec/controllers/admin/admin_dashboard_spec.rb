@@ -153,9 +153,265 @@ RSpec.describe "admin dashboard controller" do
         expect(last_response.body).to_not include("Name: #{customer2.Name}")
         expect(last_response.status).to eq(200)
       end
-
     end
 
   end
+
+  describe "GET admin-dashboard/order-search" do
+
+    context "When there is a search equal to order query" do
+      it "Should return all accounts with search query" do
+        empty_database
+        customer = add_test_customer_to_db
+        order = add_test_order_to_db(order_id: 1, customer_id: customer.CustomerID)
+        get "/admin-dashboard/admin-open-accounts"
+        get "/admin-dashboard/order-search", "order_id_field" => order.OrderID
+        
+        expect(last_response.body).to include("#{order.OrderID}")
+        expect(last_response.status).to eq(200)
+      end
+    end
+
+    context "When there is a search equal to order query" do
+      it "Should return all accounts with search query" do
+        empty_database
+        customer = add_test_customer_to_db
+        order = add_test_order_to_db(order_id: 1, customer_id: customer.CustomerID)
+        get "/admin-dashboard/admin-open-accounts"
+        get "/admin-dashboard/order-search", "order_id_field" => order.OrderID
+        
+        expect(last_response.body).to include("#{order.OrderID}")
+        expect(last_response.status).to eq(200)
+      end
+    end
+
+  end
+
+  describe "GET /create-employee-account" do
+    it "Returns a page" do
+      get "/create-employee-account"
+      expect(last_response.status).to eq(200)
+    end
+  end
+
+
+  describe "POST /create-employee-account/submit" do
+
+    context "When no params are given" do
+      it "Redirects back to page" do
+        post "/create-employee-account/submit"
+        expect(last_response).to be_redirect
+        expect(last_response.headers["Location"]).to end_with("/create-employee-account")
+      end
+    end
+
+    context "When params are given" do
+      it "Redirects back to admin dashboard" do
+        post "/create-employee-account/submit", "data-type" => "Admin", "data-username" => "name", "data-email" => "email"
+        expect(last_response).to be_redirect
+        expect(last_response.headers["Location"]).to include("/admin-dashboard")
+      end
+    end
+
+  end
+
+  describe "POST /admin/orders/update" do
+    it "Redirects back to order search" do
+
+      customer = add_test_customer_to_db
+      order = add_test_order_to_db(order_id: 1, customer_id: customer.CustomerID)
+
+      post "/admin/orders/update", "TotalCostData" => "1", "OrderStatusData" => "Pending", "order_id_data" => "#{order.OrderID}"
+      expect(last_response).to be_redirect
+      expect(last_response.headers["Location"]).to end_with("/admin-dashboard/order-search")
+    end
+  end
+
+  describe "GET /admin-orders" do
+    it "Returns a page" do
+      get "/admin-orders"
+      expect(last_response.status).to eq(200)
+    end
+  end
+
+
+  describe "POST /filter-accounts" do
+
+    before(:each) do
+      @customer = add_test_customer_to_db(name:"customer")
+      @admin = add_test_employee_to_db
+    end
+    
+    context "When all checks are on" do
+      it "Returns all accounts" do
+
+        post "/filter-accounts", { customer_check: "on", manager_check: "on", admin_check: "on", barista_check: "on",},
+         { "rack.session" => { selected_tab: "open" } }
+
+        expect(last_response.body).to include("Name: #{@customer.Name}")
+        expect(last_response.body).to include("Name: #{@admin.Name}")
+        expect(last_response.status).to eq(200)
+      end
+    end
+
+    context "When one check is on and one isnt" do
+      it "Returns all only specific accounts" do
+        post "/filter-accounts", { customer_check: "on", manager_check: "on", admin_check: "off", barista_check: "on",},
+         { "rack.session" => { selected_tab: "open" } }
+
+        expect(last_response.body).to include("Name: #{@customer.Name}")
+        expect(last_response.body).to_not include("Name: #{@admin.Name}")
+        expect(last_response.status).to eq(200)
+      end
+    end
+
+  end
+
+  describe "GET /suspend" do
+
+    context "When params are correctly sent" do
+      it "Should suspend account and redirect to admin dashboard" do
+        account = add_test_customer_to_db
+
+        get "/suspend", { id: account.CustomerID, account_type: "customer"}
+        account.reload
+        expect(account.AccountStatus).to eq("suspended")
+        expect(last_response.body).to_not include("Name: #{account.Name}")
+
+        expect(last_response).to be_redirect
+        expect(last_response.headers["Location"]).to include("/admin-dashboard")
+      end
+    end
+
+    context "When params are not correctly sent" do
+      it "Should suspend account and redirect to admin dashboard" do        
+        get "/suspend"
+        expect(last_response).to be_redirect
+        expect(last_response.headers["Location"]).to include("/admin-dashboard")
+      end
+    end
+
+  end
+
+
+  describe "GET /reactivate" do
+
+    context "When params are correctly sent" do
+      it "Should reactivate account and redirect to admin dashboard" do
+        account = add_test_customer_to_db(status: "deleted")
+
+        get "/reactivate", { id: account.CustomerID, account_type: "customer"}
+        account.reload
+        expect(account.AccountStatus).to eq("open")
+
+        expect(last_response).to be_redirect
+        expect(last_response.headers["Location"]).to include("/admin-dashboard")
+      end
+    end
+
+    context "When params are not correctly sent" do
+      it "Should suspend account and redirect to admin dashboard" do        
+        get "/suspend"
+        expect(last_response).to be_redirect
+        expect(last_response.headers["Location"]).to include("/admin-dashboard")
+      end
+    end
+
+  end
+
+
+  describe "GET /delete" do
+
+    context "When params are correctly sent" do
+      it "Should delete account and redirect to admin dashboard" do
+        account = add_test_customer_to_db
+
+        get "/delete", { id: account.CustomerID, account_type: "customer"}
+        account.reload
+        expect(account.AccountStatus).to eq("deleted")
+
+        expect(last_response).to be_redirect
+        expect(last_response.headers["Location"]).to include("/admin-dashboard")
+      end
+    end
+
+    context "When params are not correctly sent" do
+      it "Should suspend account and redirect to admin dashboard" do        
+        get "/suspend"
+        expect(last_response).to be_redirect
+        expect(last_response.headers["Location"]).to include("/admin-dashboard")
+      end
+    end
+
+  end
+
+  describe "GET /select-multiple" do
+    it "Redirects to admin dashboard and sets session" do
+      get "/select-multiple"
+      expect(session[:select_multiple]).to eq(true)
+      expect(last_response).to be_redirect
+      expect(last_response.headers["Location"]).to include("/admin-dashboard")
+    end
+  end
+
+  describe "GET /select-all" do
+    it "Redirects to admin dashboard and sets session" do
+      get "/select-all"
+      expect(session[:all_checked]).to eq(true)
+      expect(last_response).to be_redirect
+      expect(last_response.headers["Location"]).to include("/admin-dashboard")
+    end
+  end
+
+  describe "GET /de-select-all" do
+    it "Redirects to admin dashboard and sets session" do
+      get "/de-select-all"
+      expect(session[:all_checked]).to eq(false)
+      expect(last_response).to be_redirect
+      expect(last_response.headers["Location"]).to include("/admin-dashboard")
+    end
+  end
+
+  describe "GET /cancel-select-all" do
+    it "Redirects to admin dashboard and sets session" do
+      get "/cancel-select-all"
+      expect(session[:select_multiple]).to eq(false)
+      expect(session[:all_checked]).to eq(false)
+
+      expect(last_response).to be_redirect
+      expect(last_response.headers["Location"]).to include("/admin-dashboard")
+    end
+  end
+
+  describe "POST /admin-dashboard/modify-all-selected" do
+
+    context "When params are correctly given" do
+      it "Redirects to admin dashboard, sets session and changes account status" do
+        customer1 = add_test_customer_to_db(name: "customer1")
+        customer2 = add_test_customer_to_db(name: "customer2")
+
+        post "/admin-dashboard/modify-all-selected", "accounts" => ["#{customer1.CustomerID}/customer", "#{customer2.CustomerID}/customer"],
+         "action" => "suspend"
+        expect(session[:select_multiple]).to eq(false)
+        expect(session[:all_checked]).to eq(false)
+
+        customer1.reload
+        expect(customer1.AccountStatus).to eq("suspended")
+
+        expect(last_response).to be_redirect
+        expect(last_response.headers["Location"]).to include("/admin-dashboard")
+      end
+    end
+
+    context "When params are not correctly given"
+      it "Redirects to admin dashboard and sets session" do
+        post "/admin-dashboard/modify-all-selected"
+        expect(session[:select_multiple]).to eq(false)
+        expect(session[:all_checked]).to eq(false)
+
+        expect(last_response).to be_redirect
+        expect(last_response.headers["Location"]).to include("/admin-dashboard")
+      end
+    end
 
 end

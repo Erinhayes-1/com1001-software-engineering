@@ -61,9 +61,9 @@ helpers do
   end
 
   def get_account(account_type, id)
-    if account_type == "customer" && Customer.id_exists?(id)
+    if account_type.downcase == "customer" && Customer.id_exists?(id)
       return Customer[id]
-    elsif account_type == "employee" && Employee.id_exists?(id)
+    elsif account_type.downcase == "employee" && Employee.id_exists?(id)
       return Employee[id]
     end
   end
