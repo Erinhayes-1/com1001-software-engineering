@@ -6,5 +6,21 @@ RSpec.describe "Access landing page" do
             visit '/admin-dashboard'
             expect(current_path).to eq('/')
         end
+
+        it "doesn't let them access the manager dashboard" do
+            visit '/manager-dashboard'
+            expect(current_path).to eq('/')
+        end
+
+        it "doesn't let them access the barista dashboard" do
+            visit '/barista-dashboard'
+            expect(current_path).to eq('/')
+        end
+
+        it "doesn't let them access the customer dashboard" do
+            visit '/customer-dashboard'
+            expect(current_path).to eq('/')
+        end
     end
+
 end
