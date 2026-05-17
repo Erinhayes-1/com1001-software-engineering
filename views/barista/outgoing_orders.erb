@@ -102,7 +102,7 @@
                     </td>
                     <!-- Drop down list of all Order Status values for each order -->
                     <td>
-                    <form method="get" action="">
+                    <form method="post" action="/barista-dashboard/outgoing-orders/update-status">
                       <input type="hidden" name="order_id" value="<%= order.OrderID %>">
                       <input type="hidden" name="order_status_list" value="<%= params[:order_status_list] %>">
                       <select name="order_status" class="status-select-list">

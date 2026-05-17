@@ -3,7 +3,6 @@ enable :sessions
 # ALL ROUTES - OUTGOING ORDERS DASHBOARD
 # helper method for shared outgoing orders logic
 def handle_outgoing_orders
-    update_order_status
     generate_label
     load_online_orders
 
@@ -69,4 +68,10 @@ end
 
 get "/refund-requests/outgoing-orders" do
     handle_outgoing_orders
+end
+
+#posr routes for updating status
+post "/barista-dashboard/outgoing-orders/update-status" do
+    update_order_status
+    redirect back
 end

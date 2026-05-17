@@ -341,13 +341,22 @@ def orders_acceptance_tests
   customer = add_test_customer_to_db
 
   #create OrderID 1 for tests
-  order = Order.create(
+  order1 = Order.create(
     OrderID: 1,
     CustomerID: customer.CustomerID,
     OrderType: "Online",
     OrderStatus: "To Fulfil",
     OrderDate: "2026-03-01",
     TrackingID: nil
+  )
+
+  order2 = Order.create(
+   OrderID: 2,
+   CustomerID: customer.CustomerID,
+   OrderType: "Online",
+   OrderStatus: "Shipped",
+   OrderDate: "2026-03-01",
+   TrackingID: "ON12345678UK"
   )
   #create a payment for OrderID 1
   payment = Payment.create(

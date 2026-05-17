@@ -10,7 +10,7 @@ RSpec.describe "Outgoing Orders Dashboard" do
     #empty existing db and call test data
     before(:each) do
         empty_database
-        #seeds known test data (Order ID 1 and Payment ID 1)
+        #seeds known test data (Order ID 1, 2 and Payment ID 1)
         orders_acceptance_tests
     end
 
@@ -21,19 +21,19 @@ RSpec.describe "Outgoing Orders Dashboard" do
             #visit the outgoing orders page
             visit "/barista-dashboard/outgoing-orders"
             
-            #find the table row for orderID 1
-            row = find("tr", text: "#1")
+            #find the table row for orderID 2
+            row = find("tr", text: "#2")
             #the first form is the status update form
             form = row.all("form").first
             #change the status
-            form.find("select[name='order_status']").select("Shipped")
+            form.find("select[name='order_status']").select("Out For Delivery")
             #click button to submit
             form.find("button").click
 
             #fetch the updated order from the database
-            order = DB[:Orders].where(OrderID: 1).first
+            order = DB[:Orders].where(OrderID: 2).first
             # verify the OrderStatus has been changed
-            expect(order[:OrderStatus]).to eq("Shipped")
+            expect(order[:OrderStatus]).to eq("Out For Delivery")
         end
    end
 
@@ -128,7 +128,7 @@ RSpec.describe "Outgoing Orders Dashboard" do
          it "generates a tracking ID from the customer-search route" do
 
             #trigger label generation
-            visit "/customer-search/outgoing-orders?generate_trigger=true&order_id=1}"
+            visit "/customer-search/outgoing-orders?generate_label_trigger=true&order_id=1}"
 
             updated = DB[:Orders].where(OrderID: 1).first 
             #verify the tracking ID is between specified range
