@@ -2,7 +2,7 @@ require 'bcrypt'
 
 get "/admin-dashboard" do
 
-  # secure_dashboard("admin")
+  secure_dashboard("admin")
 
   # Return all accounts in db
   accounts = Customer.all
@@ -190,11 +190,11 @@ get "/suspend" do
   account_type = params.fetch("account_type","").strip
 
   account = get_account(account_type, id)
-  if account.valid?
+  if !account.nil? && account.valid?
     account.suspend_account
+    account.save_changes
   end
 
-  account.save_changes
   redirect "/admin-dashboard"
 end
 
@@ -207,9 +207,9 @@ get "/reactivate" do
   if !account.nil? && account.valid?
     account.reactivate_account
     puts account.AccountStatus
+    account.save_changes
   end
 
-  account.save_changes
   redirect "/admin-dashboard"
 end
 
@@ -220,9 +220,9 @@ get "/delete" do
   account = get_account(account_type, id)
   if !account.nil? && account.valid?
     account.delete_account
+    account.save_changes
   end
 
-  account.save_changes
   redirect "/admin-dashboard"
 end
 
@@ -254,11 +254,11 @@ post "/admin-dashboard/modify-all-selected" do
 
   # Go through each chceked account
   accounts_checked.each do |account_info|
-    id, account_type = account_info.split("/")
+    id, account_type = account_info.split("/") if !account_info.nil?
     account = get_account(account_type, id)
     
     #Complete correct action
-    if account.valid?
+    if !account.nil? && account.valid?
       if action == "suspend"
         account.suspend_account
       elsif action == "delete"
@@ -266,9 +266,9 @@ post "/admin-dashboard/modify-all-selected" do
       elsif action == "reactivate" || action == "restore"
         account.reactivate_account
       end
+     account.save_changes
     end
     
-    account.save_changes
   end
   session[:select_multiple] = false
   session[:all_checked] = false

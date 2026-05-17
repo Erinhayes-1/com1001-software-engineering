@@ -38,11 +38,12 @@ post "/admin-user-detail-page/payments/search" do
     @logs = all_payments
   else
     #Add all logs that match search term
-    all_payments[:payments].each do |payment|
-      if payment.PaymentID.to_s.include?(search_term.to_s)
-        @logs[:payments] << payment
+    if !all_payments[:payments].nil?
+      all_payments[:payments].each do |payment|
+        if payment.PaymentID.to_s.include?(search_term.to_s)
+          @logs[:payments] << payment
+        end
       end
-
     end
   end
 
