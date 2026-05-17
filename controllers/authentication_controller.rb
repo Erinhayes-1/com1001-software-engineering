@@ -22,6 +22,17 @@ post "/sign-up" do
             end
             @customer.save
 
+            
+            @loyalty = Loyalty.new
+            @loyalty_number = SecureRandom.hex(3).to_i
+            
+            @loyalty.load(
+                "LoyaltyID" => @loyalty_number,
+                "CustomerID" => @customer.CustomerID,
+                "Discount" => 0,
+                "StampCount" => 0
+            )
+
             session[:logged_in] = true
             session[:user_id] = @customer.CustomerID
             session[:user_type] = "customer"

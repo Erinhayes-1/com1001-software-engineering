@@ -29,15 +29,16 @@ class Loyalty < Sequel::Model(:Loyalty)
         puts params
         puts self.CustomerID
 
-
         #.fetch ensures app doesn't crash and .to_s.strip removes unecessary spaces
         # use self.attribute so data is preserved
         # don't include primary keys as they are identity and should not be allowed to change
         self.LoyaltyID = params.fetch("LoyaltyID", self.LoyaltyID)
+        self.CustomerID = params.fetch("CustomerID", self.CustomerID)
         self.Discount = params.fetch("Discount", self.Discount)
         self.StampCount = params.fetch("StampCount", self.StampCount)
 
         puts self.LoyaltyID
+        puts self.CustomerID
         puts self.Discount
         puts self.StampCount
     end
