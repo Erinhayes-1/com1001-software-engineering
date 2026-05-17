@@ -69,7 +69,7 @@ helpers do
   end
 
   def logged_in?
-    puts session[:user_id]
+    puts "logged in?"
     return !!session[:user_id]
   end
 
