@@ -107,16 +107,19 @@
                       <input type="hidden" name="order_status_list" value="<%= params[:order_status_list] %>">
                       <select name="order_status" class="status-select-list">
 
-                      <!-- Baristas are not allowed to change an order to To fulfil as they have tracking IDs -->
-                        <option value="To Fulfil" <%='selected' if order.OrderStatus == 'To Fulfil' %>
-                                                  <%= 'disabled' if order.OrderStatus != 'To Fulfil'%>>
-                          To Fulfil
-                        </option>
-                        <option value="Ready to Ship" <%='selected' if order.OrderStatus == 'Ready to Ship' %>>Ready to Ship</option>
-                        <option value="Shipped" <%='selected' if order.OrderStatus == 'Shipped' %>>Shipped</option>
-                        <option value="In Transit" <%='selected' if order.OrderStatus == 'In Transit' %>>In Transit</option>
-                        <option value="Out For Delivery" <%='selected' if order.OrderStatus == 'Out For Delivery' %>>Out for Delivery</option>
-                        <option value="Delivered" <%='selected' if order.OrderStatus == 'Delivered' %>>Delivered</option>
+                      <!-- Baristas are not allowed to change an order status to an old one -->
+                        <% 
+                          statuses = ["To Fulfil", "Ready to Ship", "Shipped", "In Transit", "Out For Delivery", "Delivered"]
+                          current_index = statuses.index(order.OrderStatus) || 0
+                        %>
+
+                        <% statuses.each_with_index do |status, index|%>
+                          <option value="<%= status %>"
+                              <%= 'selected' if order.OrderStatus == status %>
+                              <%= 'disabled' if index < current_index %>>
+                            <%= status %>
+                          </option>
+                        <% end %>
                       </select>
                       <button type="submit" class="apply-btn">Apply</button>
                     </form>
