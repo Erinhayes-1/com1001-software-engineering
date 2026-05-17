@@ -1,10 +1,12 @@
 # ALL ROUTES - REFUND REQUESTS
 # helper method for refund requests
 def handle_refund_requests
+    @all_refunds = Refund.all
+
     update_refund_status
     generate_refund_label
-    filtering_refunds
     calculate_days_elapsed
+    filtering_refunds
      
     erb :"barista/refund_requests"
 end
@@ -25,9 +27,9 @@ end
 #if status filter selected, only show matching refunds
 def filtering_refunds 
      if params[:status] && !params[:status].empty?
-         @all_refunds = Refund.all.select { |r| r.RefundStatus == params[:status]}
+         @filtered_refunds = @all_refunds.select { |r| r.RefundStatus == params[:status]}
     else
-        @all_refunds = Refund.all
+        @filtered_refunds = @all_refunds
     end
 end
 
@@ -72,7 +74,9 @@ def generate_refund_label
     existing_refund = Refund.where(RefundID: refund_id).first
 
     #only generate if refund exists and doesnt already have a tracking ID
-    if existing_refund && (existing_refund[:ExternalTrackID].nil? || existing_refund[:ExternalTrackID] == 0)
+    if existing_refund && 
+        existing_refund[:RefundStatus] == "Approved" && 
+        (existing_refund[:ExternalTrackID].nil? || existing_refund[:ExternalTrackID] == 0)
         loop do
             @random_tracking = "RA#{rand(100000000...999999999)}UK"
             break unless Refund.where(ExternalTrackID: @random_tracking).first
