@@ -42,6 +42,8 @@ def login(account_type: "customer")
   fill_in("email", with: account.Email)
   fill_in("password", with: "pass")
   click_button "Log in"
+
+  return account
 end
 
 #FOR MODELS
