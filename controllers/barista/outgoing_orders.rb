@@ -30,7 +30,7 @@ def generate_label
         #ensures no duplicates
         if existing_order && existing_order[:TrackingID].nil?
             loop do
-                @random_tracking = rand(60009...61000)
+                @random_tracking = "ON#{rand(10000000...999999999)}UK"
                 break unless Order.where(TrackingID: @random_tracking).first
             end
     

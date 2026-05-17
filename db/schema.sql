@@ -38,7 +38,7 @@ CREATE TABLE Orders (
   TotalCost REAL,
   OrderStatus TEXT,
   OrderType TEXT,
-  TrackingID Integer,
+  TrackingID TEXT,
   DiscountApplied BOOLEAN,
   FOREIGN KEY (CustomerID) REFERENCES Customers(CustomerID)
 );

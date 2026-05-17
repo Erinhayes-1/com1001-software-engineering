@@ -111,12 +111,15 @@
                         <% 
                           statuses = ["To Fulfil", "Ready to Ship", "Shipped", "In Transit", "Out For Delivery", "Delivered"]
                           current_index = statuses.index(order.OrderStatus) || 0
+                          label_generated = order.TrackingID.present? && order.TrackingID.to_s.strip != "0"
+                           && order.TrackingID.to_s.strip != ""
                         %>
 
                         <% statuses.each_with_index do |status, index|%>
                           <option value="<%= status %>"
                               <%= 'selected' if order.OrderStatus == status %>
-                              <%= 'disabled' if index < current_index %>>
+                              <%= 'disabled' if label_generated && index < current_index %>
+                              <%= 'disabled' if !label_generated && status != "To Fulfil" %>>
                             <%= status %>
                           </option>
                         <% end %>
@@ -127,7 +130,7 @@
                     <td> 
                     <!-- if the order has an Order Status of To Fulfil, and has a Payment Status of Paid>
                         a Barista can generate a unique tracking number and label to be sent to courier -->
-                      <% if order.TrackingID != nil && order.TrackingID != 0 %>
+                      <% if order.TrackingID && !order.TrackingID.to_s.empty? %>
                         <%= order.TrackingID%>
 
                         <%elsif order.payment && order.payment.PaymentStatus.to_s.strip.downcase == 'paid' %>
