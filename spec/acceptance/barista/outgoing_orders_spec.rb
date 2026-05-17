@@ -91,7 +91,7 @@ RSpec.describe "Outgoing Orders Dashboard" do
 
             updated = DB[:Orders].where(OrderID: 1).first 
             #verify the tracking ID is between specified range
-            expect(updated[:TrackingID]).to be_between(60009,61000)
+            expect(updated[:TrackingID]).to match(/^ON\d{8,9}UK$/)
         end
 
         #when tracking ID is created, it automatically changes status to ready to ship
@@ -122,17 +122,17 @@ RSpec.describe "Outgoing Orders Dashboard" do
 
             updated = DB[:Orders].where(OrderID: 1).first 
             #verify the tracking ID is between specified range
-            expect(updated[:TrackingID]).to be_between(60009,61000)
+            expect(updated[:TrackingID]).to match(/^ON\d{8,9}UK$/)
         end
 
          it "generates a tracking ID from the customer-search route" do
 
             #trigger label generation
-            visit "/customer-search/outgoing-orders?generate_label_trigger=true&order_id=1}"
+            visit "/customer-search/outgoing-orders?generate_trigger=true&order_id=1}"
 
             updated = DB[:Orders].where(OrderID: 1).first 
             #verify the tracking ID is between specified range
-            expect(updated[:TrackingID]).to be_between(60009,61000)
+            expect(updated[:TrackingID]).to match(/^ON\d{8,9}UK$/)
         end
     end
 end
