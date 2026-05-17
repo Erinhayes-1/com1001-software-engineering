@@ -31,7 +31,7 @@
 
    <main class="main-barista-dashboard">
         <div class="content-container">
-            <h2>Refund Requests (<%= @all_refunds.count%>)</h2>
+            <h2>Refund Requests (<%= @filtered_refunds.count%>)</h2>
 
             <% if @success_message %>
               <br>
@@ -72,7 +72,7 @@
                 </tr>
               </thead>
               <tbody>
-                <% @all_refunds.each do |refund| %>
+                <% @filtered_refunds.each do |refund| %>
 
                 <% days_diff = @days_elapsed[refund.RefundID]%>
                 <tr>
@@ -115,7 +115,7 @@
                           <button type="submit" class="apply-btn">Generate Label</button>
                         </form>
                       <% else %>
-                        <%= refund.order&.TrackingID || "n/a" %>
+                        Pending Approval
                       <% end %>
                     </td>
                 </tr>
