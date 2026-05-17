@@ -24,8 +24,6 @@ post "/sign-up" do
 
             @loyalty = Loyalty.new
             @loyalty_number = SecureRandom.random_number(10_000)
-            puts "loyalty num"
-            puts @loyalty_number
             
             @loyalty.load(
                 "LoyaltyID" => @loyalty_number,

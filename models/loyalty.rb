@@ -26,9 +26,6 @@ class Loyalty < Sequel::Model(:Loyalty)
         #don't process if params are empty/nil
         return false if params.nil? || params.empty?
 
-        puts params
-        puts params.fetch("CustomerID", self.CustomerID)
-
         #.fetch ensures app doesn't crash and .to_s.strip removes unecessary spaces
         # use self.attribute so data is preserved
         # don't include primary keys as they are identity and should not be allowed to change
