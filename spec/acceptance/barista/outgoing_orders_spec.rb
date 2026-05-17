@@ -114,6 +114,31 @@ RSpec.describe "Outgoing Orders Dashboard" do
         end
     end
 
+    context "dropdown filtering rules" do
+
+        it "disables all statuses except To Fulfil when no tracking ID is present" do
+            visit "/barista-dashboard/outgoing-orders"
+
+            row = find("tbody tr", text: "#1", match: :first)
+            select = row.find("select[name='order_status']")
+
+            options = select.all("option")
+
+            expect(options.find { |o| o.text == "To Fulfil"}[:disabled]).to be_nil
+            expect(options.find { |o| o.text == "Shipped"}[:disabled]).to eq("disabled")
+            expect(options.find { |o| o.text == "Out For Delivery"}[:disabled]).to eq("disabled")
+        end
+
+        it "disables backwards statuses even when tracking ID exists" do
+            visit "/barista-dashboard/outgoing-orders"
+
+            row = find("tr", text: "#2")
+            select = row.find("select[name='order_status']")
+
+            expect(select.find("option", text: "To Fulfil")[:disabled]).to eq("disabled")
+        end
+    end
+
     context "shared routes" do
         it "generates a tracking ID from the refund-requests route" do
 
