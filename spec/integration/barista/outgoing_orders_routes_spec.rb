@@ -32,8 +32,8 @@ RSpec.describe "Outgoing Orders Routes" do
         expect(last_response.body).to include("Outgoing Orders")
     end
 
-    it "updates order status via GET" do
-        get "/barista-dashboard/outgoing-orders", {
+    it "updates order status via POST" do
+        post "/barista-dashboard/outgoing-orders/update-status", {
             order_id: 1,
             order_status: "Ready to Ship"
         }
