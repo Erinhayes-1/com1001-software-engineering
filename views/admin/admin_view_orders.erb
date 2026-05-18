@@ -7,16 +7,34 @@
         <link rel="stylesheet" href="../css/admin/admin.css"> 
         <title> View Orders </title>
     </head>
+
     <body>
         <div class="page" > 
-            <a href="/admin-dashboard" class="submit-button" id="back-button" style="position: absolute; top: 20px; left: 20px; height: 50px;">←</a>
+
+            <!-- Back button (return to admin dashboard) -->
+            <a href="/admin-dashboard" 
+                class="submit-button" 
+                id="back-button" 
+                style="position: absolute; top: 20px; left: 20px; height: 50px;">
+                ←
+            </a>
+
+            <!-- form to search for an order (by orderID) -->
             <form method="get" action="/admin-dashboard/order-search" class="search-bar-form">
+
                 <input type="text" class="search-bar" name="order_id_field" placeholder="Enter Order ID" value="<%= @search_term %>">
                 <input type="submit" value="Search" class="submit-button">
+
              </form>
+
+             <!-- only display results if they exist -->
              <% if @results && !@results.empty? %>
+
                 <h2>Search Results:</h2>
+
                 <table class="orders-table">
+
+                    <!-- table header row -->
                     <thead>
                         <tr>
                             <th>Order ID</th>
@@ -27,14 +45,19 @@
                             <th>Order Type</th>
                         </tr>
                     </thead>
+
                     <tbody style="color: black;">
+
                     <% @results.each do |order| %>
                         <tr>
+
                             <form method='post' action="/admin/orders/update">
+
                                 <td><%= order.OrderID %></td>
                                 <td><%= order.CustomerID %></td>
                                 <td><%= order.OrderDate %></td>
                                 <td><input type="number" step="0.01" name="TotalCostData" value="<%= order.TotalCost %>"></td>
+
                                 <td>
                                     <select name="OrderStatusData" id="order_status_data_<%= order.id %>">
                                         <option value="Shipped" <%= "selected" if order.OrderStatus == "Shipped" %>>Shipped</option>
@@ -45,17 +68,26 @@
                                         <option value="Completed" <%= "selected" if order.OrderStatus == "Completed" %>>Completed</option>
                                     </select>
                                 </td>
+
                                 <td><%= order.OrderType %></td>
+
                                 <input type="hidden" name="order_id_data" value="<%= order.OrderID %>">
+
                                 <td><button class="apply-btn" type="submit">Update</button></td>
+
                             </form>
+
                         </tr>
                     <% end %>
+
                 </tbody>
+
                 </table>
+
             <% elsif @search_term %>
                 <p>No orders found with ID <%= @search_term %>.</p>
             <% end %>
+
         </div>
     </body>
 </html>
