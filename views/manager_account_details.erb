@@ -1,12 +1,69 @@
 <!DOCTYPE html>
 <html>
     <head>
-        <link rel="stylesheet" href="style.css">
-        <title> Manager Account Details  </title>
+        <meta charset="UTF-8">
+        <title> Manager Account Details </title>
+        <link rel="stylesheet" href="../style.css">
+        <link rel="stylesheet" href="../css/barista/barista.css">
     </head>
 
-    <body> 
-        <h1> Account details page. </h1> 
-        <p> test text </p>
+   <body> 
+      <nav id="nav-bar">
+        <div class="nav">
+          <header class ="brand"> 
+            <a href="../landing-page">
+            Badly Brewed Coffee </a>
+          </header>
+      
+            <div class="nav-right">
+              <ul class="nav-list">
+                <li><a href="../manager-dashboard/manager-menu" class="tile">Menu</a></li>
+                <li><a href="../manager-dashboard/manager-stock-page" class="tile">Stock</a></li>
+                <li><a href="../manager-dashboard/manager-customer-search" class="tile">Customer Search</a></li>
+                <li><a href="../manager-dashboard" class ="tile">Main Dashboard</a></li>
+              </ul>
+        
+    
+          
+            <div class="bar-area-date">
+            Logged in: <%=Time.now.strftime("%B %d %Y") %>
+          </div>
+         </div> 
+        </div>
+      </nav>
+      <main class="main-barista-dashboard">
+        <div class="content-container">
+
+        <h2> Manager Account Details <h2>
+        <div class = "dashboard-cards" style="displayer: grid; grid-template-columns: repeat(2, 1fr); gap: 20px">
+          <div class = "dashboard-card">
+            <div class = "card-label"> Employee ID </div>
+            <div class = "card-value"><%= @manager.EmployeeID %></div> 
+          </div>
+          <div class = "dashboard-card">
+            <div class = "card-label"> Account Status </div>
+            <div class = "card-value"><%= @manager.AccountStatus %></div> 
+          </div>
+          <div class = "dashboard-card">
+            <div class = "card-label"> Full Name </div>
+            <div class = "card-value"><%= @manager.Name %></div> 
+          </div>
+          <div class = "dashboard-card">
+            <div class = "card-label"> Email Address </div>
+            <div class = "card-value"><%= @manager.Email %></div> 
+          </div>
+          <div class = "dashboard-card">
+            <div class = "card-label"> Member Since </div>
+            <div class = "card-value"><%= @manager.AccountCreationDate %></div> 
+          </div>
+
+          
+  </div>
+</main>
+     
+
+        
     </body>
 </html>
+
+
