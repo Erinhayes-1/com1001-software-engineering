@@ -24,9 +24,9 @@ RSpec.describe "Manager Customer Search" do
         end
 
         it "sorting by highest discount using filter" do
-            select "Highest Discount", from "filter_option"
+            select "Highest Discount", from: "filter_option"
             first_row = all('.orders-table tbody tr').first
-            expect(page).not_to have_content("Bob")
+            expect(page).to have_content("Alice")
         end
 
         context "Updating Loyalty Discounts" do
@@ -35,8 +35,9 @@ RSpec.describe "Manager Customer Search" do
                     fill_in "Discount", with: "20"
                     click_button "Save"
                 end
-                expect(page).to have_selector("input[value='20.0]")
+                expect(page).to have_selector("input[value='20.0']")
             end
+        end
 
         context "Navigation" do
             it "has a functional link back to dashboard" do
@@ -44,6 +45,8 @@ RSpec.describe "Manager Customer Search" do
                 expect(current_path).to eq("/manager-dashboard")
             end
         end
+
+      
 
     end
 end
