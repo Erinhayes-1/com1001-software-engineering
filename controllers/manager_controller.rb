@@ -78,7 +78,13 @@ end
 
 get "/manager-dashboard/manager-account-details" do
 
-    erb :manager_account_details
+
+  @manager = get_account("employee",session[:user_id])
+
+
+  
+
+  erb :manager_account_details
 end
 
 get "/manager-dashboard/manager-customer-search/manager-customer-loyalties" do

@@ -455,3 +455,18 @@ def login_as_customer(customer)
   fill_in "password", with: "password"
   click_button "Log in"
 end
+
+def stock_acceptance_tests
+  item1 = add_test_item_to_db(item_id: 10, item_description: "Latte Beans")
+  item2 = add_test_item_to_db(item_id: 11, item_description: "Espresso Roast")
+  item3 = add_test_item_to_db(item_id: 12, item_description: "Decaf Beans")
+
+  add_test_stock_to_db(item_id: 10, stock_num: 50, low_threshold: 10)
+  add_test_stock_to_db(item_id: 11, stock_num: 5, low_threshold: 15)
+  add_test_stock_to_db(item_id: 12, stock_num: 0, low_threshold: 5)
+end
+
+def menu_acceptance_tests
+  add_test_item_to_db(item_id: 20, item_description: "Flat White", category: "Drink", price: 3.20)
+  add_test_item_to_db(item_id: 21, item_description: "Ethiopian Beans", category: "Bean", price: 12.00)
+end
