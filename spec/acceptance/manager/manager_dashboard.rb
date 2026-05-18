@@ -37,21 +37,20 @@ RSpec.describe "Manager Dashboard" do
     context "Top Selling Items" do
 
         it "shows a list of the top selling items" do
-          within('.dashboard-card', test: "Top Selling Items") do
-
-              expect(page).to have_content("Latte")
+          within('.dashboard-card', text: "Top Selling Items") do
+              expect(page).to have_content("Test Coffee")
               expect(page).to have_content("2 sold")
           end
         end
         it "trigger for low stock" do
-          within('.dashboard-card', test: "Low Stock Alerts") do
+          within('.dashboard-card', text: "Low Stock Alerts") do
 
               expect(page).to have_css('li[style*="color: red"]')
               expect(page).to have_content("10 left")
           end
         end
         it "navigates to the stock page" do
-          within('.dashboard-card', test: "Low Stock Alerts") do
+          within('.dashboard-card', text: "Low Stock Alerts") do
               click_link "Restock Now"
           end
           expect(current_path).to eq("/manager-dashboard/manager-stock-page")
