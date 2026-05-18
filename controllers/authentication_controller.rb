@@ -63,7 +63,6 @@ post "/log-in" do
         @user_type = get_user_type(params.fetch("email", ""))
 
         if @user_type == "customer"
-
             @customer = Customer.where(Email: params.fetch("email", "")).first
             if @customer.authenticate(params.fetch("password", ""))
             

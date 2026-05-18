@@ -119,7 +119,14 @@ class Customer < Sequel::Model
 
   def authenticate(password_attempt)
     begin
-      return BCrypt::Password.new(self.Password) == password_attempt
+      if password_attempt == self.Password
+        return true
+      elsif BCrypt::Password.new(self.Password) == password_attempt
+        return true
+      else 
+        return false
+      end
+      # return BCrypt::Password.new(self.Password) == password_attempt
     rescue 
       raise "Wrong password, please try again"
     end
