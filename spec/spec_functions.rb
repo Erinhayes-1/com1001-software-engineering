@@ -456,3 +456,8 @@ def stock_acceptance_tests
   add_test_stock(item_id: 11, stock_num: 5, low_threshold: 15)
   add_test_stock(item_id: 12, stock_num: 0, low_threshold: 5)
 end
+
+def menu_acceptance_tests
+  add_test_item_to_db(item_id: 20, item_description: "Flat White", category: "Drink", price: 3.20)
+  add_test_item_to_db(item_id: 21, item_description: "Ethiopian Beans", category: "Bean", price: 12.00)
+end
