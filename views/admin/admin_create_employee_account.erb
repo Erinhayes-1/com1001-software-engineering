@@ -10,7 +10,7 @@
     <body>
         <div class="page" > 
 
-            # Back button (return to admin dashboard)
+            <!-- Back button (return to admin dashboard) -->
             <a href="/admin-dashboard" 
                 class="submit-button" 
                 id="back-button" 
@@ -18,13 +18,13 @@
                 ←
             </a> 
 
-            # form to create new employee accounts
+            <!-- form to create new employee accounts -->
             <form class="create-account-form" 
                 style="display: flex; flex-direction: column; gap: 20px; width: 300px; transform: translateY(-50px);" 
                 method="post" 
                 action="/create-employee-account/submit">
 
-                # employee role input (dropdown)
+                <!-- employee role input (dropdown) -->
                 <label for="AccountSelection">Account type:</label>
                 <select name="data-type">
                     <option value="Manager">Manager</option>
@@ -32,15 +32,18 @@
                     <option value="Barista">Barista</option>
                 </select>
                 
-                <label for="email">Email:</label> # employee email input
+                <!-- Employee email input -->
+                <label for="email">Email:</label> 
                 <input type="email" name="data-email" required>
 
-                <label for="username">Username:</label> # employee username input
+                <!-- Employee username input -->
+                <label for="username">Username:</label>
                 <input type="text" name="data-username" required>
 
                 <p> Default Password is 'password' </p>
 
-                <button class="tile" type="submit">Create Account</button> # submit button
+                <!-- Submit button -->
+                <button class="tile" type="submit">Create Account</button>
             </form>
         </div>
     </body>

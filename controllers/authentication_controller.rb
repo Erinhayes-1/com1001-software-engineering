@@ -63,9 +63,13 @@ post "/log-in" do
         @user_type = get_user_type(params.fetch("email", ""))
 
         if @user_type == "customer"
-
             @customer = Customer.where(Email: params.fetch("email", "")).first
-            if @customer.authenticate(params.fetch("password", ""))
+            puts "Tests"
+            auth = @customer.authenticate(params.fetch("password", ""))
+            puts "AFTER: #{auth}"
+
+            if auth
+                puts "customer in"
             
                 session.clear
 
@@ -82,6 +86,7 @@ post "/log-in" do
                     redirect "/customer-dashboard"
                 end
             else
+                puts "auth returned false"
                 raise "Wrong password, please try again"
             end
             
@@ -90,6 +95,7 @@ post "/log-in" do
             @employee = Employee.where(Email: params.fetch("email", "")).first
 
             if @employee.authenticate(params.fetch("password", ""))
+                puts "employee in"
                 session.clear
 
                 # Handle deleted/suspended accounts

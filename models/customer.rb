@@ -119,7 +119,21 @@ class Customer < Sequel::Model
 
   def authenticate(password_attempt)
     begin
-      return BCrypt::Password.new(self.Password) == password_attempt || self.Password == password_attempt
+      puts password_attempt
+      puts self.Password
+      puts "BEFORE: #{password_attempt == self.Password}"
+      # puts (BCrypt::Password.new(self.Password) == password_attempt) || (self.Password == password_attempt)
+      puts "here"
+      
+      if self.Password == password_attempt
+        puts "Plain password true"
+        return true
+      elsif (BCrypt::Password.new(self.Password) == password_attempt)
+        puts "Encrypted password true"
+        return true
+      else
+        return false
+      end
     rescue 
       raise "Wrong password, please try again"
     end
