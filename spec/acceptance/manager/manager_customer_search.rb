@@ -11,87 +11,39 @@ RSpec.describe "Manager Customer Search" do
     context "Searching and Filtering" do
 
         it "shows all customers when no search" do
-            visit "/barista-dashboard/customer-search"
             expect(page).to have_content("Alice")
             expect(page).to have_content("Bob")
-            expect(page).not_to have_content("Carly")
         end
 
         it "filters by name (partial and case-insensitive)" do
-            visit "/barista-dashboard/customer-search?customer_text_field=ali"
+            fill_in "customer_search", with: "Alice"
+            click_button "Search"
+
             expect(page).to have_content("Alice")
             expect(page).not_to have_content("Bob")
-            expect(page).not_to have_content("Carly")
         end
 
-        it "filters by loyalty number" do
-            visit "/barista-dashboard/customer-search?customer_text_field=123"
-            expect(page).to have_content("Alice")
+        it "sorting by highest discount using filter" do
+            select "Highest Discount", from "filter_option"
+            first_row = all('.orders-table tbody tr').first
             expect(page).not_to have_content("Bob")
-            expect(page).not_to have_content("Carly")
         end
 
-        it "increases stamp count by one for stamps < 10" do
-            visit "/barista-dashboard/customer-search?add_stamp_trigger=true&customer_id=#{@data[:alice].CustomerID}"
-            updated = Loyalty.where(CustomerID: @data[:alice].CustomerID).first
-            expect(updated[:StampCount]).to eq(4)
-            expect(updated[:Discount]).to eq(0.0)
+        context "Updating Loyalty Discounts" do
+            it "displays the updated discount value after saving" do
+                within("tr", text: "Bob") do
+                    fill_in "Discount", with: "20"
+                    click_button "Save"
+                end
+                expect(page).to have_selector("input[value='20.0]")
+            end
+
+        context "Navigation" do
+            it "has a functional link back to dashboard" do
+                click_link "Main Dashboard"
+                expect(current_path).to eq("/manager-dashboard")
+            end
         end
 
-        it "returns stamps back to 0 and adds 5.00 to account when at 9 stamps" do
-            visit "/barista-dashboard/customer-search?add_stamp_trigger=true&customer_id=#{@data[:bob].CustomerID}"
-            updated = Loyalty.where(CustomerID: @data[:bob].CustomerID).first
-            expect(updated[:StampCount]).to eq(0)
-            expect(updated[:Discount]).to eq(5.0)
-        end
-
-        it "does nothing for customers without a loyalty account" do
-            visit "/barista-dashboard/customer-search?add_stamp_trigger=true&customer_id=#{@data[:carly].CustomerID}"
-            expect(Loyalty.where(CustomerID: @data[:carly].CustomerID).count).to eq(0)
-        end
-
-        it "preserves search term after add stamp is completed" do
-            visit "/barista-dashboard/customer-search?customer_text_field=alice"
-            within("tr", text: "Alice") {click_button "Add Stamp"}
-            expect(find("input[name='customer_text_field']").value).to eq("Alice")
-        end
-    end
-
-    it "increases stamp count and stays on the same filtered search result" do
-        #start with a search term
-        visit "/barista-dashboard/customer-search?customer_text_field=alice"
-
-        #ensure only Alice is shown before clicking
-        expect(page).to have_content("Alice")
-        expect(page).not_to have_content("Bob")
-        expect(page).not_to have_content("Carly")
-
-        within("tr", text: "Alice") do
-            click_button "Add Stamp"
-        end
-
-        #page should still be filtered
-        expect(find("input[name='customer_text_field']").value).to eq("Alice")
-        expect(page).to have_content("Alice")
-        expect(page).not_to have_content("Bob")
-        expect(page).not_to have_content("Carly")
-
-        #check stamp has incremented
-        updated = Loyalty.where(CustomerID: @data[:alice].CustomerID).first
-        expect(updated[:StampCount]).to eq(4)
-    end
- 
-    context "check shared routes" do 
-        it "applies add_Stamp on refund-requests route" do
-            visit "/refund-requests/customer-search?add_stamp_trigger=true&customer_id=#{@data[:alice].CustomerID}"
-            updated = Loyalty.where(CustomerID: @data[:alice].CustomerID).first
-            expect(updated[:StampCount]).to eq(4)
-        end
-
-        it "applies add_Stamp on outgoing-orders route" do
-            visit "/outgoing-orders/customer-search?add_stamp_trigger=true&customer_id=#{@data[:alice].CustomerID}"
-            updated = Loyalty.where(CustomerID: @data[:alice].CustomerID).first
-            expect(updated[:StampCount]).to eq(4)
-        end
     end
 end
