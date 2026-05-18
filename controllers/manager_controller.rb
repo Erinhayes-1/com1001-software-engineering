@@ -1,7 +1,7 @@
 get "/manager-dashboard" do
 
     # Uncomment the line below to secure manager dashboard
-    # secure_dashboard("manager")
+    secure_dashboard("manager")
     @instore_orders = Order.where(OrderType: 'In-Store').all
     @outgoing_orders = Order.where(OrderType: 'Online', OrderStatus: "To Fulfil").all
     @refund_requests = Refund.where(RefundStatus: 'Pending').all
