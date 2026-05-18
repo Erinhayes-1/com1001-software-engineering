@@ -6,27 +6,42 @@
         <link rel="stylesheet" href="../css/admin/admin.css">
         <title> Create Employee Account </title>
     </head>
-        <body>
-            <div class="page" > 
-                <a href="/admin-dashboard" class="submit-button" id="back-button" style="position: absolute; top: 20px; left: 20px; height: 50px;">←</a>
-                <form class="create-account-form" style="display: flex; flex-direction: column; gap: 20px; width: 300px; transform: translateY(-50px);" method="post" action="/create-employee-account/submit">
-                    <label for="AccountSelection">Account type:</label>
-                    <select name="data-type">
-                        <option value="Manager">Manager</option>
-                        <option value="Admin">Admin</option>
-                        <option value="Barista">Barista</option>
-                    </select>
-                    
-                    <label for="email">Email:</label>
-                    <input type="email" name="data-email" required>
 
-                    <label for="username">Username:</label>
-                    <input type="text" name="data-username" required>
+    <body>
+        <div class="page" > 
 
-                    <p> Default Password is 'password' </p>
+            # Back button (return to admin dashboard)
+            <a href="/admin-dashboard" 
+                class="submit-button" 
+                id="back-button" 
+                style="position: absolute; top: 20px; left: 20px; height: 50px;">
+                ←
+            </a> 
 
-                    <button class="tile" type="submit">Create Account</button>
-                </form>
-            </div>
-        </body>
+            # form to create new employee accounts
+            <form class="create-account-form" 
+                style="display: flex; flex-direction: column; gap: 20px; width: 300px; transform: translateY(-50px);" 
+                method="post" 
+                action="/create-employee-account/submit">
+
+                # employee role input (dropdown)
+                <label for="AccountSelection">Account type:</label>
+                <select name="data-type">
+                    <option value="Manager">Manager</option>
+                    <option value="Admin">Admin</option>
+                    <option value="Barista">Barista</option>
+                </select>
+                
+                <label for="email">Email:</label> # employee email input
+                <input type="email" name="data-email" required>
+
+                <label for="username">Username:</label> # employee username input
+                <input type="text" name="data-username" required>
+
+                <p> Default Password is 'password' </p>
+
+                <button class="tile" type="submit">Create Account</button> # submit button
+            </form>
+        </div>
+    </body>
 </html>
