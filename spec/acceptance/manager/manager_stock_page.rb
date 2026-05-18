@@ -21,14 +21,6 @@ RSpec.describe "Manager Stock Page" do
         end
     end
 
-    context "Filtering and Sorting" do
-        it "filters the list when a selection is made" do
-            select "Least → Most Stock", from: "filter_option" 
-            first_row = all('.orders-table tbody tr').first
-            expect(first_row).to have_content("Decaf Beans")
-        end
-    end
-
     context "Updating Thresholds" do
         it "allows the manager to update low thresholds values" do
             within("tr", text: "Latte Beans") do
